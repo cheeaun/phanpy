@@ -289,9 +289,9 @@ msgstr "View post stats"
 #: src/components/add-remove-collections-sheet.jsx:49
 #: src/components/add-remove-lists-sheet.jsx:45
 #: src/components/boosts-carousel-info-sheet.jsx:19
-#: src/components/collection-add-account.jsx:134
-#: src/components/collection-add-edit.jsx:40
-#: src/components/collection-manage-accounts.jsx:111
+#: src/components/collection-add-account.jsx:137
+#: src/components/collection-add-edit.jsx:42
+#: src/components/collection-manage-accounts.jsx:114
 #: src/components/compose.jsx:1153
 #: src/components/custom-emojis-modal.jsx:282
 #: src/components/drafts.jsx:57
@@ -358,7 +358,7 @@ msgid "No collections."
 msgstr "No collections."
 
 #: src/components/add-remove-collections-sheet.jsx:130
-#: src/components/collection-add-edit.jsx:45
+#: src/components/collection-add-edit.jsx:47
 #: src/pages/account-collections.jsx:181
 msgid "New collection"
 msgstr "New collection"
@@ -445,20 +445,20 @@ msgstr "Remove me…"
 msgid "Follow"
 msgstr ""
 
-#: src/components/collection-add-account.jsx:93
+#: src/components/collection-add-account.jsx:96
 msgid "@{username} added to collection"
 msgstr "@{username} added to collection"
 
-#: src/components/collection-add-account.jsx:97
+#: src/components/collection-add-account.jsx:100
 msgid "Unable to add account"
 msgstr "Unable to add account"
 
-#: src/components/collection-add-account.jsx:149
+#: src/components/collection-add-account.jsx:152
 #: src/components/mention-modal.jsx:179
 msgid "Search accounts"
 msgstr "Search accounts"
 
-#: src/components/collection-add-account.jsx:198
+#: src/components/collection-add-account.jsx:202
 #: src/components/compose-poll.jsx:80
 #: src/components/compose.jsx:1809
 #: src/components/mention-modal.jsx:221
@@ -467,52 +467,52 @@ msgstr "Search accounts"
 msgid "Add"
 msgstr ""
 
-#: src/components/collection-add-account.jsx:221
+#: src/components/collection-add-account.jsx:225
 #: src/components/generic-accounts.jsx:236
 #: src/components/mention-modal.jsx:234
 msgid "Error loading accounts"
 msgstr ""
 
-#: src/components/collection-add-account.jsx:232
+#: src/components/collection-add-account.jsx:236
 msgid "These accounts may have opted out of discovery or be on a server that doesn't support collections."
 msgstr "These accounts may have opted out of discovery or be on a server that doesn't support collections."
 
-#: src/components/collection-add-account.jsx:237
+#: src/components/collection-add-account.jsx:241
 msgid "These accounts review all follow requests. Followers can add them to collections."
 msgstr "These accounts review all follow requests. Followers can add them to collections."
 
-#: src/components/collection-add-edit.jsx:45
+#: src/components/collection-add-edit.jsx:47
 msgid "Edit collection"
 msgstr "Edit collection"
 
-#: src/components/collection-add-edit.jsx:98
+#: src/components/collection-add-edit.jsx:100
 msgid "Unable to update collection."
 msgstr "Unable to update collection."
 
-#: src/components/collection-add-edit.jsx:99
+#: src/components/collection-add-edit.jsx:101
 msgid "Unable to create collection."
 msgstr "Unable to create collection."
 
-#: src/components/collection-add-edit.jsx:107
+#: src/components/collection-add-edit.jsx:109
 #: src/components/edit-profile-sheet.jsx:574
 #: src/components/list-add-edit.jsx:106
 msgctxt "label"
 msgid "Name"
 msgstr "Name"
 
-#: src/components/collection-add-edit.jsx:125
+#: src/components/collection-add-edit.jsx:127
 msgid "Description"
 msgstr "Description"
 
-#: src/components/collection-add-edit.jsx:147
+#: src/components/collection-add-edit.jsx:149
 msgid "Language"
 msgstr "Language"
 
-#: src/components/collection-add-edit.jsx:170
+#: src/components/collection-add-edit.jsx:172
 msgid "Mark as sensitive"
 msgstr "Mark as sensitive"
 
-#: src/components/collection-add-edit.jsx:184
+#: src/components/collection-add-edit.jsx:186
 #: src/components/compose.jsx:2074
 #: src/pages/collection.jsx:690
 #: src/pages/settings.jsx:383
@@ -520,13 +520,13 @@ msgstr "Mark as sensitive"
 msgid "Public"
 msgstr ""
 
-#: src/components/collection-add-edit.jsx:187
+#: src/components/collection-add-edit.jsx:189
 #: src/components/collection-card.jsx:201
 #: src/pages/collection.jsx:684
 msgid "Unlisted"
 msgstr "Unlisted"
 
-#: src/components/collection-add-edit.jsx:193
+#: src/components/collection-add-edit.jsx:195
 #: src/components/edit-profile-sheet.jsx:695
 #: src/components/list-add-edit.jsx:152
 #: src/components/quote-settings-sheet.jsx:92
@@ -536,21 +536,21 @@ msgstr "Unlisted"
 msgid "Save"
 msgstr ""
 
-#: src/components/collection-add-edit.jsx:193
+#: src/components/collection-add-edit.jsx:195
 #: src/components/list-add-edit.jsx:152
 #: src/pages/filters.jsx:572
 msgid "Create"
 msgstr ""
 
-#: src/components/collection-add-edit.jsx:200
+#: src/components/collection-add-edit.jsx:202
 msgid "Delete this collection?"
 msgstr "Delete this collection?"
 
-#: src/components/collection-add-edit.jsx:216
+#: src/components/collection-add-edit.jsx:218
 msgid "Unable to delete collection."
 msgstr "Unable to delete collection."
 
-#: src/components/collection-add-edit.jsx:226
+#: src/components/collection-add-edit.jsx:228
 #: src/components/drafts.jsx:126
 #: src/components/edit-profile-sheet.jsx:108
 #: src/components/edit-profile-sheet.jsx:120
@@ -570,38 +570,42 @@ msgstr "Collection by <0>@{username}</0>"
 msgid "Last updated: <relativeTime/>"
 msgstr "Last updated: <relativeTime/>"
 
-#: src/components/collection-manage-accounts.jsx:89
+#: src/components/collection-manage-accounts.jsx:91
 msgid "@{username} removed from collection"
 msgstr "@{username} removed from collection"
 
-#: src/components/collection-manage-accounts.jsx:93
+#: src/components/collection-manage-accounts.jsx:95
 msgid "Unable to remove account"
 msgstr "Unable to remove account"
 
-#: src/components/collection-manage-accounts.jsx:115
+#: src/components/collection-manage-accounts.jsx:118
 #: src/pages/collection.jsx:409
 msgid "Manage accounts"
 msgstr "Manage accounts"
 
-#: src/components/collection-manage-accounts.jsx:134
+#: src/components/collection-manage-accounts.jsx:137
 msgid "Pending"
 msgstr "Pending"
 
-#: src/components/collection-manage-accounts.jsx:141
+#: src/components/collection-manage-accounts.jsx:144
 msgid "Remove <0>{username}</0> from this collection?"
 msgstr "Remove <0>{username}</0> from this collection?"
 
-#: src/components/collection-manage-accounts.jsx:161
+#: src/components/collection-manage-accounts.jsx:164
 #: src/components/edit-profile-sheet.jsx:473
 #: src/components/edit-profile-sheet.jsx:565
 #: src/pages/list.jsx:388
 msgid "Remove…"
 msgstr ""
 
-#: src/components/collection-manage-accounts.jsx:175
+#: src/components/collection-manage-accounts.jsx:180
 #: src/pages/collection.jsx:650
 msgid "Add account"
 msgstr "Add account"
+
+#: src/components/collection-manage-accounts.jsx:184
+msgid "Max {maxItems} accounts"
+msgstr "Max {maxItems} accounts"
 
 #: src/components/columns.jsx:29
 #: src/components/nav-menu.jsx:189

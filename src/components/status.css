@@ -2806,6 +2806,10 @@ body:has(#modal-container .carousel) .status .media img:hover {
 .status .content :is(p, li) code {
   color: var(--green-color);
 }
+/* A code block inside a list item is not inline code */
+.status .content li pre code {
+  color: inherit;
+}
 
 /* ACTIONS */
 

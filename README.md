@@ -552,7 +552,7 @@ All design files are in the [`design`](design/) folder.
           <br />
           <sub><b>(A.Mason)</b></sub></a>
         <br />
-        <sub><b>2646 words</b></sub>
+        <sub><b>2702 words</b></sub>
         <br /><sub><b><code title="Polish">pl</code></b></sub>
       </td>
       <td align="center" valign="top">

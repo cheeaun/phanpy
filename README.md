@@ -339,6 +339,8 @@ These are self-hosted by other wonderful folks.
 
 > Note: Add yours by creating a pull request.
 
+See [COMMUNITY_DEPLOYMENTS.md](COMMUNITY_DEPLOYMENTS.md) for each deployment's version status.
+
 There are also mobile app wrappers:
 - **[iPhanpy](https://github.com/matfantinel/iphanpy)** by [@fantinel@hachyderm.io](https://hachyderm.io/@fantinel) (iOS) — [App Store](https://apps.apple.com/app/iphanpy-for-mastodon/id6755365082)
 - **[Phandroid](https://code.umrath.dev/thoralf/Phandroid)** by [@thoralf@gruene.social](https://gruene.social/@thoralf) (Android) — [Installation](https://code.umrath.dev/thoralf/Phandroid#installation)

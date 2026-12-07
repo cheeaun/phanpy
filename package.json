@@ -12,6 +12,7 @@
     "build:sizes": "NO_COLOR=true vite build 2>&1 | grep '^dist/' | node scripts/bundle-sizes-to-md.js",
     "preview": "vite preview",
     "fetch-instances": "node scripts/fetch-instances-list.js",
+    "check-deployments": "node scripts/update-community-deployments.js",
     "sourcemap": "npx source-map-explorer dist/assets/*.js",
     "bundle-visualizer": "npx vite-bundle-visualizer",
     "messages:extract": "lingui extract",

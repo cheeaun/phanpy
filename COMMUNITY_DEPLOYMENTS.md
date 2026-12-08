@@ -27,8 +27,8 @@ Generated from the list in [README.md](README.md#community-deployments); commit 
 | [phanpy.bauxite.tech](https://phanpy.bauxite.tech) | `2026.02.24` `48b2cf7` | 🕰️ outdated |
 | [halo.mookiesplace.com](https://halo.mookiesplace.com) | `2026.12.03` `261e68bf` | 🧪 dev |
 | [phanpy.mastodon.world](https://phanpy.mastodon.world) | `2026.12.02` `a5997ac3` | 🧪 dev |
-| [phanpy.blaede.family](https://phanpy.blaede.family/) | `2026.04.20` `ae839ae` | 🍴 fork |
 | [phanpy.gotosocial.social](https://phanpy.gotosocial.social/) | `2024.12.29` `a56f681` | 🍴 fork |
+| [phanpy.blaede.family](https://phanpy.blaede.family/) | — | 🔌 unreachable |
 | [phanpy.vmst.io](https://phanpy.vmst.io/) | — | 🔌 unreachable |
 | [phanpy.linuxusers.in](https://phanpy.linuxusers.in) | — | 🔌 unreachable |
 <!-- deployments-table:end -->

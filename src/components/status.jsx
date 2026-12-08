@@ -3524,6 +3524,7 @@ const QuoteStatuses = memo(
 
     if (!uniqueQuotes?.length && fallbackQuote?.quotedStatus) {
       // Just render it
+      const { quotedStatus } = fallbackQuote;
       return (
         <div
           class="status-card-container"
@@ -3534,14 +3535,13 @@ const QuoteStatuses = memo(
           <QuoteStatus
             quote={{
               // Same structure as the one in saveStatus (utils/states)
-              id,
+              id: quotedStatus.id,
               instance,
               // url
               state: fallbackQuote.state,
-              // account
               native: true,
               // Inject whole quoteStatus instead of reading from states
-              quoteStatus: fallbackQuote.quotedStatus,
+              quoteStatus: quotedStatus,
             }}
           />
         </div>

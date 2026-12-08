@@ -3,6 +3,7 @@ import { useEffect, useReducer, useState } from 'preact/hooks';
 
 import { api } from '../utils/api';
 import { getLists } from '../utils/lists';
+import { supportsVersion } from '../utils/supports';
 
 import Icon from './icon';
 import ListAddEdit from './list-add-edit';
@@ -12,6 +13,7 @@ import Modal from './modal';
 function AddRemoveListsSheet({ accountID, onClose }) {
   const { t } = useLingui();
   const { masto } = api();
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   const [uiState, setUIState] = useState('default');
   const [lists, setLists] = useState([]);
   const [listsContainingAccount, setListsContainingAccount] = useState([]);
@@ -47,7 +49,11 @@ function AddRemoveListsSheet({ accountID, onClose }) {
       )}
       <header>
         <h2>
-          <Trans>Add/Remove from Lists</Trans>
+          {customFeedsTerminology ? (
+            <Trans>Add/Remove from Custom Feeds</Trans>
+          ) : (
+            <Trans>Add/Remove from Lists</Trans>
+          )}
         </h2>
       </header>
       <main>
@@ -87,8 +93,12 @@ function AddRemoveListsSheet({ accountID, onClose }) {
                           setUIState('error');
                           alert(
                             inList
-                              ? t`Unable to remove from list.`
-                              : t`Unable to add to list.`,
+                              ? customFeedsTerminology
+                                ? t`Unable to remove from feed.`
+                                : t`Unable to remove from list.`
+                              : customFeedsTerminology
+                                ? t`Unable to add to feed.`
+                                : t`Unable to add to list.`,
                           );
                         }
                       })();
@@ -107,11 +117,19 @@ function AddRemoveListsSheet({ accountID, onClose }) {
           </p>
         ) : uiState === 'error' ? (
           <p class="ui-state">
-            <Trans>Unable to load lists.</Trans>
+            {customFeedsTerminology ? (
+              <Trans>Unable to load feeds.</Trans>
+            ) : (
+              <Trans>Unable to load lists.</Trans>
+            )}
           </p>
         ) : (
           <p class="ui-state">
-            <Trans>No lists.</Trans>
+            {customFeedsTerminology ? (
+              <Trans>No custom feeds.</Trans>
+            ) : (
+              <Trans>No lists.</Trans>
+            )}
           </p>
         )}
         <button
@@ -122,7 +140,11 @@ function AddRemoveListsSheet({ accountID, onClose }) {
         >
           <Icon icon="plus" size="l" />{' '}
           <span>
-            <Trans>New list</Trans>
+            {customFeedsTerminology ? (
+              <Trans>New custom feed</Trans>
+            ) : (
+              <Trans>New list</Trans>
+            )}
           </span>
         </button>
       </main>

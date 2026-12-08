@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 
 import supportedLanguages from '../data/status-supported-languages';
 import { api } from '../utils/api';
+import { getCollectionLimits } from '../utils/collections';
 import localeCode2Text from '../utils/localeCode2Text';
 import showToast from '../utils/show-toast';
 
@@ -18,6 +19,7 @@ function CollectionAddEdit({ collection, accountIds, onClose }) {
   const { t } = useLingui();
   const { masto } = api();
   const editMode = !!collection;
+  const collectionLimits = getCollectionLimits();
   const [uiState, setUIState] = useState('default');
   const nameFieldRef = useRef();
   const descriptionFieldRef = useRef();
@@ -112,7 +114,7 @@ function CollectionAddEdit({ collection, accountIds, onClose }) {
                   id="collection-name"
                   name="name"
                   required
-                  maxLength={40}
+                  maxLength={collectionLimits.maxNameLength}
                   disabled={uiState === 'loading'}
                   dir="auto"
                   autoFocus
@@ -128,7 +130,7 @@ function CollectionAddEdit({ collection, accountIds, onClose }) {
                   ref={descriptionFieldRef}
                   id="collection-description"
                   name="description"
-                  maxLength={100}
+                  maxLength={collectionLimits.maxDescriptionLength}
                   readOnly={uiState === 'loading'}
                   dir="auto"
                   rows={1}

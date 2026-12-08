@@ -336,9 +336,10 @@ These are self-hosted by other wonderful folks.
 - [phanpy.vmst.io](https://phanpy.vmst.io/) by [@vmstan@vmst.io](https://vmst.io/@vmstan)
 - [phanpy.linuxusers.in](https://phanpy.linuxusers.in) by [@dharmik@linuxusers.in](https://linuxusers.in/dharmik)
 - [phanpy.blablalinux.be](https://phanpy.blablalinux.be) by [@blablalinux@mastodon.blablalinux.be](https://mastodon.blablalinux.be/@blablalinux)
-- [fedi.woodpeckersnest.space](https://fedi.woodpeckersnest.space) by [@roughnecks@mastodon.social](https://mastodon.social/@roughnecks)
 
 > Note: Add yours by creating a pull request.
+
+See [COMMUNITY_DEPLOYMENTS.md](COMMUNITY_DEPLOYMENTS.md) for each deployment's version status.
 
 There are also mobile app wrappers:
 - **[iPhanpy](https://github.com/matfantinel/iphanpy)** by [@fantinel@hachyderm.io](https://hachyderm.io/@fantinel) (iOS) — [App Store](https://apps.apple.com/app/iphanpy-for-mastodon/id6755365082)
@@ -553,7 +554,7 @@ All design files are in the [`design`](design/) folder.
           <br />
           <sub><b>(A.Mason)</b></sub></a>
         <br />
-        <sub><b>2646 words</b></sub>
+        <sub><b>2702 words</b></sub>
         <br /><sub><b><code title="Polish">pl</code></b></sub>
       </td>
       <td align="center" valign="top">

@@ -65,6 +65,7 @@ export const getCurrentAccID = mem(getCurrentAccountID, {
 export function setCurrentAccountID(id) {
   getCurrentAccID.cache.clear();
   getCurrentAcc.cache.clear();
+  clearInstanceCache();
   try {
     store.session.set('currentAccount', id);
   } catch (e) {}
@@ -177,6 +178,11 @@ export function getCurrentNodeInfo() {
     console.error(e);
     return {};
   }
+}
+
+export function clearInstanceCache() {
+  currentInstance = null;
+  currentNodeInfo = null;
 }
 
 // Massage these instance configurations to match the Mastodon API

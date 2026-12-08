@@ -9,13 +9,12 @@ import { useSnapshot } from 'valtio';
 
 import { api } from '../utils/api';
 import { isSupported as collectionsSupported } from '../utils/collections';
-import { SAVE_TERMINOLOGY } from '../utils/flags';
 import { getLists } from '../utils/lists';
 import safeBoundingBoxPadding from '../utils/safe-bounding-box-padding';
 import states from '../utils/states';
 import store from '../utils/store';
 import { getAccounts, getCurrentAccountID } from '../utils/store-utils';
-import supports from '../utils/supports';
+import supports, { supportsVersion } from '../utils/supports';
 
 import Avatar from './avatar';
 import Icon from './icon';
@@ -238,7 +237,7 @@ function NavMenu(props) {
               <MenuLink to="/b">
                 <Icon icon="bookmark" size="l" />{' '}
                 <span>
-                  {SAVE_TERMINOLOGY ? (
+                  {supportsVersion('mastodon', '>=5') ? (
                     <Trans>Saved Posts</Trans>
                   ) : (
                     <Trans>Bookmarks</Trans>
@@ -437,6 +436,7 @@ function NavMenu(props) {
 }
 
 function ListMenu({ menuState }) {
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   const supportsLists = supports('@mastodon/lists');
   const [lists, setLists] = useState([]);
   useEffect(() => {
@@ -455,7 +455,11 @@ function ListMenu({ menuState }) {
         <>
           <Icon icon="list" size="l" />
           <span class="menu-grow">
-            <Trans>Lists</Trans>
+            {customFeedsTerminology ? (
+              <Trans>Custom Feeds</Trans>
+            ) : (
+              <Trans>Lists</Trans>
+            )}
           </span>
           <Icon icon="chevron-right" />
         </>
@@ -463,7 +467,11 @@ function ListMenu({ menuState }) {
     >
       <MenuLink to="/l">
         <span>
-          <Trans>All Lists</Trans>
+          {customFeedsTerminology ? (
+            <Trans>All Custom Feeds</Trans>
+          ) : (
+            <Trans>All Lists</Trans>
+          )}
         </span>
       </MenuLink>
       {lists?.length > 0 && (
@@ -490,7 +498,11 @@ function ListMenu({ menuState }) {
       <MenuLink to="/l">
         <Icon icon="list" size="l" />
         <span>
-          <Trans>Lists</Trans>
+          {customFeedsTerminology ? (
+            <Trans>Custom Feeds</Trans>
+          ) : (
+            <Trans>Lists</Trans>
+          )}
         </span>
       </MenuLink>
     )

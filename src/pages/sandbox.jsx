@@ -82,6 +82,8 @@ const MOCK_STATUS = ({ toggles = {} } = {}) => {
   const hashtagsContent = `<p>This is a test status with hashtags. <a href="https://example.social/tags/coding" class="hashtag" rel="tag">#coding</a> <a href="https://example.social/tags/webdev" class="hashtag" rel="tag">#webdev</a> <a href="https://example.social/tags/javascript" class="hashtag" rel="tag">#javascript</a> <a href="https://example.social/tags/reactjs" class="hashtag" rel="tag">#reactjs</a> <a href="https://example.social/tags/preact" class="hashtag" rel="tag">#preact</a></p><p>Hashtags should be formatted and clickable.</p>`;
   const mentionsContent = `<p>This is a test status with mentions. Hello <a href="https://example.social/@cheeaun" class="u-url mention">@cheeaun</a> and <a href="https://example.social/@test" class="u-url mention">@test</a>! What do you think about this <a href="https://example.social/@another_user" class="u-url mention">@another_user</a>?</p><p>Mentions should be highlighted and clickable.</p>`;
   const mathContent = `<p>This is a test status with mathematical expressions. Here's an inline formula \\( E = mc^2 \\) and a display formula:</p><p>\\[ \\frac{\\left(n!\\right)^2}{2}\\sum _{k=0}^m\\frac{1}{n-k}{n-k \\choose k}^2 \\]</p><p>The MathBlock component should detect and offer to render these LaTeX expressions.</p>`;
+  const codeContent = `<p>This is a test status with inline <code>code</code> and a code block:</p><pre><code>const foo = 'bar';
+console.log(foo);</code></pre>`;
 
   const base = {
     // Random ID to un-memoize Status
@@ -112,7 +114,9 @@ const MOCK_STATUS = ({ toggles = {} } = {}) => {
                     ? mentionsContent
                     : contentType === 'math'
                       ? mathContent
-                      : shortContent
+                      : contentType === 'code'
+                        ? codeContent
+                        : shortContent
         : '',
     visibility: toggles.visibility || 'public',
     createdAt: new Date().toISOString(),
@@ -1479,6 +1483,18 @@ export default function Sandbox() {
                         disabled={!toggleState.hasContent}
                       />
                       <span>With math</span>
+                    </label>
+                  </li>
+                  <li>
+                    <label>
+                      <input
+                        type="radio"
+                        name="contentType"
+                        checked={toggleState.contentType === 'code'}
+                        onChange={() => updateToggles({ contentType: 'code' })}
+                        disabled={!toggleState.hasContent}
+                      />
+                      <span>With code</span>
                     </label>
                   </li>
                 </ul>

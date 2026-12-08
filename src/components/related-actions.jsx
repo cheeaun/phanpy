@@ -13,11 +13,12 @@ import {
 import i18nDuration from '../utils/i18n-duration';
 import isSearchEnabled from '../utils/is-search-enabled';
 import niceDateTime from '../utils/nice-date-time';
+import resolveValue from '../utils/resolve-value';
 import showCompose from '../utils/show-compose';
 import showToast from '../utils/show-toast';
 import states from '../utils/states';
 import { getCurrentAccountID, updateAccount } from '../utils/store-utils';
-import supports from '../utils/supports';
+import supports, { supportsVersion } from '../utils/supports';
 
 import { handleScannerClick } from './account-info';
 import AddRemoveCollectionsSheet from './add-remove-collections-sheet';
@@ -69,6 +70,7 @@ function RelatedActions({
 }) {
   if (!info) return null;
   const { _, t } = useLingui();
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   const {
     masto: currentMasto,
     instance: currentInstance,
@@ -508,7 +510,11 @@ function RelatedActions({
                     {lists.length ? (
                       <>
                         <small class="menu-grow">
-                          <Trans>Add/Remove from Lists</Trans>
+                          {customFeedsTerminology ? (
+                            <Trans>Add/Remove from Custom Feeds</Trans>
+                          ) : (
+                            <Trans>Add/Remove from Lists</Trans>
+                          )}
                           <br />
                           <span class="more-insignificant">
                             {lists.map((list) => list.title).join(', ')}
@@ -518,7 +524,11 @@ function RelatedActions({
                       </>
                     ) : (
                       <span>
-                        <Trans>Add/Remove from Lists</Trans>
+                        {customFeedsTerminology ? (
+                          <Trans>Add/Remove from Custom Feeds</Trans>
+                        ) : (
+                          <Trans>Add/Remove from Lists</Trans>
+                        )}
                       </span>
                     )}
                   </MenuItem>
@@ -723,12 +733,11 @@ function RelatedActions({
                                 setRelationship(newRelationship);
                                 setRelationshipUIState('default');
                                 showToast(
-                                  t`Muted @${username} for ${
-                                    typeof MUTE_DURATIONS_LABELS[duration] ===
-                                    'function'
-                                      ? MUTE_DURATIONS_LABELS[duration]()
-                                      : _(MUTE_DURATIONS_LABELS[duration])
-                                  }`,
+                                  t`Muted @${username} for ${_(
+                                    resolveValue(
+                                      MUTE_DURATIONS_LABELS[duration],
+                                    ),
+                                  )}`,
                                 );
                                 states.reloadGenericAccounts.id = 'mute';
                                 states.reloadGenericAccounts.counter++;
@@ -740,9 +749,7 @@ function RelatedActions({
                             })();
                           }}
                         >
-                          {typeof MUTE_DURATIONS_LABELS[duration] === 'function'
-                            ? MUTE_DURATIONS_LABELS[duration]()
-                            : _(MUTE_DURATIONS_LABELS[duration])}
+                          {_(resolveValue(MUTE_DURATIONS_LABELS[duration]))}
                         </MenuItem>
                       ))}
                     </div>

@@ -43,18 +43,18 @@ msgid "Mutual"
 msgstr ""
 
 #: src/components/account-block.jsx:255
-#: src/components/related-actions.jsx:1018
+#: src/components/related-actions.jsx:1025
 msgid "Requested"
 msgstr ""
 
 #: src/components/account-block.jsx:259
-#: src/components/related-actions.jsx:1009
+#: src/components/related-actions.jsx:1016
 msgctxt "follow state"
 msgid "Following"
 msgstr "Following"
 
 #: src/components/account-block.jsx:263
-#: src/components/related-actions.jsx:224
+#: src/components/related-actions.jsx:226
 msgid "Follows you"
 msgstr ""
 
@@ -164,24 +164,24 @@ msgid "<0>{displayName}</0> has indicated that their new account is now:"
 msgstr "<0>{displayName}</0> has indicated that their new account is now:"
 
 #: src/components/account-info.jsx:621
-#: src/components/related-actions.jsx:571
+#: src/components/related-actions.jsx:581
 msgid "Handle copied"
 msgstr "Handle copied"
 
 #: src/components/account-info.jsx:624
-#: src/components/related-actions.jsx:574
+#: src/components/related-actions.jsx:584
 msgid "Unable to copy handle"
 msgstr "Unable to copy handle"
 
 #: src/components/account-info.jsx:630
-#: src/components/related-actions.jsx:580
+#: src/components/related-actions.jsx:590
 msgid "Copy handle"
 msgstr ""
 
 #: src/components/account-info.jsx:648
-#: src/components/related-actions.jsx:648
-#: src/components/related-actions.jsx:923
-#: src/components/shortcuts-settings.jsx:1109
+#: src/components/related-actions.jsx:658
+#: src/components/related-actions.jsx:930
+#: src/components/shortcuts-settings.jsx:1131
 msgid "QR code"
 msgstr "QR code"
 
@@ -199,7 +199,7 @@ msgstr "View profile header"
 
 #: src/components/account-info.jsx:708
 #: src/components/edit-profile-sheet.jsx:267
-#: src/components/related-actions.jsx:937
+#: src/components/related-actions.jsx:944
 msgid "Edit profile"
 msgstr ""
 
@@ -287,7 +287,7 @@ msgstr "View post stats"
 
 #: src/components/account-sheet.jsx:38
 #: src/components/add-remove-collections-sheet.jsx:49
-#: src/components/add-remove-lists-sheet.jsx:45
+#: src/components/add-remove-lists-sheet.jsx:47
 #: src/components/boosts-carousel-info-sheet.jsx:19
 #: src/components/collection-add-account.jsx:137
 #: src/components/collection-add-edit.jsx:42
@@ -301,8 +301,8 @@ msgstr "View post stats"
 #: src/components/gif-picker-modal.jsx:71
 #: src/components/import-accounts-selection.jsx:81
 #: src/components/import-export-accounts.jsx:108
-#: src/components/keyboard-shortcuts-help.jsx:54
-#: src/components/list-add-edit.jsx:37
+#: src/components/keyboard-shortcuts-help.jsx:55
+#: src/components/list-add-edit.jsx:42
 #: src/components/media-alt-modal.jsx:43
 #: src/components/media-attachment.jsx:420
 #: src/components/media-modal.jsx:362
@@ -318,16 +318,16 @@ msgstr "View post stats"
 #: src/components/quotes-modal.jsx:76
 #: src/components/report-collection.jsx:33
 #: src/components/report-modal.jsx:118
-#: src/components/shortcuts-settings.jsx:257
-#: src/components/shortcuts-settings.jsx:610
-#: src/components/shortcuts-settings.jsx:811
+#: src/components/shortcuts-settings.jsx:267
+#: src/components/shortcuts-settings.jsx:620
+#: src/components/shortcuts-settings.jsx:827
 #: src/components/status.jsx:3607
 #: src/components/status.jsx:3816
 #: src/components/translated-bio-sheet.jsx:21
 #: src/pages/accounts.jsx:74
 #: src/pages/catchup.jsx:1736
-#: src/pages/filters.jsx:225
-#: src/pages/list.jsx:302
+#: src/pages/filters.jsx:230
+#: src/pages/list.jsx:320
 #: src/pages/notifications.jsx:1135
 #: src/pages/scheduled-posts.jsx:288
 #: src/pages/settings.jsx:101
@@ -336,7 +336,7 @@ msgid "Close"
 msgstr ""
 
 #: src/components/add-remove-collections-sheet.jsx:54
-#: src/components/related-actions.jsx:496
+#: src/components/related-actions.jsx:498
 msgid "Add/Remove from Collections"
 msgstr "Add/Remove from Collections"
 
@@ -363,32 +363,61 @@ msgstr "No collections."
 msgid "New collection"
 msgstr "New collection"
 
-#: src/components/add-remove-lists-sheet.jsx:50
-#: src/components/related-actions.jsx:511
-#: src/components/related-actions.jsx:521
+#: src/components/add-remove-lists-sheet.jsx:53
+#: src/components/related-actions.jsx:514
+#: src/components/related-actions.jsx:528
+msgid "Add/Remove from Custom Feeds"
+msgstr "Add/Remove from Custom Feeds"
+
+#: src/components/add-remove-lists-sheet.jsx:55
+#: src/components/related-actions.jsx:516
+#: src/components/related-actions.jsx:530
 msgid "Add/Remove from Lists"
 msgstr ""
 
-#: src/components/add-remove-lists-sheet.jsx:90
+#: src/components/add-remove-lists-sheet.jsx:97
+msgid "Unable to remove from feed."
+msgstr "Unable to remove from feed."
+
+#: src/components/add-remove-lists-sheet.jsx:98
 msgid "Unable to remove from list."
 msgstr "Unable to remove from list."
 
-#: src/components/add-remove-lists-sheet.jsx:91
+#: src/components/add-remove-lists-sheet.jsx:100
+msgid "Unable to add to feed."
+msgstr "Unable to add to feed."
+
+#: src/components/add-remove-lists-sheet.jsx:101
 msgid "Unable to add to list."
 msgstr "Unable to add to list."
 
-#: src/components/add-remove-lists-sheet.jsx:110
-#: src/pages/lists.jsx:131
+#: src/components/add-remove-lists-sheet.jsx:121
+#: src/pages/lists.jsx:158
+msgid "Unable to load feeds."
+msgstr "Unable to load feeds."
+
+#: src/components/add-remove-lists-sheet.jsx:123
+#: src/pages/lists.jsx:160
 msgid "Unable to load lists."
 msgstr ""
 
-#: src/components/add-remove-lists-sheet.jsx:114
+#: src/components/add-remove-lists-sheet.jsx:129
+msgid "No custom feeds."
+msgstr "No custom feeds."
+
+#: src/components/add-remove-lists-sheet.jsx:131
 msgid "No lists."
 msgstr ""
 
-#: src/components/add-remove-lists-sheet.jsx:125
-#: src/components/list-add-edit.jsx:41
-#: src/pages/lists.jsx:62
+#: src/components/add-remove-lists-sheet.jsx:144
+#: src/components/list-add-edit.jsx:52
+#: src/pages/lists.jsx:72
+msgid "New custom feed"
+msgstr "New custom feed"
+
+#: src/components/add-remove-lists-sheet.jsx:146
+#: src/components/list-add-edit.jsx:53
+#: src/pages/lists.jsx:72
 msgid "New list"
 msgstr ""
 
@@ -439,8 +468,8 @@ msgid "Remove me…"
 msgstr "Remove me…"
 
 #: src/components/collection-account-actions.jsx:107
-#: src/components/related-actions.jsx:1028
-#: src/components/related-actions.jsx:1032
+#: src/components/related-actions.jsx:1035
+#: src/components/related-actions.jsx:1039
 #: src/pages/hashtag.jsx:294
 msgid "Follow"
 msgstr ""
@@ -462,8 +491,8 @@ msgstr "Search accounts"
 #: src/components/compose-poll.jsx:80
 #: src/components/compose.jsx:1809
 #: src/components/mention-modal.jsx:221
-#: src/components/shortcuts-settings.jsx:742
-#: src/pages/list.jsx:388
+#: src/components/shortcuts-settings.jsx:758
+#: src/pages/list.jsx:414
 msgid "Add"
 msgstr ""
 
@@ -495,7 +524,7 @@ msgstr "Unable to create collection."
 
 #: src/components/collection-add-edit.jsx:109
 #: src/components/edit-profile-sheet.jsx:574
-#: src/components/list-add-edit.jsx:106
+#: src/components/list-add-edit.jsx:123
 msgctxt "label"
 msgid "Name"
 msgstr "Name"
@@ -528,17 +557,17 @@ msgstr "Unlisted"
 
 #: src/components/collection-add-edit.jsx:195
 #: src/components/edit-profile-sheet.jsx:695
-#: src/components/list-add-edit.jsx:152
+#: src/components/list-add-edit.jsx:199
 #: src/components/quote-settings-sheet.jsx:92
-#: src/components/shortcuts-settings.jsx:742
-#: src/pages/filters.jsx:572
+#: src/components/shortcuts-settings.jsx:758
+#: src/pages/filters.jsx:575
 #: src/pages/notifications.jsx:1207
 msgid "Save"
 msgstr ""
 
 #: src/components/collection-add-edit.jsx:195
-#: src/components/list-add-edit.jsx:152
-#: src/pages/filters.jsx:572
+#: src/components/list-add-edit.jsx:199
+#: src/pages/filters.jsx:575
 msgid "Create"
 msgstr ""
 
@@ -554,9 +583,9 @@ msgstr "Unable to delete collection."
 #: src/components/drafts.jsx:126
 #: src/components/edit-profile-sheet.jsx:108
 #: src/components/edit-profile-sheet.jsx:120
-#: src/components/list-add-edit.jsx:188
+#: src/components/list-add-edit.jsx:243
 #: src/components/status.jsx:1722
-#: src/pages/filters.jsx:605
+#: src/pages/filters.jsx:608
 #: src/pages/scheduled-posts.jsx:398
 msgid "Delete…"
 msgstr ""
@@ -594,7 +623,7 @@ msgstr "Remove <0>{username}</0> from this collection?"
 #: src/components/collection-manage-accounts.jsx:164
 #: src/components/edit-profile-sheet.jsx:473
 #: src/components/edit-profile-sheet.jsx:565
-#: src/pages/list.jsx:388
+#: src/pages/list.jsx:414
 msgid "Remove…"
 msgstr ""
 
@@ -608,13 +637,13 @@ msgid "Max {maxItems} accounts"
 msgstr "Max {maxItems} accounts"
 
 #: src/components/columns.jsx:29
-#: src/components/nav-menu.jsx:189
-#: src/components/shortcuts-settings.jsx:145
+#: src/components/nav-menu.jsx:188
+#: src/components/shortcuts-settings.jsx:149
 #: src/components/timeline.jsx:563
 #: src/components/timeline2.jsx:620
 #: src/pages/account-collections.jsx:142
 #: src/pages/catchup.jsx:1032
-#: src/pages/filters.jsx:90
+#: src/pages/filters.jsx:95
 #: src/pages/followed-hashtags.jsx:41
 #: src/pages/home.jsx:55
 #: src/pages/home.jsx:63
@@ -629,7 +658,7 @@ msgid "Compose"
 msgstr ""
 
 #: src/components/compose-button.jsx:188
-#: src/components/nav-menu.jsx:285
+#: src/components/nav-menu.jsx:284
 #: src/pages/scheduled-posts.jsx:31
 #: src/pages/scheduled-posts.jsx:78
 msgid "Scheduled Posts"
@@ -646,9 +675,9 @@ msgstr "Choice {0}"
 
 #: src/components/compose-poll.jsx:64
 #: src/components/media-attachment.jsx:384
-#: src/components/shortcuts-settings.jsx:753
+#: src/components/shortcuts-settings.jsx:769
 #: src/pages/catchup.jsx:1233
-#: src/pages/filters.jsx:415
+#: src/pages/filters.jsx:420
 msgid "Remove"
 msgstr ""
 
@@ -813,21 +842,21 @@ msgstr "Quote settings"
 
 #: src/components/compose.jsx:2006
 #: src/components/quote-settings-sheet.jsx:82
-#: src/components/status.jsx:304
+#: src/components/status.jsx:303
 #: src/pages/settings.jsx:431
 msgid "Anyone can quote"
 msgstr "Anyone can quote"
 
 #: src/components/compose.jsx:2009
 #: src/components/quote-settings-sheet.jsx:85
-#: src/components/status.jsx:305
+#: src/components/status.jsx:304
 #: src/pages/settings.jsx:434
 msgid "Your followers can quote"
 msgstr "Your followers can quote"
 
 #: src/components/compose.jsx:2012
 #: src/components/quote-settings-sheet.jsx:88
-#: src/components/status.jsx:306
+#: src/components/status.jsx:305
 #: src/pages/settings.jsx:437
 msgid "Only you can quote"
 msgstr "Only you can quote"
@@ -837,8 +866,8 @@ msgid "Quotes can't be embedded in private mentions."
 msgstr "Quotes can't be embedded in private mentions."
 
 #: src/components/compose.jsx:2079
-#: src/components/nav-menu.jsx:372
-#: src/components/shortcuts-settings.jsx:171
+#: src/components/nav-menu.jsx:371
+#: src/components/shortcuts-settings.jsx:180
 #: src/utils/visibility-text.jsx:5
 msgid "Local"
 msgstr ""
@@ -860,7 +889,7 @@ msgid "Schedule"
 msgstr "Schedule"
 
 #: src/components/compose.jsx:2147
-#: src/components/keyboard-shortcuts-help.jsx:166
+#: src/components/keyboard-shortcuts-help.jsx:167
 #: src/components/status.jsx:1126
 #: src/components/status.jsx:1175
 #: src/components/status.jsx:2237
@@ -976,7 +1005,7 @@ msgid "Media"
 msgstr ""
 
 #: src/components/drafts.jsx:283
-#: src/components/keyboard-shortcuts-help.jsx:195
+#: src/components/keyboard-shortcuts-help.jsx:196
 #: src/components/status.jsx:780
 msgid "Quote"
 msgstr ""
@@ -1010,7 +1039,7 @@ msgstr "Exit"
 #: src/components/notification.jsx:886
 #: src/components/notification.jsx:904
 #: src/components/notification.jsx:955
-#: src/components/related-actions.jsx:280
+#: src/components/related-actions.jsx:282
 #: src/components/status.jsx:2262
 #: src/components/status.jsx:2279
 #: src/components/status.jsx:2423
@@ -1020,7 +1049,7 @@ msgstr "Exit"
 #: src/pages/accounts.jsx:180
 #: src/pages/collection.jsx:288
 #: src/pages/hashtag.jsx:232
-#: src/pages/list.jsx:171
+#: src/pages/list.jsx:183
 #: src/pages/public.jsx:147
 #: src/pages/scheduled-posts.jsx:89
 #: src/pages/status.jsx:1627
@@ -1029,13 +1058,13 @@ msgid "More"
 msgstr ""
 
 #: src/components/edit-profile-sheet.jsx:94
-#: src/components/shortcuts-settings.jsx:378
+#: src/components/shortcuts-settings.jsx:384
 #: src/pages/accounts.jsx:247
 msgid "Move up"
 msgstr ""
 
 #: src/components/edit-profile-sheet.jsx:100
-#: src/components/shortcuts-settings.jsx:394
+#: src/components/shortcuts-settings.jsx:400
 #: src/pages/accounts.jsx:262
 msgid "Move down"
 msgstr ""
@@ -1153,7 +1182,7 @@ msgstr ""
 #: src/components/quotes-modal.jsx:129
 #: src/components/timeline.jsx:645
 #: src/pages/account-collections.jsx:234
-#: src/pages/list.jsx:321
+#: src/pages/list.jsx:339
 #: src/pages/notifications.jsx:1115
 #: src/pages/search.jsx:553
 #: src/pages/status.jsx:1747
@@ -1218,7 +1247,7 @@ msgid "Import/Export <0>Accounts</0>"
 msgstr "Import/Export <0>Accounts</0>"
 
 #: src/components/import-export-accounts.jsx:128
-#: src/components/shortcuts-settings.jsx:826
+#: src/components/shortcuts-settings.jsx:842
 msgid "Import"
 msgstr ""
 
@@ -1227,7 +1256,7 @@ msgid "Select file…"
 msgstr "Select file…"
 
 #: src/components/import-export-accounts.jsx:151
-#: src/components/shortcuts-settings.jsx:1076
+#: src/components/shortcuts-settings.jsx:1098
 msgid "Export"
 msgstr ""
 
@@ -1246,141 +1275,141 @@ msgstr "No login information or account access details are stored in the exporte
 msgid "<0>{key1}</0> then <1>{key2}</1>"
 msgstr "<0>{key1}</0> then <1>{key2}</1>"
 
-#: src/components/keyboard-shortcuts-help.jsx:58
-#: src/components/nav-menu.jsx:394
+#: src/components/keyboard-shortcuts-help.jsx:59
+#: src/components/nav-menu.jsx:393
 #: src/pages/catchup.jsx:1774
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:66
+#: src/components/keyboard-shortcuts-help.jsx:67
 msgid "Keyboard shortcuts help"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:70
+#: src/components/keyboard-shortcuts-help.jsx:71
 #: src/pages/catchup.jsx:1799
 msgid "Next post"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:74
+#: src/components/keyboard-shortcuts-help.jsx:75
 #: src/pages/catchup.jsx:1807
 msgid "Previous post"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:78
+#: src/components/keyboard-shortcuts-help.jsx:79
 msgid "Skip carousel to next post"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:80
+#: src/components/keyboard-shortcuts-help.jsx:81
 msgid "<0>Shift</0> + <1>j</1>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:86
+#: src/components/keyboard-shortcuts-help.jsx:87
 msgid "Skip carousel to previous post"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:88
+#: src/components/keyboard-shortcuts-help.jsx:89
 msgid "<0>Shift</0> + <1>k</1>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:94
+#: src/components/keyboard-shortcuts-help.jsx:95
 msgid "Load new posts"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:98
+#: src/components/keyboard-shortcuts-help.jsx:99
 #: src/pages/catchup.jsx:1831
 msgid "Open post details"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:102
+#: src/components/keyboard-shortcuts-help.jsx:103
 msgid "Open media or post details"
 msgstr "Open media or post details"
 
-#: src/components/keyboard-shortcuts-help.jsx:107
+#: src/components/keyboard-shortcuts-help.jsx:108
 msgid "Expand content warning or<0/>toggle expanded/collapsed thread"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:116
+#: src/components/keyboard-shortcuts-help.jsx:117
 msgid "Close post or dialogs"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:118
+#: src/components/keyboard-shortcuts-help.jsx:119
 msgid "<0>Esc</0> or <1>Backspace</1>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:124
+#: src/components/keyboard-shortcuts-help.jsx:125
 msgid "Focus column in multi-column mode"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:126
+#: src/components/keyboard-shortcuts-help.jsx:127
 msgid "<0>1</0> to <1>9</1>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:132
+#: src/components/keyboard-shortcuts-help.jsx:133
 msgid "Focus next column in multi-column mode"
 msgstr "Focus next column in multi-column mode"
 
-#: src/components/keyboard-shortcuts-help.jsx:136
+#: src/components/keyboard-shortcuts-help.jsx:137
 msgid "Focus previous column in multi-column mode"
 msgstr "Focus previous column in multi-column mode"
 
-#: src/components/keyboard-shortcuts-help.jsx:140
+#: src/components/keyboard-shortcuts-help.jsx:141
 msgid "Compose new post"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:144
+#: src/components/keyboard-shortcuts-help.jsx:145
 msgid "Compose new post (new window)"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:147
+#: src/components/keyboard-shortcuts-help.jsx:148
 msgid "<0>Shift</0> + <1>c</1>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:153
+#: src/components/keyboard-shortcuts-help.jsx:154
 msgid "Send post"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:155
+#: src/components/keyboard-shortcuts-help.jsx:156
 msgid "<0>Ctrl</0> + <1>Enter</1> or <2>⌘</2> + <3>Enter</3>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:162
-#: src/components/nav-menu.jsx:357
+#: src/components/keyboard-shortcuts-help.jsx:163
+#: src/components/nav-menu.jsx:356
 #: src/components/search-form.jsx:211
 #: src/components/shortcuts-settings.jsx:56
-#: src/components/shortcuts-settings.jsx:185
+#: src/components/shortcuts-settings.jsx:194
 #: src/pages/search.jsx:56
 #: src/pages/search.jsx:447
 msgid "Search"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:170
+#: src/components/keyboard-shortcuts-help.jsx:171
 msgid "Reply (new window)"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:173
+#: src/components/keyboard-shortcuts-help.jsx:174
 msgid "<0>Shift</0> + <1>r</1>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:179
+#: src/components/keyboard-shortcuts-help.jsx:180
 msgid "Like (favourite)"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:181
+#: src/components/keyboard-shortcuts-help.jsx:182
 msgid "<0>l</0> or <1>f</1>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:187
+#: src/components/keyboard-shortcuts-help.jsx:188
 #: src/components/status.jsx:1218
 #: src/components/status.jsx:3076
 #: src/components/status.jsx:3157
 msgid "Boost"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:189
+#: src/components/keyboard-shortcuts-help.jsx:190
 msgid "<0>Shift</0> + <1>b</1>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:200
+#: src/components/keyboard-shortcuts-help.jsx:201
 #: src/components/status.jsx:1331
 #: src/components/status.jsx:3193
 #: src/components/status.jsx:3207
@@ -1388,84 +1417,118 @@ msgctxt "saved post"
 msgid "Save"
 msgstr "Save"
 
-#: src/components/keyboard-shortcuts-help.jsx:204
+#: src/components/keyboard-shortcuts-help.jsx:205
 #: src/components/status.jsx:1335
 #: src/components/status.jsx:3202
 #: src/components/status.jsx:3216
 msgid "Bookmark"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:208
+#: src/components/keyboard-shortcuts-help.jsx:209
 msgid "Toggle Cloak mode"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:210
+#: src/components/keyboard-shortcuts-help.jsx:211
 msgid "<0>Shift</0> + <1>Alt</1> + <2>k</2>"
 msgstr ""
 
-#: src/components/keyboard-shortcuts-help.jsx:216
+#: src/components/keyboard-shortcuts-help.jsx:217
 msgid "Go to Home"
 msgstr "Go to Home"
 
-#: src/components/keyboard-shortcuts-help.jsx:220
+#: src/components/keyboard-shortcuts-help.jsx:221
 msgid "Go to Notifications"
 msgstr "Go to Notifications"
 
-#: src/components/keyboard-shortcuts-help.jsx:224
+#: src/components/keyboard-shortcuts-help.jsx:225
 msgid "Go to Settings"
 msgstr "Go to Settings"
 
-#: src/components/keyboard-shortcuts-help.jsx:228
+#: src/components/keyboard-shortcuts-help.jsx:229
 msgid "Go to Profile"
 msgstr "Go to Profile"
 
-#: src/components/keyboard-shortcuts-help.jsx:233
+#: src/components/keyboard-shortcuts-help.jsx:234
 msgid "Go to Saved Posts"
 msgstr "Go to Saved Posts"
 
-#: src/components/keyboard-shortcuts-help.jsx:234
+#: src/components/keyboard-shortcuts-help.jsx:235
 msgid "Go to Bookmarks"
 msgstr "Go to Bookmarks"
 
-#: src/components/list-add-edit.jsx:41
+#: src/components/list-add-edit.jsx:49
+msgid "Edit feed"
+msgstr "Edit feed"
+
+#: src/components/list-add-edit.jsx:50
 msgid "Edit list"
 msgstr ""
 
-#: src/components/list-add-edit.jsx:97
+#: src/components/list-add-edit.jsx:111
+msgid "Unable to edit feed."
+msgstr "Unable to edit feed."
+
+#: src/components/list-add-edit.jsx:112
 msgid "Unable to edit list."
 msgstr ""
 
-#: src/components/list-add-edit.jsx:98
+#: src/components/list-add-edit.jsx:114
+msgid "Unable to create feed."
+msgstr "Unable to create feed."
+
+#: src/components/list-add-edit.jsx:115
 msgid "Unable to create list."
 msgstr ""
 
-#: src/components/list-add-edit.jsx:126
-msgid "Show replies to list members"
-msgstr ""
+#: src/components/list-add-edit.jsx:148
+msgid "Show replies"
+msgstr "Show replies"
 
-#: src/components/list-add-edit.jsx:129
-msgid "Show replies to people I follow"
-msgstr ""
+#: src/components/list-add-edit.jsx:161
+msgid "To feed members only"
+msgstr "To feed members only"
 
-#: src/components/list-add-edit.jsx:132
-msgid "Don't show replies"
-msgstr ""
+#: src/components/list-add-edit.jsx:163
+msgid "To list members only"
+msgstr "To list members only"
 
-#: src/components/list-add-edit.jsx:146
+#: src/components/list-add-edit.jsx:175
+msgid "To anyone I follow"
+msgstr "To anyone I follow"
+
+#: src/components/list-add-edit.jsx:189
+msgid "Hide posts in this feed from Home/Following"
+msgstr "Hide posts in this feed from Home/Following"
+
+#: src/components/list-add-edit.jsx:191
 msgid "Hide posts on this list from Home/Following"
 msgstr ""
 
-#: src/components/list-add-edit.jsx:159
+#: src/components/list-add-edit.jsx:208
+msgid "Delete this feed?"
+msgstr "Delete this feed?"
+
+#: src/components/list-add-edit.jsx:209
 msgid "Delete this list?"
 msgstr ""
 
-#: src/components/list-add-edit.jsx:178
+#: src/components/list-add-edit.jsx:231
+msgid "Unable to delete feed."
+msgstr "Unable to delete feed."
+
+#: src/components/list-add-edit.jsx:232
 msgid "Unable to delete list."
 msgstr ""
 
-#: src/components/list-exclusive-badge.jsx:14
-#: src/pages/list.jsx:179
-#: src/pages/lists.jsx:107
+#: src/components/list-exclusive-badge.jsx:19
+#: src/pages/list.jsx:192
+#: src/pages/lists.jsx:120
+msgid "Posts in this feed are hidden from Home/Following"
+msgstr "Posts in this feed are hidden from Home/Following"
+
+#: src/components/list-exclusive-badge.jsx:20
+#: src/pages/list.jsx:196
+#: src/pages/lists.jsx:124
 msgid "Posts on this list are hidden from Home/Following"
 msgstr "Posts on this list are hidden from Home/Following"
 
@@ -1657,20 +1720,20 @@ msgstr ""
 msgid "Post updated. Check it out."
 msgstr ""
 
-#: src/components/nav-menu.jsx:131
+#: src/components/nav-menu.jsx:130
 msgid "Menu"
 msgstr ""
 
-#: src/components/nav-menu.jsx:167
+#: src/components/nav-menu.jsx:166
 msgid "Reload page now to update?"
 msgstr ""
 
-#: src/components/nav-menu.jsx:179
+#: src/components/nav-menu.jsx:178
 msgid "New update available…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:198
-#: src/components/shortcuts-settings.jsx:146
+#: src/components/nav-menu.jsx:197
+#: src/components/shortcuts-settings.jsx:150
 #: src/pages/following.jsx:23
 #: src/pages/following.jsx:156
 #: src/pages/following2.jsx:18
@@ -1679,17 +1742,17 @@ msgctxt "section title"
 msgid "Following"
 msgstr "Following"
 
-#: src/components/nav-menu.jsx:205
-#: src/components/shortcuts-settings.jsx:63
-#: src/components/shortcuts-settings.jsx:227
+#: src/components/nav-menu.jsx:204
+#: src/components/shortcuts-settings.jsx:66
+#: src/components/shortcuts-settings.jsx:237
 #: src/pages/catchup.jsx:1027
 #: src/pages/welcome.jsx:154
 msgid "Catch-up"
 msgstr ""
 
-#: src/components/nav-menu.jsx:212
-#: src/components/shortcuts-settings.jsx:62
-#: src/components/shortcuts-settings.jsx:152
+#: src/components/nav-menu.jsx:211
+#: src/components/shortcuts-settings.jsx:65
+#: src/components/shortcuts-settings.jsx:156
 #: src/pages/home.jsx:252
 #: src/pages/mentions.jsx:25
 #: src/pages/mentions.jsx:256
@@ -1699,10 +1762,10 @@ msgstr ""
 msgid "Mentions"
 msgstr ""
 
-#: src/components/nav-menu.jsx:219
-#: src/components/shortcuts-settings.jsx:53
-#: src/components/shortcuts-settings.jsx:158
-#: src/pages/filters.jsx:24
+#: src/components/nav-menu.jsx:218
+#: src/components/shortcuts-settings.jsx:54
+#: src/components/shortcuts-settings.jsx:162
+#: src/pages/filters.jsx:29
 #: src/pages/home.jsx:95
 #: src/pages/home.jsx:207
 #: src/pages/notifications.jsx:146
@@ -1710,40 +1773,40 @@ msgstr ""
 msgid "Notifications"
 msgstr ""
 
-#: src/components/nav-menu.jsx:222
+#: src/components/nav-menu.jsx:221
 msgid "New"
 msgstr ""
 
-#: src/components/nav-menu.jsx:233
-#: src/components/shortcuts-settings.jsx:64
-#: src/components/shortcuts-settings.jsx:195
+#: src/components/nav-menu.jsx:232
+#: src/components/shortcuts-settings.jsx:67
+#: src/components/shortcuts-settings.jsx:204
 msgid "Profile"
 msgstr ""
 
-#: src/components/nav-menu.jsx:242
-#: src/components/shortcuts-settings.jsx:58
-#: src/components/shortcuts-settings.jsx:215
-#: src/pages/bookmarks.jsx:14
-#: src/pages/bookmarks.jsx:32
+#: src/components/nav-menu.jsx:241
+#: src/components/shortcuts-settings.jsx:61
+#: src/components/shortcuts-settings.jsx:225
+#: src/pages/bookmarks.jsx:15
+#: src/pages/bookmarks.jsx:33
 msgid "Saved Posts"
 msgstr "Saved Posts"
 
-#: src/components/nav-menu.jsx:244
-#: src/components/shortcuts-settings.jsx:58
-#: src/components/shortcuts-settings.jsx:215
-#: src/pages/bookmarks.jsx:14
-#: src/pages/bookmarks.jsx:32
+#: src/components/nav-menu.jsx:243
+#: src/components/shortcuts-settings.jsx:61
+#: src/components/shortcuts-settings.jsx:225
+#: src/pages/bookmarks.jsx:15
+#: src/pages/bookmarks.jsx:33
 msgid "Bookmarks"
 msgstr ""
 
-#: src/components/nav-menu.jsx:256
+#: src/components/nav-menu.jsx:255
 #: src/components/text-expander.jsx:215
 msgid "More…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:265
-#: src/components/shortcuts-settings.jsx:59
-#: src/components/shortcuts-settings.jsx:221
+#: src/components/nav-menu.jsx:264
+#: src/components/shortcuts-settings.jsx:62
+#: src/components/shortcuts-settings.jsx:231
 #: src/pages/catchup.jsx:1600
 #: src/pages/catchup.jsx:2260
 #: src/pages/favourites.jsx:13
@@ -1752,7 +1815,7 @@ msgstr ""
 msgid "Likes"
 msgstr ""
 
-#: src/components/nav-menu.jsx:272
+#: src/components/nav-menu.jsx:271
 #: src/pages/account-collections.jsx:70
 #: src/pages/account-collections.jsx:149
 #: src/pages/account-collections.jsx:171
@@ -1761,41 +1824,41 @@ msgstr ""
 msgid "Collections"
 msgstr "Collections"
 
-#: src/components/nav-menu.jsx:279
+#: src/components/nav-menu.jsx:278
 #: src/pages/followed-hashtags.jsx:15
 #: src/pages/followed-hashtags.jsx:45
 msgid "Followed Hashtags"
 msgstr ""
 
-#: src/components/nav-menu.jsx:293
+#: src/components/nav-menu.jsx:292
 #: src/pages/account-statuses.jsx:410
-#: src/pages/filters.jsx:55
-#: src/pages/filters.jsx:94
+#: src/pages/filters.jsx:60
+#: src/pages/filters.jsx:99
 #: src/pages/hashtag.jsx:373
 msgid "Filters"
 msgstr ""
 
-#: src/components/nav-menu.jsx:301
+#: src/components/nav-menu.jsx:300
 msgid "Muted users"
 msgstr ""
 
-#: src/components/nav-menu.jsx:309
+#: src/components/nav-menu.jsx:308
 msgid "Muted users…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:316
+#: src/components/nav-menu.jsx:315
 msgid "Blocked users"
 msgstr ""
 
-#: src/components/nav-menu.jsx:324
+#: src/components/nav-menu.jsx:323
 msgid "Blocked users…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:336
+#: src/components/nav-menu.jsx:335
 msgid "Accounts…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:346
+#: src/components/nav-menu.jsx:345
 #: src/pages/login.jsx:33
 #: src/pages/login.jsx:227
 #: src/pages/status.jsx:1150
@@ -1803,40 +1866,56 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: src/components/nav-menu.jsx:364
-#: src/components/shortcuts-settings.jsx:61
-#: src/components/shortcuts-settings.jsx:178
+#: src/components/nav-menu.jsx:363
+#: src/components/shortcuts-settings.jsx:64
+#: src/components/shortcuts-settings.jsx:187
 #: src/pages/trending.jsx:444
 msgid "Trending"
 msgstr ""
 
-#: src/components/nav-menu.jsx:380
-#: src/components/shortcuts-settings.jsx:171
+#: src/components/nav-menu.jsx:379
+#: src/components/shortcuts-settings.jsx:180
 msgid "Federated"
 msgstr ""
 
-#: src/components/nav-menu.jsx:404
+#: src/components/nav-menu.jsx:403
 msgid "Shortcuts / Columns…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:414
-#: src/components/nav-menu.jsx:428
+#: src/components/nav-menu.jsx:413
+#: src/components/nav-menu.jsx:427
 msgid "Settings…"
 msgstr ""
 
-#: src/components/nav-menu.jsx:458
-#: src/components/nav-menu.jsx:493
-#: src/components/shortcuts-settings.jsx:54
-#: src/components/shortcuts-settings.jsx:164
-#: src/pages/list.jsx:127
-#: src/pages/lists.jsx:18
-#: src/pages/lists.jsx:54
+#: src/components/nav-menu.jsx:459
+#: src/components/nav-menu.jsx:502
+#: src/components/shortcuts-settings.jsx:59
+#: src/components/shortcuts-settings.jsx:172
+#: src/pages/list.jsx:134
+#: src/pages/lists.jsx:20
+#: src/pages/lists.jsx:57
+msgid "Custom Feeds"
+msgstr "Custom Feeds"
+
+#: src/components/nav-menu.jsx:461
+#: src/components/nav-menu.jsx:504
+#: src/components/shortcuts-settings.jsx:59
+#: src/components/shortcuts-settings.jsx:173
+#: src/pages/list.jsx:134
+#: src/pages/lists.jsx:20
+#: src/pages/lists.jsx:59
 msgid "Lists"
 msgstr ""
 
-#: src/components/nav-menu.jsx:466
-#: src/components/shortcuts.jsx:32
-#: src/pages/list.jsx:139
+#: src/components/nav-menu.jsx:471
+#: src/components/shortcuts.jsx:36
+#: src/pages/list.jsx:148
+msgid "All Custom Feeds"
+msgstr "All Custom Feeds"
+
+#: src/components/nav-menu.jsx:473
+#: src/components/shortcuts.jsx:38
+#: src/pages/list.jsx:150
 msgid "All Lists"
 msgstr ""
 
@@ -2029,19 +2108,19 @@ msgstr "View #Wrapstodon"
 
 #: src/components/notification.jsx:1040
 #: src/components/quote-chain-modal.jsx:18
-#: src/components/status.jsx:267
+#: src/components/status.jsx:266
 msgid "Read more →"
 msgstr ""
 
 #: src/components/open-link-sheet.jsx:30
-#: src/components/related-actions.jsx:600
+#: src/components/related-actions.jsx:610
 #: src/components/status.jsx:1527
 #: src/pages/collection.jsx:329
 msgid "Link copied"
 msgstr ""
 
 #: src/components/open-link-sheet.jsx:33
-#: src/components/related-actions.jsx:603
+#: src/components/related-actions.jsx:613
 #: src/components/status.jsx:1530
 #: src/pages/collection.jsx:332
 msgid "Unable to copy link"
@@ -2053,15 +2132,15 @@ msgstr "Open link?"
 
 #: src/components/open-link-sheet.jsx:78
 #: src/components/post-embed-modal.jsx:233
-#: src/components/related-actions.jsx:609
-#: src/components/shortcuts-settings.jsx:1185
+#: src/components/related-actions.jsx:619
+#: src/components/shortcuts-settings.jsx:1207
 #: src/components/status.jsx:1536
 #: src/pages/collection.jsx:338
 msgid "Copy"
 msgstr ""
 
 #: src/components/open-link-sheet.jsx:82
-#: src/components/related-actions.jsx:630
+#: src/components/related-actions.jsx:640
 #: src/components/status.jsx:1558
 #: src/pages/collection.jsx:355
 msgid "Share…"
@@ -2204,7 +2283,7 @@ msgid "Note: This preview is lightly styled."
 msgstr ""
 
 #: src/components/private-note-sheet.jsx:41
-#: src/components/related-actions.jsx:256
+#: src/components/related-actions.jsx:258
 msgid "Notes"
 msgstr "Notes"
 
@@ -2221,7 +2300,7 @@ msgid "Save & close"
 msgstr ""
 
 #: src/components/qr-code-modal.jsx:26
-#: src/components/shortcuts-settings.jsx:859
+#: src/components/shortcuts-settings.jsx:875
 msgid "Scan QR code"
 msgstr "Scan QR code"
 
@@ -2296,200 +2375,200 @@ msgstr "Clear all"
 msgid "Clear"
 msgstr ""
 
-#: src/components/related-actions.jsx:48
+#: src/components/related-actions.jsx:49
 msgid "Forever"
 msgstr ""
 
 #. placeholder {0}: niceDateTime(lastStatusAt, { hideTime: true, })
-#: src/components/related-actions.jsx:228
+#: src/components/related-actions.jsx:230
 msgid "Last post: <0>{0}</0>"
 msgstr ""
 
-#: src/components/related-actions.jsx:242
+#: src/components/related-actions.jsx:244
 msgid "Muted"
 msgstr ""
 
-#: src/components/related-actions.jsx:247
+#: src/components/related-actions.jsx:249
 msgid "Blocked"
 msgstr ""
 
-#: src/components/related-actions.jsx:313
+#: src/components/related-actions.jsx:315
 msgid "Mention <0>@{username}</0>"
 msgstr ""
 
-#: src/components/related-actions.jsx:326
+#: src/components/related-actions.jsx:328
 msgid "Search <0>@{username}</0>'s posts"
 msgstr "Search <0>@{username}</0>'s posts"
 
-#: src/components/related-actions.jsx:340
+#: src/components/related-actions.jsx:342
 msgid "Translate bio"
 msgstr ""
 
-#: src/components/related-actions.jsx:350
+#: src/components/related-actions.jsx:352
 msgid "Edit notes"
 msgstr "Edit notes"
 
-#: src/components/related-actions.jsx:350
+#: src/components/related-actions.jsx:352
 msgid "Add notes"
 msgstr "Add notes"
 
-#: src/components/related-actions.jsx:369
+#: src/components/related-actions.jsx:371
 msgid "Notifications turned on for @{username}'s posts."
 msgstr "Notifications turned on for @{username}'s posts."
 
-#: src/components/related-actions.jsx:370
+#: src/components/related-actions.jsx:372
 msgid "Notifications turned off for @{username}'s posts."
 msgstr "Notifications turned off for @{username}'s posts."
 
-#: src/components/related-actions.jsx:382
+#: src/components/related-actions.jsx:384
 msgid "Stop notifying me about new posts"
 msgstr "Stop notifying me about new posts"
 
-#: src/components/related-actions.jsx:383
+#: src/components/related-actions.jsx:385
 msgid "Notify me about new posts"
 msgstr "Notify me about new posts"
 
-#: src/components/related-actions.jsx:400
+#: src/components/related-actions.jsx:402
 msgid "Boosts from @{username} will be shown."
 msgstr "Boosts from @{username} will be shown."
 
-#: src/components/related-actions.jsx:401
+#: src/components/related-actions.jsx:403
 msgid "Boosts from @{username} will be hidden."
 msgstr "Boosts from @{username} will be hidden."
 
-#: src/components/related-actions.jsx:413
+#: src/components/related-actions.jsx:415
 msgid "Hide boosts in timeline"
 msgstr "Hide boosts in timeline"
 
-#: src/components/related-actions.jsx:414
+#: src/components/related-actions.jsx:416
 msgid "Show boosts in timeline"
 msgstr "Show boosts in timeline"
 
-#: src/components/related-actions.jsx:433
+#: src/components/related-actions.jsx:435
 msgid "@{username} is no longer featured on your profile."
 msgstr "@{username} is no longer featured on your profile."
 
-#: src/components/related-actions.jsx:443
+#: src/components/related-actions.jsx:445
 msgid "@{username} is now featured on your profile."
 msgstr "@{username} is now featured on your profile."
 
-#: src/components/related-actions.jsx:451
+#: src/components/related-actions.jsx:453
 msgid "Unable to unfeature @{username} on your profile."
 msgstr "Unable to unfeature @{username} on your profile."
 
-#: src/components/related-actions.jsx:455
+#: src/components/related-actions.jsx:457
 msgid "Unable to feature @{username} on your profile."
 msgstr "Unable to feature @{username} on your profile."
 
-#: src/components/related-actions.jsx:464
+#: src/components/related-actions.jsx:466
 msgid "Don't feature on profile"
 msgstr "Don't feature on profile"
 
-#: src/components/related-actions.jsx:465
+#: src/components/related-actions.jsx:467
 #: src/pages/hashtag.jsx:362
 msgid "Feature on profile"
 msgstr ""
 
-#: src/components/related-actions.jsx:474
-#: src/components/related-actions.jsx:546
+#: src/components/related-actions.jsx:476
+#: src/components/related-actions.jsx:556
 msgid "Show featured profiles"
 msgstr "Show featured profiles"
 
-#: src/components/related-actions.jsx:485
-#: src/components/related-actions.jsx:557
+#: src/components/related-actions.jsx:487
+#: src/components/related-actions.jsx:567
 msgid "Show collections"
 msgstr "Show collections"
 
-#: src/components/related-actions.jsx:538
+#: src/components/related-actions.jsx:548
 #: src/pages/account-statuses.jsx:578
 msgid "Search my posts"
 msgstr "Search my posts"
 
-#: src/components/related-actions.jsx:624
-#: src/components/shortcuts-settings.jsx:1203
+#: src/components/related-actions.jsx:634
+#: src/components/shortcuts-settings.jsx:1225
 #: src/components/status.jsx:1552
 msgid "Sharing doesn't seem to work."
 msgstr ""
 
-#: src/components/related-actions.jsx:666
+#: src/components/related-actions.jsx:676
 msgid "Unmuted @{username}"
 msgstr "Unmuted @{username}"
 
-#: src/components/related-actions.jsx:678
+#: src/components/related-actions.jsx:688
 msgid "Unmute <0>@{username}</0>"
 msgstr "Unmute <0>@{username}</0>"
 
-#: src/components/related-actions.jsx:694
+#: src/components/related-actions.jsx:704
 msgid "Mute <0>@{username}</0>…"
 msgstr ""
 
-#. placeholder {0}: typeof MUTE_DURATIONS_LABELS[duration] === 'function' ? MUTE_DURATIONS_LABELS[duration]() : _(MUTE_DURATIONS_LABELS[duration])
-#: src/components/related-actions.jsx:726
+#. placeholder {0}: _( resolveValue( MUTE_DURATIONS_LABELS[duration], ), )
+#: src/components/related-actions.jsx:736
 msgid "Muted @{username} for {0}"
 msgstr "Muted @{username} for {0}"
 
-#: src/components/related-actions.jsx:738
+#: src/components/related-actions.jsx:747
 msgid "Unable to mute @{username}"
 msgstr "Unable to mute @{username}"
 
-#: src/components/related-actions.jsx:759
+#: src/components/related-actions.jsx:766
 msgid "Remove <0>@{username}</0> from followers?"
 msgstr ""
 
-#: src/components/related-actions.jsx:779
+#: src/components/related-actions.jsx:786
 msgid "@{username} removed from followers"
 msgstr "@{username} removed from followers"
 
-#: src/components/related-actions.jsx:791
+#: src/components/related-actions.jsx:798
 msgid "Remove follower…"
 msgstr ""
 
-#: src/components/related-actions.jsx:802
+#: src/components/related-actions.jsx:809
 msgid "Block <0>@{username}</0>?"
 msgstr ""
 
-#: src/components/related-actions.jsx:826
+#: src/components/related-actions.jsx:833
 msgid "Unblocked @{username}"
 msgstr "Unblocked @{username}"
 
-#: src/components/related-actions.jsx:834
+#: src/components/related-actions.jsx:841
 msgid "Blocked @{username}"
 msgstr "Blocked @{username}"
 
-#: src/components/related-actions.jsx:842
+#: src/components/related-actions.jsx:849
 msgid "Unable to unblock @{username}"
 msgstr "Unable to unblock @{username}"
 
-#: src/components/related-actions.jsx:844
+#: src/components/related-actions.jsx:851
 msgid "Unable to block @{username}"
 msgstr "Unable to block @{username}"
 
-#: src/components/related-actions.jsx:854
+#: src/components/related-actions.jsx:861
 msgid "Unblock <0>@{username}</0>"
 msgstr ""
 
-#: src/components/related-actions.jsx:863
+#: src/components/related-actions.jsx:870
 msgid "Block <0>@{username}</0>…"
 msgstr ""
 
-#: src/components/related-actions.jsx:880
+#: src/components/related-actions.jsx:887
 msgid "Report <0>@{username}</0>…"
 msgstr ""
 
-#: src/components/related-actions.jsx:948
+#: src/components/related-actions.jsx:955
 msgid "Withdraw follow request?"
 msgstr "Withdraw follow request?"
 
 #. placeholder {0}: info.acct ? punycode.toUnicode(info.acct) : info.username
-#: src/components/related-actions.jsx:949
+#: src/components/related-actions.jsx:956
 msgid "Unfollow @{0}?"
 msgstr "Unfollow @{0}?"
 
-#: src/components/related-actions.jsx:1012
+#: src/components/related-actions.jsx:1019
 msgid "Unfollow…"
 msgstr ""
 
-#: src/components/related-actions.jsx:1021
+#: src/components/related-actions.jsx:1028
 msgid "Withdraw…"
 msgstr ""
 
@@ -2662,7 +2741,7 @@ msgstr ""
 msgid "See all"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:52
+#: src/components/shortcuts-settings.jsx:53
 msgid "Home / Following"
 msgstr ""
 
@@ -2674,288 +2753,305 @@ msgstr ""
 msgid "Account"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:60
+#: src/components/shortcuts-settings.jsx:63
 msgid "Hashtag"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:69
+#: src/components/shortcuts-settings.jsx:73
+msgid "Feed ID"
+msgstr "Feed ID"
+
+#: src/components/shortcuts-settings.jsx:73
 msgid "List ID"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:76
+#: src/components/shortcuts-settings.jsx:80
 msgid "Local only"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:81
-#: src/components/shortcuts-settings.jsx:90
-#: src/components/shortcuts-settings.jsx:128
+#: src/components/shortcuts-settings.jsx:85
+#: src/components/shortcuts-settings.jsx:94
+#: src/components/shortcuts-settings.jsx:132
 #: src/pages/login.jsx:231
 msgid "Server"
 msgstr "Server"
 
-#: src/components/shortcuts-settings.jsx:84
-#: src/components/shortcuts-settings.jsx:93
-#: src/components/shortcuts-settings.jsx:131
+#: src/components/shortcuts-settings.jsx:88
+#: src/components/shortcuts-settings.jsx:97
+#: src/components/shortcuts-settings.jsx:135
 msgid "Optional, e.g. mastodon.social"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:99
+#: src/components/shortcuts-settings.jsx:103
 msgid "Search term"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:102
+#: src/components/shortcuts-settings.jsx:106
 msgid "Optional, unless for multi-column mode"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:119
+#: src/components/shortcuts-settings.jsx:123
 msgid "e.g. PixelArt (Max 5, space-separated)"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:123
+#: src/components/shortcuts-settings.jsx:127
 #: src/pages/hashtag.jsx:389
 msgid "Media only"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:262
+#: src/components/shortcuts-settings.jsx:272
 #: src/components/shortcuts.jsx:347
 msgid "Shortcuts"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:270
+#: src/components/shortcuts-settings.jsx:280
 msgid "beta"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:276
+#: src/components/shortcuts-settings.jsx:286
 msgid "Specify a list of shortcuts that'll appear as:"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:282
+#: src/components/shortcuts-settings.jsx:292
 msgid "Floating button"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:287
+#: src/components/shortcuts-settings.jsx:297
 msgid "Tab/Menu bar"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:292
+#: src/components/shortcuts-settings.jsx:302
 msgid "Multi-column"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:359
+#: src/components/shortcuts-settings.jsx:365
 msgid "Not available in current view mode"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:406
+#: src/components/shortcuts-settings.jsx:412
 #: src/components/status.jsx:1685
 #: src/pages/collection.jsx:400
-#: src/pages/list.jsx:195
+#: src/pages/list.jsx:213
 msgid "Edit"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:427
+#: src/components/shortcuts-settings.jsx:433
 msgid "Add more than one shortcut/column to make this work."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:438
+#: src/components/shortcuts-settings.jsx:444
 msgid "No columns yet. Tap on the Add column button."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:439
+#: src/components/shortcuts-settings.jsx:445
 msgid "No shortcuts yet. Tap on the Add shortcut button."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:442
+#: src/components/shortcuts-settings.jsx:448
 msgid "Not sure what to add?<0/>Try adding <1>Home / Following and Notifications</1> first."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:470
+#: src/components/shortcuts-settings.jsx:476
 msgid "Max {SHORTCUTS_LIMIT} columns"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:471
+#: src/components/shortcuts-settings.jsx:477
 msgid "Max {SHORTCUTS_LIMIT} shortcuts"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:485
+#: src/components/shortcuts-settings.jsx:491
 #: src/pages/accounts.jsx:389
 msgid "Import/export"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:495
+#: src/components/shortcuts-settings.jsx:501
 msgid "Add column…"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:496
+#: src/components/shortcuts-settings.jsx:502
 msgid "Add shortcut…"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:543
+#: src/components/shortcuts-settings.jsx:551
+msgid "Specific feed is optional. For multi-column mode, feed is required, else the column will not be shown."
+msgstr "Specific feed is optional. For multi-column mode, feed is required, else the column will not be shown."
+
+#: src/components/shortcuts-settings.jsx:552
 msgid "Specific list is optional. For multi-column mode, list is required, else the column will not be shown."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:544
+#: src/components/shortcuts-settings.jsx:553
 msgid "For multi-column mode, search term is required, else the column will not be shown."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:545
+#: src/components/shortcuts-settings.jsx:554
 msgid "Multiple hashtags are supported. Space-separated."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:614
+#: src/components/shortcuts-settings.jsx:624
 msgid "Edit shortcut"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:614
+#: src/components/shortcuts-settings.jsx:624
 msgid "Add shortcut"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:650
+#: src/components/shortcuts-settings.jsx:660
 msgid "Timeline"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:676
+#: src/components/shortcuts-settings.jsx:689
+msgid "Feed"
+msgstr "Feed"
+
+#: src/components/shortcuts-settings.jsx:691
+#: src/pages/list.jsx:87
 msgid "List"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:816
+#: src/components/shortcuts-settings.jsx:832
 msgid "Import/Export <0>Shortcuts</0>"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:834
+#: src/components/shortcuts-settings.jsx:850
 msgid "Paste shortcuts here"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:870
+#: src/components/shortcuts-settings.jsx:886
 msgid "Downloading saved shortcuts from server…"
 msgstr "Downloading saved shortcuts from server…"
 
-#: src/components/shortcuts-settings.jsx:898
+#: src/components/shortcuts-settings.jsx:914
 msgid "Unable to download shortcuts"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:901
+#: src/components/shortcuts-settings.jsx:917
 msgid "Download shortcuts from server"
 msgstr "Download shortcuts from server"
 
-#: src/components/shortcuts-settings.jsx:970
+#: src/components/shortcuts-settings.jsx:986
 msgid "* Exists in current shortcuts"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:975
+#: src/components/shortcuts-settings.jsx:992
+msgid "Feed may not work if it's from a different account."
+msgstr "Feed may not work if it's from a different account."
+
+#: src/components/shortcuts-settings.jsx:996
 msgid "List may not work if it's from a different account."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:985
+#: src/components/shortcuts-settings.jsx:1007
 msgid "Invalid settings format"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:993
+#: src/components/shortcuts-settings.jsx:1015
 msgid "Append to current shortcuts?"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:996
+#: src/components/shortcuts-settings.jsx:1018
 msgid "Only shortcuts that don’t exist in current shortcuts will be appended."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1018
+#: src/components/shortcuts-settings.jsx:1040
 msgid "No new shortcuts to import"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1033
+#: src/components/shortcuts-settings.jsx:1055
 msgid "Shortcuts imported. Exceeded max {SHORTCUTS_LIMIT}, so the rest are not imported."
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1034
-#: src/components/shortcuts-settings.jsx:1058
+#: src/components/shortcuts-settings.jsx:1056
+#: src/components/shortcuts-settings.jsx:1080
 msgid "Shortcuts imported"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1044
+#: src/components/shortcuts-settings.jsx:1066
 msgid "Import & append…"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1052
+#: src/components/shortcuts-settings.jsx:1074
 msgid "Override current shortcuts?"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1053
+#: src/components/shortcuts-settings.jsx:1075
 msgid "Import shortcuts?"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1067
+#: src/components/shortcuts-settings.jsx:1089
 msgid "or override…"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1067
+#: src/components/shortcuts-settings.jsx:1089
 msgid "Import…"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1091
+#: src/components/shortcuts-settings.jsx:1113
 msgid "Shortcuts copied"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1094
+#: src/components/shortcuts-settings.jsx:1116
 msgid "Unable to copy shortcuts"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1146
+#: src/components/shortcuts-settings.jsx:1168
 msgid "Saving shortcuts to server…"
 msgstr "Saving shortcuts to server…"
 
-#: src/components/shortcuts-settings.jsx:1153
+#: src/components/shortcuts-settings.jsx:1175
 msgid "Shortcuts saved"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1158
+#: src/components/shortcuts-settings.jsx:1180
 msgid "Unable to save shortcuts"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1161
+#: src/components/shortcuts-settings.jsx:1183
 msgid "Sync to server"
 msgstr "Sync to server"
 
-#: src/components/shortcuts-settings.jsx:1176
+#: src/components/shortcuts-settings.jsx:1198
 msgid "Shortcut settings copied"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1179
+#: src/components/shortcuts-settings.jsx:1201
 msgid "Unable to copy shortcut settings"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1209
+#: src/components/shortcuts-settings.jsx:1231
 msgid "Share"
 msgstr ""
 
 #. placeholder {0}: shortcutsStr.length
-#: src/components/shortcuts-settings.jsx:1215
+#: src/components/shortcuts-settings.jsx:1237
 msgid "{0, plural, one {# character} other {# characters}}"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1227
+#: src/components/shortcuts-settings.jsx:1249
 msgid "Raw Shortcuts JSON"
 msgstr ""
 
-#: src/components/shortcuts-settings.jsx:1240
+#: src/components/shortcuts-settings.jsx:1262
 msgid "Import/export settings from/to server (Very experimental)"
 msgstr "Import/export settings from/to server (Very experimental)"
 
-#: src/components/status.jsx:296
+#: src/components/status.jsx:295
 msgid "Private posts cannot be quoted"
 msgstr "Private posts cannot be quoted"
 
-#: src/components/status.jsx:297
+#: src/components/status.jsx:296
 msgid "Request to quote"
 msgstr "Request to quote"
 
-#: src/components/status.jsx:298
+#: src/components/status.jsx:297
 msgid "Author will manually review"
 msgstr "Author will manually review"
 
-#: src/components/status.jsx:299
+#: src/components/status.jsx:298
 msgid "Only followers can quote this post"
 msgstr "Only followers can quote this post"
 
-#: src/components/status.jsx:300
+#: src/components/status.jsx:299
 msgid "You are not allowed to quote this post"
 msgstr "You are not allowed to quote this post"
 
@@ -3622,19 +3718,19 @@ msgstr ""
 msgid "Note: <0>Default</0> account will always be used for first load. Switched accounts will persist during the session."
 msgstr ""
 
-#: src/pages/bookmarks.jsx:36
+#: src/pages/bookmarks.jsx:37
 msgid "No saved posts yet. Go save something!"
 msgstr "No saved posts yet. Go save something!"
 
-#: src/pages/bookmarks.jsx:37
+#: src/pages/bookmarks.jsx:38
 msgid "No bookmarks yet. Go bookmark something!"
 msgstr "No bookmarks yet. Go bookmark something!"
 
-#: src/pages/bookmarks.jsx:41
+#: src/pages/bookmarks.jsx:42
 msgid "Unable to load saved posts."
 msgstr "Unable to load saved posts."
 
-#: src/pages/bookmarks.jsx:42
+#: src/pages/bookmarks.jsx:43
 msgid "Unable to load bookmarks."
 msgstr ""
 
@@ -3965,135 +4061,139 @@ msgstr "No likes yet. Go like something!"
 msgid "Unable to load likes."
 msgstr ""
 
-#: src/pages/filters.jsx:23
+#: src/pages/filters.jsx:27
+msgid "Home and custom feeds"
+msgstr "Home and custom feeds"
+
+#: src/pages/filters.jsx:28
 msgid "Home and lists"
 msgstr ""
 
-#: src/pages/filters.jsx:25
+#: src/pages/filters.jsx:30
 msgid "Public timelines"
 msgstr ""
 
-#: src/pages/filters.jsx:26
+#: src/pages/filters.jsx:31
 msgid "Conversations"
 msgstr ""
 
-#: src/pages/filters.jsx:27
+#: src/pages/filters.jsx:32
 msgid "Profiles"
 msgstr ""
 
-#: src/pages/filters.jsx:42
+#: src/pages/filters.jsx:47
 msgid "Never"
 msgstr ""
 
-#: src/pages/filters.jsx:104
-#: src/pages/filters.jsx:229
+#: src/pages/filters.jsx:109
+#: src/pages/filters.jsx:234
 msgid "New filter"
 msgstr ""
 
-#: src/pages/filters.jsx:143
-#: src/pages/filters.jsx:229
+#: src/pages/filters.jsx:148
+#: src/pages/filters.jsx:234
 msgid "Edit filter"
 msgstr ""
 
 #. placeholder {0}: filters.length
-#: src/pages/filters.jsx:152
+#: src/pages/filters.jsx:157
 msgid "{0, plural, one {# filter} other {# filters}}"
 msgstr ""
 
-#: src/pages/filters.jsx:167
+#: src/pages/filters.jsx:172
 msgid "Unable to load filters."
 msgstr ""
 
-#: src/pages/filters.jsx:171
+#: src/pages/filters.jsx:176
 msgid "No filters yet."
 msgstr ""
 
-#: src/pages/filters.jsx:178
+#: src/pages/filters.jsx:183
 msgid "Add filter"
 msgstr ""
 
-#: src/pages/filters.jsx:346
+#: src/pages/filters.jsx:351
 msgid "Unable to edit filter"
 msgstr ""
 
-#: src/pages/filters.jsx:347
+#: src/pages/filters.jsx:352
 msgid "Unable to create filter"
 msgstr ""
 
-#: src/pages/filters.jsx:356
+#: src/pages/filters.jsx:361
 msgid "Title"
 msgstr ""
 
-#: src/pages/filters.jsx:399
+#: src/pages/filters.jsx:404
 msgid "Whole word"
 msgstr ""
 
-#: src/pages/filters.jsx:425
+#: src/pages/filters.jsx:430
 msgid "No keywords. Add one."
 msgstr ""
 
-#: src/pages/filters.jsx:452
+#: src/pages/filters.jsx:457
 msgid "Add keyword"
 msgstr ""
 
 #. placeholder {0}: filteredEditKeywords.length
-#: src/pages/filters.jsx:456
+#: src/pages/filters.jsx:461
 msgid "{0, plural, one {# keyword} other {# keywords}}"
 msgstr ""
 
-#: src/pages/filters.jsx:469
+#: src/pages/filters.jsx:474
 msgid "Filter from…"
 msgstr ""
 
-#: src/pages/filters.jsx:495
+#: src/pages/filters.jsx:500
 msgid "* Not implemented yet"
 msgstr ""
 
-#: src/pages/filters.jsx:501
+#: src/pages/filters.jsx:506
 msgid "Status: <0><1/></0>"
 msgstr ""
 
-#: src/pages/filters.jsx:510
+#: src/pages/filters.jsx:515
 msgid "Change expiry"
 msgstr ""
 
-#: src/pages/filters.jsx:510
+#: src/pages/filters.jsx:515
 msgid "Expiry"
 msgstr ""
 
-#: src/pages/filters.jsx:529
+#: src/pages/filters.jsx:532
 msgid "Filtered post will be…"
 msgstr ""
 
-#: src/pages/filters.jsx:540
+#: src/pages/filters.jsx:543
 msgid "obscured (media only)"
 msgstr "obscured (media only)"
 
-#: src/pages/filters.jsx:554
+#: src/pages/filters.jsx:557
 msgid "minimized"
 msgstr ""
 
-#: src/pages/filters.jsx:564
+#: src/pages/filters.jsx:567
 msgid "hidden"
 msgstr ""
 
-#: src/pages/filters.jsx:581
+#: src/pages/filters.jsx:584
 msgid "Delete this filter?"
 msgstr ""
 
-#: src/pages/filters.jsx:594
+#: src/pages/filters.jsx:597
 msgid "Unable to delete filter."
 msgstr ""
 
-#: src/pages/filters.jsx:627
+#: src/pages/filters.jsx:630
 msgid "Expired"
 msgstr ""
 
-#: src/pages/filters.jsx:629
+#: src/pages/filters.jsx:632
 msgid "Expiring <0/>"
 msgstr ""
 
-#: src/pages/filters.jsx:633
+#: src/pages/filters.jsx:636
 msgid "Never expires"
 msgstr ""
 
@@ -4117,7 +4217,7 @@ msgstr ""
 
 #: src/pages/following.jsx:159
 #: src/pages/following2.jsx:136
-#: src/pages/list.jsx:109
+#: src/pages/list.jsx:113
 msgid "Unable to load posts."
 msgstr ""
 
@@ -4252,26 +4352,44 @@ msgstr ""
 msgid "Unable to resolve URL"
 msgstr ""
 
-#: src/pages/list.jsx:108
+#: src/pages/list.jsx:87
+msgid "Custom Feed"
+msgstr "Custom Feed"
+
+#: src/pages/list.jsx:112
 msgid "Nothing yet."
 msgstr ""
 
-#: src/pages/list.jsx:201
-#: src/pages/list.jsx:307
+#: src/pages/list.jsx:219
+#: src/pages/list.jsx:325
 msgid "Manage members"
 msgstr ""
 
 #. placeholder {0}: account.username
-#: src/pages/list.jsx:342
+#: src/pages/list.jsx:362
+msgid "Remove <0>@{0}</0> from feed?"
+msgstr "Remove <0>@{0}</0> from feed?"
+
+#. placeholder {0}: account.username
+#: src/pages/list.jsx:367
 msgid "Remove <0>@{0}</0> from list?"
 msgstr ""
 
 #. placeholder {0}: lists.length
-#: src/pages/lists.jsx:115
+#: src/pages/lists.jsx:134
+msgid "{0, plural, one {# feed} other {# feeds}}"
+msgstr "{0, plural, one {# feed} other {# feeds}}"
+
+#. placeholder {0}: lists.length
+#: src/pages/lists.jsx:140
 msgid "{0, plural, one {# list} other {# lists}}"
 msgstr ""
 
-#: src/pages/lists.jsx:135
+#: src/pages/lists.jsx:166
+msgid "No custom feeds yet."
+msgstr "No custom feeds yet."
+
+#: src/pages/lists.jsx:168
 msgid "No lists yet."
 msgstr ""
 

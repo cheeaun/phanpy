@@ -159,6 +159,14 @@ function fixLanguage(language) {
   return null;
 }
 
+function getDefaultQuoteApprovalPolicy(prefs, visibility) {
+  let policy = prefs['posting:default:quote_policy']?.toLowerCase() || 'public';
+  if (visibility === 'private' || visibility === 'direct') {
+    policy = 'nobody';
+  }
+  return policy;
+}
+
 function Compose({
   onClose,
   replyToStatus,
@@ -496,10 +504,13 @@ function Compose({
           focusTextarea();
         }
       }
-      setVisibility(
+      const replyVisibility =
         visibility === 'public' && prefs['posting:default:visibility']
           ? prefs['posting:default:visibility'].toLowerCase()
-          : visibility,
+          : visibility;
+      setVisibility(replyVisibility);
+      setQuoteApprovalPolicy(
+        getDefaultQuoteApprovalPolicy(prefs, replyVisibility),
       );
       setLanguage(
         fixLanguage(language) ||
@@ -568,14 +579,12 @@ function Compose({
         setSensitive(!!prefs['posting:default:sensitive']);
       }
       if (prefs['posting:default:quote_policy']) {
-        let policy = prefs['posting:default:quote_policy'].toLowerCase();
-        if (prefs['posting:default:visibility']) {
-          const visibility = prefs['posting:default:visibility'].toLowerCase();
-          if (visibility === 'private' || visibility === 'direct') {
-            policy = 'nobody';
-          }
-        }
-        setQuoteApprovalPolicy(policy);
+        setQuoteApprovalPolicy(
+          getDefaultQuoteApprovalPolicy(
+            prefs,
+            prefs['posting:default:visibility']?.toLowerCase(),
+          ),
+        );
       }
     }
     if (draftStatus) {

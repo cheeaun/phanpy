@@ -453,7 +453,10 @@ function ListMenu({ menuState }) {
       gap={-8}
       label={
         <>
-          <Icon icon="list" size="l" />
+          <Icon
+            icon={customFeedsTerminology ? 'square-list' : 'list'}
+            size="l"
+          />
           <span class="menu-grow">
             {customFeedsTerminology ? (
               <Trans>Custom Feeds</Trans>
@@ -496,7 +499,7 @@ function ListMenu({ menuState }) {
   ) : (
     supportsLists && (
       <MenuLink to="/l">
-        <Icon icon="list" size="l" />
+        <Icon icon={customFeedsTerminology ? 'square-list' : 'list'} size="l" />
         <span>
           {customFeedsTerminology ? (
             <Trans>Custom Feeds</Trans>

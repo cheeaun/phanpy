@@ -367,7 +367,7 @@ export default defineConfig(({ command }) => {
             groups: [
               {
                 name: 'icons',
-                test: /@mingcute[\\/]icons[\\/]dist[\\/]styles[\\/]/,
+                test: /(?:@mingcute[\\/]icons[\\/]dist[\\/]styles|lucide[\\/]dist[\\/]esm[\\/]icons)[\\/]/,
                 priority: 10,
               },
             ],

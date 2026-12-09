@@ -129,7 +129,7 @@ function List(props) {
             menuButton={
               <button type="button" class="plain4">
                 <Icon
-                  icon="list"
+                  icon={customFeedsTerminology ? 'square-list' : 'list'}
                   size="l"
                   alt={customFeedsTerminology ? t`Custom Feeds` : t`Lists`}
                 />

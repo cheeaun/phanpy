@@ -1210,7 +1210,9 @@ function YearInPosts() {
           )}
         </main>
       </div>
-      <div class={`tron-grid ${month === null ? 'animated' : ''}`} />
+      <div
+        class={`tron-grid ${month === null ? 'animated' : ''} ${uiState === 'generating' ? 'generating' : ''}`}
+      />
     </div>
   );
 }

@@ -159,12 +159,16 @@ function fixLanguage(language) {
   return null;
 }
 
-function getDefaultQuoteApprovalPolicy(prefs, visibility) {
-  let policy = prefs['posting:default:quote_policy']?.toLowerCase() || 'public';
-  if (visibility === 'private' || visibility === 'direct') {
-    policy = 'nobody';
-  }
-  return policy;
+function getDefaultQuoteApprovalPolicy(prefs) {
+  return prefs['posting:default:quote_policy']?.toLowerCase() || 'public';
+}
+
+const VISIBILITY_ORDER = ['public', 'local', 'unlisted', 'private', 'direct'];
+
+function getReplyVisibility(parentVisibility, defaultVisibility) {
+  const parentIndex = VISIBILITY_ORDER.indexOf(parentVisibility);
+  const defaultIndex = VISIBILITY_ORDER.indexOf(defaultVisibility);
+  return VISIBILITY_ORDER[Math.max(parentIndex, defaultIndex, 0)];
 }
 
 function Compose({
@@ -227,6 +231,10 @@ function Compose({
 
   const [visibility, setVisibility] = useState('public');
   const [quoteApprovalPolicy, setQuoteApprovalPolicy] = useState('public');
+  const currentQuoteApprovalPolicy =
+    visibility === 'private' || visibility === 'direct'
+      ? 'nobody'
+      : quoteApprovalPolicy;
   const [sensitive, setSensitive] = useState(false);
   const [sensitiveMedia, setSensitiveMedia] = useState(false);
   const [language, setLanguage] = useState(
@@ -504,14 +512,12 @@ function Compose({
           focusTextarea();
         }
       }
-      const replyVisibility =
-        visibility === 'public' && prefs['posting:default:visibility']
-          ? prefs['posting:default:visibility'].toLowerCase()
-          : visibility;
-      setVisibility(replyVisibility);
-      setQuoteApprovalPolicy(
-        getDefaultQuoteApprovalPolicy(prefs, replyVisibility),
+      const replyVisibility = getReplyVisibility(
+        visibility,
+        prefs['posting:default:visibility']?.toLowerCase(),
       );
+      setVisibility(replyVisibility);
+      setQuoteApprovalPolicy(getDefaultQuoteApprovalPolicy(prefs));
       setLanguage(
         fixLanguage(language) ||
           prefs['posting:default:language']?.toLowerCase() ||
@@ -579,12 +585,7 @@ function Compose({
         setSensitive(!!prefs['posting:default:sensitive']);
       }
       if (prefs['posting:default:quote_policy']) {
-        setQuoteApprovalPolicy(
-          getDefaultQuoteApprovalPolicy(
-            prefs,
-            prefs['posting:default:visibility']?.toLowerCase(),
-          ),
-        );
+        setQuoteApprovalPolicy(getDefaultQuoteApprovalPolicy(prefs));
       }
     }
     if (draftStatus) {
@@ -1033,7 +1034,8 @@ function Compose({
       !autoDetectedLanguages.includes(language));
   const highlightVisibilityField = visibility !== 'public';
 
-  const highlightQuoteApprovalPolicyField = quoteApprovalPolicy !== 'public';
+  const highlightQuoteApprovalPolicyField =
+    currentQuoteApprovalPolicy !== 'public';
   const disableQuotePolicy =
     visibility === 'private' || visibility === 'direct';
 
@@ -1321,7 +1323,6 @@ function Compose({
               sensitiveMedia,
               spoilerText,
               scheduledAt,
-              quoteApprovalPolicy,
             } = entries;
 
             // Pre-cleanup
@@ -1455,7 +1456,7 @@ function Compose({
                 };
                 if (editStatus) {
                   if (supportsNativeQuote()) {
-                    params.quote_approval_policy = quoteApprovalPolicy;
+                    params.quote_approval_policy = currentQuoteApprovalPolicy;
                   }
                   if (
                     supports('@mastodon') ||
@@ -1474,7 +1475,7 @@ function Compose({
                   }
                 } else {
                   if (supportsNativeQuote()) {
-                    params.quote_approval_policy = quoteApprovalPolicy;
+                    params.quote_approval_policy = currentQuoteApprovalPolicy;
                     if (currentQuoteStatus?.id) {
                       params.quoted_status_id = currentQuoteStatus.id;
                     }
@@ -1996,15 +1997,15 @@ function Compose({
                 class={`toolbar-button ${highlightQuoteApprovalPolicyField ? 'highlight' : ''}`}
               >
                 <Icon icon="quote2" alt={t`Quote settings`} />
-                {quoteApprovalPolicy === 'followers' && (
+                {currentQuoteApprovalPolicy === 'followers' && (
                   <Icon icon="group" class="insignificant" />
                 )}
-                {quoteApprovalPolicy === 'nobody' && (
+                {currentQuoteApprovalPolicy === 'nobody' && (
                   <Icon icon="block" class="insignificant" />
                 )}
                 <select
                   name="quoteApprovalPolicy"
-                  value={quoteApprovalPolicy}
+                  value={currentQuoteApprovalPolicy}
                   onChange={(e) => {
                     setQuoteApprovalPolicy(e.target.value);
                   }}
@@ -2040,12 +2041,6 @@ function Compose({
                 value={visibility}
                 onChange={(e) => {
                   setVisibility(e.target.value);
-                  if (
-                    e.target.value === 'private' ||
-                    e.target.value === 'direct'
-                  ) {
-                    setQuoteApprovalPolicy('nobody');
-                  }
 
                   if (e.target.value === 'direct' && currentQuoteStatus?.id) {
                     const quoteURL = currentQuoteStatus.url;

@@ -438,7 +438,7 @@ All design files are in the [`design`](design/) folder.
           <br />
           <sub><b>(ghose)</b></sub></a>
         <br />
-        <sub><b>8398 words</b></sub>
+        <sub><b>8464 words</b></sub>
         <br /><sub><b><code title="Galician">gl</code></b></sub>
       </td>
       <td align="center" valign="top">
@@ -500,6 +500,16 @@ All design files are in the [`design`](design/) folder.
         <br /><sub><b><code title="Lithuanian">lt</code></b></sub>
       </td>
       <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/A.Mason"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16945821/medium/3da66a1dde4951ad34c33ca23241b864_default.png" />
+          <br />
+          <sub><b>Robert A.Mason</b></sub>
+          <br />
+          <sub><b>(A.Mason)</b></sub></a>
+        <br />
+        <sub><b>3317 words</b></sub>
+        <br /><sub><b><code title="Polish">pl</code></b></sub>
+      </td>
+      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/ZiriSut"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14041603/medium/6ab77a0467b06aeb49927c6d9c409f89.jpg" />
           <br />
           <sub><b>ZiriSut</b></sub></a>
@@ -517,6 +527,8 @@ All design files are in the [`design`](design/) folder.
         <sub><b>3194 words</b></sub>
         <br /><sub><b><code title="Arabic">ar</code></b>, <b><code title="French">fr</code></b>, <b><code title="Kabyle">kab</code></b></sub>
       </td>
+    </tr>
+    <tr>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/cbasje"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15460040/medium/1cfcfe5f5511b783b5d9f2b968bad819.png" />
           <br />
@@ -527,8 +539,6 @@ All design files are in the [`design`](design/) folder.
         <sub><b>2849 words</b></sub>
         <br /><sub><b><code title="Dutch">nl</code></b></sub>
       </td>
-    </tr>
-    <tr>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/rezahosseinzadeh"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16527325/medium/37ebb27e7a50f7f85ae93beafc7028a2.jpg" />
           <br />
@@ -546,16 +556,6 @@ All design files are in the [`design`](design/) folder.
         <br />
         <sub><b>2837 words</b></sub>
         <br /><sub><b><code title="Korean">ko</code></b></sub>
-      </td>
-      <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/A.Mason"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16945821/medium/3da66a1dde4951ad34c33ca23241b864_default.png" />
-          <br />
-          <sub><b>Robert A.Mason</b></sub>
-          <br />
-          <sub><b>(A.Mason)</b></sub></a>
-        <br />
-        <sub><b>2702 words</b></sub>
-        <br /><sub><b><code title="Polish">pl</code></b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/zkreml"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16530601/medium/e1b6d5c24953b6405405c1ab33c0fa46.jpeg" />

@@ -41,6 +41,7 @@ import {
   supportsNativeQuote,
 } from '../utils/quote-utils';
 import RTF from '../utils/relative-time-format';
+import { getCachedAccount, memFetchAccount } from '../utils/resolve-account';
 import safeBoundingBoxPadding from '../utils/safe-bounding-box-padding';
 import setRef from '../utils/set-ref';
 import shortenNumber from '../utils/shorten-number';
@@ -97,12 +98,6 @@ const accountQueue = new PQueue({
   interval: 1000,
   intervalCap: 1,
 });
-function fetchAccount(id, masto, signal) {
-  return accountQueue.add(() => masto.v1.accounts.$select(id).fetch(), {
-    signal,
-  });
-}
-const memFetchAccount = pmem(fetchAccount);
 
 const isIOS =
   window.ontouchstart !== undefined &&
@@ -343,7 +338,7 @@ function Status({
   if (ghost) {
     const { inReplyToAccountId } = ghost;
     const ghostAccount = inReplyToAccountId
-      ? states.accounts[inReplyToAccountId]
+      ? getCachedAccount(inReplyToAccountId, propInstance || api().instance)
       : null;
     return (
       <article
@@ -560,17 +555,19 @@ function Status({
   const [inReplyToAccount, setInReplyToAccount] = useState(inReplyToAccountRef);
   useEffect(() => {
     if (!withinContext && !inReplyToAccount && inReplyToAccountId) {
-      const account = states.accounts[inReplyToAccountId];
+      const account = getCachedAccount(inReplyToAccountId, instance);
       if (account) {
         setInReplyToAccount(account);
         return;
       }
 
       const abortController = new AbortController();
-      memFetchAccount(inReplyToAccountId, masto, abortController.signal)
+      accountQueue
+        .add(() => memFetchAccount(inReplyToAccountId, instance), {
+          signal: abortController.signal,
+        })
         .then((account) => {
           setInReplyToAccount(account);
-          states.accounts[account.id] = account;
         })
         .catch((e) => {});
 
@@ -578,7 +575,7 @@ function Status({
         abortController.abort();
       };
     }
-  }, [withinContext, inReplyToAccount, inReplyToAccountId]);
+  }, [withinContext, inReplyToAccount, inReplyToAccountId, instance]);
   const mentionSelf =
     (inReplyToAccountId && inReplyToAccountId === currentAccount) ||
     mentions?.find((mention) => mention.id === currentAccount);

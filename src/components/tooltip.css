@@ -1,0 +1,99 @@
+/* Fallback alignment when the tooltip overflows */
+@position-try --tooltip-align-start {
+  justify-self: start;
+}
+
+@position-try --tooltip-align-end {
+  justify-self: end;
+}
+
+.tooltip {
+  position: fixed;
+  inset: auto;
+  display: none;
+  width: max-content;
+  align-items: center;
+  gap: 6px;
+  margin-block: 4px;
+  max-width: 80vw;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--bg-blur-color);
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--bg-color) 1em
+  );
+  color: var(--text-color);
+  box-shadow:
+    0 0 0 1px var(--outline-color),
+    0 4px 16px var(--drop-shadow-color);
+  font-size: calc(var(--text-size) * 0.85);
+  line-height: 1.3;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  /* Enter scales; exit only fades */
+  transition:
+    opacity 0.1s ease-out,
+    display 0.1s allow-discrete,
+    overlay 0.1s allow-discrete;
+
+  &[data-placement='bottom'],
+  &[data-placement='bottom-start'],
+  &[data-placement='bottom-end'] {
+    position-area: block-end center;
+  }
+
+  &[data-placement='top'],
+  &[data-placement='top-start'],
+  &[data-placement='top-end'] {
+    position-area: block-start center;
+  }
+
+  &[data-placement='bottom-start'],
+  &[data-placement='top-start'] {
+    justify-self: start;
+    position-try-fallbacks: flip-block, --tooltip-align-end;
+    margin-inline-end: 8px;
+  }
+
+  &[data-placement='bottom-end'],
+  &[data-placement='top-end'] {
+    justify-self: end;
+    position-try-fallbacks: flip-block, --tooltip-align-start;
+  }
+
+  &:popover-open {
+    display: flex;
+    /* WCAG 1.4.13: let the pointer move onto the tooltip */
+    pointer-events: auto;
+    opacity: 1;
+    transition:
+      opacity 0.15s ease-out,
+      scale 0.15s ease-out,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:popover-open {
+      transition:
+        opacity 0.1s ease-out,
+        display 0.1s allow-discrete,
+        overlay 0.1s allow-discrete;
+
+      @starting-style {
+        scale: none;
+      }
+    }
+  }
+}

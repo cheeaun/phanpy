@@ -27,13 +27,13 @@ msgid "Last active: {date}"
 msgstr "Last active: {date}"
 
 #: src/components/account-block.jsx:233
-#: src/components/account-info.jsx:732
+#: src/components/account-info.jsx:739
 msgid "Automated"
 msgstr ""
 
 #: src/components/account-block.jsx:241
-#: src/components/account-info.jsx:738
-#: src/components/status.jsx:617
+#: src/components/account-info.jsx:745
+#: src/components/status.jsx:614
 msgctxt "account type"
 msgid "Group"
 msgstr "Group"
@@ -65,14 +65,14 @@ msgid "{followersCount, plural, one {<0>{0}</0> follower} other {<1>{1}</1> foll
 msgstr "{followersCount, plural, one {<0>{0}</0> follower} other {<1>{1}</1> followers}}"
 
 #: src/components/account-block.jsx:320
-#: src/components/account-info.jsx:781
+#: src/components/account-info.jsx:788
 msgid "Verified"
 msgstr ""
 
 #. placeholder {0}: niceDateTime(createdAt, { hideTime: true, })
 #. placeholder {0}: niceDateTime(createdAt, { hideTime: true, })
 #: src/components/account-block.jsx:336
-#: src/components/account-info.jsx:928
+#: src/components/account-info.jsx:935
 msgid "Joined <0>{0}</0>"
 msgstr ""
 
@@ -86,8 +86,8 @@ msgstr ""
 
 #: src/components/account-info-mini.jsx:59
 #: src/components/account-info-mini.jsx:70
-#: src/components/account-info.jsx:803
-#: src/components/account-info.jsx:831
+#: src/components/account-info.jsx:810
+#: src/components/account-info.jsx:838
 #: src/components/compose.jsx:2090
 #: src/pages/settings.jsx:389
 #: src/utils/visibility-text.jsx:7
@@ -96,49 +96,49 @@ msgstr "Followers"
 
 #: src/components/account-info-mini.jsx:63
 #: src/components/account-info-mini.jsx:106
-#: src/components/account-info.jsx:810
-#: src/components/account-info.jsx:872
+#: src/components/account-info.jsx:817
+#: src/components/account-info.jsx:879
 msgid "This user has chosen to not make this information available."
 msgstr "This user has chosen to not make this information available."
 
 #. placeholder {0}: shortenNumber(followersCount)
 #. placeholder {1}: shortenNumber(followersCount)
 #: src/components/account-info-mini.jsx:72
-#: src/components/account-info.jsx:833
+#: src/components/account-info.jsx:840
 msgid "{followersCount, plural, one {<0>{0}</0> Follower} other {<1>{1}</1> Followers}}"
 msgstr "{followersCount, plural, one {<0>{0}</0> Follower} other {<1>{1}</1> Followers}}"
 
 #: src/components/account-info-mini.jsx:99
 #: src/components/account-info-mini.jsx:113
-#: src/components/account-info.jsx:862
-#: src/components/account-info.jsx:879
+#: src/components/account-info.jsx:869
+#: src/components/account-info.jsx:886
 msgctxt "followed accounts"
 msgid "Following"
 msgstr "Following"
 
 #. placeholder {0}: shortenNumber(followingCount)
 #: src/components/account-info-mini.jsx:115
-#: src/components/account-info.jsx:881
+#: src/components/account-info.jsx:888
 msgid "{followingCount, plural, other {<0>{0}</0> Following}}"
 msgstr "{followingCount, plural, other {<0>{0}</0> Following}}"
 
 #. placeholder {0}: shortenNumber(statusesCount)
 #. placeholder {1}: shortenNumber(statusesCount)
 #: src/components/account-info-mini.jsx:129
-#: src/components/account-info.jsx:906
+#: src/components/account-info.jsx:913
 msgid "{statusesCount, plural, one {<0>{0}</0> Post} other {<1>{1}</1> Posts}}"
 msgstr "{statusesCount, plural, one {<0>{0}</0> Post} other {<1>{1}</1> Posts}}"
 
-#: src/components/account-info.jsx:120
-#: src/components/account-info.jsx:1134
+#: src/components/account-info.jsx:121
+#: src/components/account-info.jsx:1141
 msgid "View profile"
 msgstr "View profile"
 
-#: src/components/account-info.jsx:390
+#: src/components/account-info.jsx:397
 msgid "Unable to load account."
 msgstr "Unable to load account."
 
-#: src/components/account-info.jsx:405
+#: src/components/account-info.jsx:412
 msgid "Go to account page"
 msgstr "Go to account page"
 
@@ -149,7 +149,7 @@ msgstr "Go to account page"
 #. Infinitive form
 #. Infinitive form
 #. Infinitive form
-#: src/components/account-info.jsx:411
+#: src/components/account-info.jsx:418
 #: src/components/timeline.jsx:680
 #: src/components/timeline2.jsx:741
 #: src/pages/home.jsx:240
@@ -159,51 +159,51 @@ msgstr "Go to account page"
 msgid "Try again"
 msgstr ""
 
-#: src/components/account-info.jsx:465
+#: src/components/account-info.jsx:472
 msgid "<0>{displayName}</0> has indicated that their new account is now:"
 msgstr "<0>{displayName}</0> has indicated that their new account is now:"
 
-#: src/components/account-info.jsx:621
+#: src/components/account-info.jsx:628
 #: src/components/related-actions.jsx:583
 msgid "Handle copied"
 msgstr "Handle copied"
 
-#: src/components/account-info.jsx:624
+#: src/components/account-info.jsx:631
 #: src/components/related-actions.jsx:586
 msgid "Unable to copy handle"
 msgstr "Unable to copy handle"
 
-#: src/components/account-info.jsx:630
+#: src/components/account-info.jsx:637
 #: src/components/related-actions.jsx:592
 msgid "Copy handle"
 msgstr ""
 
-#: src/components/account-info.jsx:648
+#: src/components/account-info.jsx:655
 #: src/components/related-actions.jsx:660
 #: src/components/related-actions.jsx:932
 #: src/components/shortcuts-settings.jsx:1131
 msgid "QR code"
 msgstr "QR code"
 
-#: src/components/account-info.jsx:654
+#: src/components/account-info.jsx:661
 msgid "Go to original profile page"
 msgstr ""
 
-#: src/components/account-info.jsx:673
+#: src/components/account-info.jsx:680
 msgid "View profile image"
 msgstr "View profile image"
 
-#: src/components/account-info.jsx:692
+#: src/components/account-info.jsx:699
 msgid "View profile header"
 msgstr "View profile header"
 
-#: src/components/account-info.jsx:708
+#: src/components/account-info.jsx:715
 #: src/components/edit-profile-sheet.jsx:267
 #: src/components/related-actions.jsx:946
 msgid "Edit profile"
 msgstr ""
 
-#: src/components/account-info.jsx:727
+#: src/components/account-info.jsx:734
 msgid "In Memoriam"
 msgstr ""
 
@@ -211,14 +211,14 @@ msgstr ""
 #. placeholder {1}: ( postingStats.replies / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
 #. placeholder {2}: ( postingStats.quotes / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
 #. placeholder {3}: ( postingStats.boosts / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
-#: src/components/account-info.jsx:963
+#: src/components/account-info.jsx:970
 msgid "{0} original posts, {1} replies, {2} quotes, {3} boosts"
 msgstr "{0} original posts, {1} replies, {2} quotes, {3} boosts"
 
 #. placeholder {0}: ( postingStats.originals / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
 #. placeholder {1}: ( postingStats.replies / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
 #. placeholder {2}: ( postingStats.boosts / postingStats.total ).toLocaleString(i18n.locale || undefined, { style: 'percent', })
-#: src/components/account-info.jsx:980
+#: src/components/account-info.jsx:987
 msgid "{0} original posts, {1} replies, {2} boosts"
 msgstr "{0} original posts, {1} replies, {2} boosts"
 
@@ -229,25 +229,25 @@ msgstr "{0} original posts, {1} replies, {2} boosts"
 #. placeholder {4}: postingStats.total
 #. placeholder {5}: postingStats.total
 #. placeholder {6}: postingStats.daysSinceLastPost
-#: src/components/account-info.jsx:997
+#: src/components/account-info.jsx:1004
 msgid "{0, plural, one {{1, plural, one {Last 1 post in the past 1 day} other {Last 1 post in the past {2} days}}} other {{3, plural, one {Last {4} posts in the past 1 day} other {Last {5} posts in the past {6} days}}}}"
 msgstr "{0, plural, one {{1, plural, one {Last 1 post in the past 1 day} other {Last 1 post in the past {2} days}}} other {{3, plural, one {Last {4} posts in the past 1 day} other {Last {5} posts in the past {6} days}}}}"
 
 #. placeholder {0}: postingStats.total
 #. placeholder {1}: postingStats.total
-#: src/components/account-info.jsx:1013
+#: src/components/account-info.jsx:1020
 msgid "{0, plural, one {Last 1 post in the past year(s)} other {Last {1} posts in the past year(s)}}"
 msgstr "{0, plural, one {Last 1 post in the past year(s)} other {Last {1} posts in the past year(s)}}"
 
-#: src/components/account-info.jsx:1071
+#: src/components/account-info.jsx:1078
 #: src/pages/catchup.jsx:75
 #: src/pages/year-in-posts.jsx:1394
 msgid "Original"
 msgstr ""
 
-#: src/components/account-info.jsx:1075
-#: src/components/status.jsx:2888
-#: src/pages/account-statuses.jsx:428
+#: src/components/account-info.jsx:1082
+#: src/components/status.jsx:2885
+#: src/pages/account-statuses.jsx:436
 #: src/pages/catchup.jsx:76
 #: src/pages/catchup.jsx:1599
 #: src/pages/catchup.jsx:2254
@@ -257,9 +257,9 @@ msgstr ""
 msgid "Replies"
 msgstr ""
 
-#: src/components/account-info.jsx:1080
+#: src/components/account-info.jsx:1087
 #: src/components/quotes-modal.jsx:81
-#: src/components/status.jsx:2893
+#: src/components/status.jsx:2890
 #: src/pages/catchup.jsx:77
 #: src/pages/catchup.jsx:1602
 #: src/pages/settings.jsx:1508
@@ -267,8 +267,8 @@ msgstr ""
 msgid "Quotes"
 msgstr "Quotes"
 
-#: src/components/account-info.jsx:1085
-#: src/pages/account-statuses.jsx:444
+#: src/components/account-info.jsx:1092
+#: src/pages/account-statuses.jsx:452
 #: src/pages/catchup.jsx:78
 #: src/pages/catchup.jsx:1601
 #: src/pages/catchup.jsx:2266
@@ -277,15 +277,15 @@ msgstr "Quotes"
 msgid "Boosts"
 msgstr ""
 
-#: src/components/account-info.jsx:1091
+#: src/components/account-info.jsx:1098
 msgid "Post stats unavailable."
 msgstr "Post stats unavailable."
 
-#: src/components/account-info.jsx:1118
+#: src/components/account-info.jsx:1125
 msgid "View post stats"
 msgstr "View post stats"
 
-#: src/components/account-sheet.jsx:38
+#: src/components/account-sheet.jsx:77
 #: src/components/add-remove-collections-sheet.jsx:49
 #: src/components/add-remove-lists-sheet.jsx:47
 #: src/components/boosts-carousel-info-sheet.jsx:19
@@ -321,8 +321,8 @@ msgstr "View post stats"
 #: src/components/shortcuts-settings.jsx:267
 #: src/components/shortcuts-settings.jsx:620
 #: src/components/shortcuts-settings.jsx:827
-#: src/components/status.jsx:3607
-#: src/components/status.jsx:3816
+#: src/components/status.jsx:3604
+#: src/components/status.jsx:3813
 #: src/components/translated-bio-sheet.jsx:21
 #: src/pages/accounts.jsx:74
 #: src/pages/catchup.jsx:1736
@@ -349,7 +349,7 @@ msgid "Unable to add to collection."
 msgstr "Unable to add to collection."
 
 #: src/components/add-remove-collections-sheet.jsx:115
-#: src/pages/account-collections.jsx:256
+#: src/pages/account-collections.jsx:251
 msgid "Unable to load collections."
 msgstr "Unable to load collections."
 
@@ -359,7 +359,7 @@ msgstr "No collections."
 
 #: src/components/add-remove-collections-sheet.jsx:130
 #: src/components/collection-add-edit.jsx:47
-#: src/pages/account-collections.jsx:181
+#: src/pages/account-collections.jsx:178
 msgid "New collection"
 msgstr "New collection"
 
@@ -550,7 +550,7 @@ msgid "Public"
 msgstr ""
 
 #: src/components/collection-add-edit.jsx:189
-#: src/components/collection-card.jsx:201
+#: src/components/collection-card.jsx:203
 #: src/pages/collection.jsx:684
 msgid "Unlisted"
 msgstr "Unlisted"
@@ -584,17 +584,17 @@ msgstr "Unable to delete collection."
 #: src/components/edit-profile-sheet.jsx:108
 #: src/components/edit-profile-sheet.jsx:120
 #: src/components/list-add-edit.jsx:243
-#: src/components/status.jsx:1722
+#: src/components/status.jsx:1719
 #: src/pages/filters.jsx:608
 #: src/pages/scheduled-posts.jsx:398
 msgid "Delete…"
 msgstr ""
 
-#: src/components/collection-card.jsx:178
+#: src/components/collection-card.jsx:180
 msgid "Collection by <0>@{username}</0>"
 msgstr "Collection by <0>@{username}</0>"
 
-#: src/components/collection-card.jsx:189
+#: src/components/collection-card.jsx:191
 #: src/pages/collection.jsx:672
 msgid "Last updated: <relativeTime/>"
 msgstr "Last updated: <relativeTime/>"
@@ -641,7 +641,7 @@ msgstr "Max {maxItems} accounts"
 #: src/components/shortcuts-settings.jsx:149
 #: src/components/timeline.jsx:563
 #: src/components/timeline2.jsx:620
-#: src/pages/account-collections.jsx:142
+#: src/pages/account-collections.jsx:139
 #: src/pages/catchup.jsx:1032
 #: src/pages/filters.jsx:95
 #: src/pages/followed-hashtags.jsx:41
@@ -795,7 +795,7 @@ msgid "Attachment #{i} failed"
 msgstr "Attachment #{i} failed"
 
 #: src/components/compose.jsx:1559
-#: src/components/status.jsx:2618
+#: src/components/status.jsx:2615
 #: src/components/timeline.jsx:1177
 msgid "Content warning"
 msgstr ""
@@ -835,28 +835,28 @@ msgid "Posting on <0/>"
 msgstr "Posting on <0/>"
 
 #: src/components/compose.jsx:1999
-#: src/components/status.jsx:1663
+#: src/components/status.jsx:1660
 #: src/pages/settings.jsx:396
 msgid "Quote settings"
 msgstr "Quote settings"
 
 #: src/components/compose.jsx:2016
 #: src/components/quote-settings-sheet.jsx:82
-#: src/components/status.jsx:303
+#: src/components/status.jsx:298
 #: src/pages/settings.jsx:431
 msgid "Anyone can quote"
 msgstr "Anyone can quote"
 
 #: src/components/compose.jsx:2019
 #: src/components/quote-settings-sheet.jsx:85
-#: src/components/status.jsx:304
+#: src/components/status.jsx:299
 #: src/pages/settings.jsx:434
 msgid "Your followers can quote"
 msgstr "Your followers can quote"
 
 #: src/components/compose.jsx:2022
 #: src/components/quote-settings-sheet.jsx:88
-#: src/components/status.jsx:305
+#: src/components/status.jsx:300
 #: src/pages/settings.jsx:437
 msgid "Only you can quote"
 msgstr "Only you can quote"
@@ -879,7 +879,7 @@ msgid "Quiet public"
 msgstr "Quiet public"
 
 #: src/components/compose.jsx:2093
-#: src/components/status.jsx:2497
+#: src/components/status.jsx:2494
 #: src/utils/visibility-text.jsx:8
 msgid "Private mention"
 msgstr ""
@@ -890,12 +890,12 @@ msgstr "Schedule"
 
 #: src/components/compose.jsx:2151
 #: src/components/keyboard-shortcuts-help.jsx:167
-#: src/components/status.jsx:1126
-#: src/components/status.jsx:1175
-#: src/components/status.jsx:2237
-#: src/components/status.jsx:2238
-#: src/components/status.jsx:3027
-#: src/components/status.jsx:3039
+#: src/components/status.jsx:1123
+#: src/components/status.jsx:1172
+#: src/components/status.jsx:2234
+#: src/components/status.jsx:2235
+#: src/components/status.jsx:3024
+#: src/components/status.jsx:3036
 msgid "Reply"
 msgstr ""
 
@@ -1000,13 +1000,13 @@ msgid "Poll"
 msgstr ""
 
 #: src/components/drafts.jsx:279
-#: src/pages/account-statuses.jsx:462
+#: src/pages/account-statuses.jsx:470
 msgid "Media"
 msgstr ""
 
 #: src/components/drafts.jsx:283
 #: src/components/keyboard-shortcuts-help.jsx:196
-#: src/components/status.jsx:780
+#: src/components/status.jsx:777
 msgid "Quote"
 msgstr ""
 
@@ -1040,12 +1040,12 @@ msgstr "Exit"
 #: src/components/notification.jsx:904
 #: src/components/notification.jsx:955
 #: src/components/related-actions.jsx:282
-#: src/components/status.jsx:2262
-#: src/components/status.jsx:2279
-#: src/components/status.jsx:2423
+#: src/components/status.jsx:2259
+#: src/components/status.jsx:2276
+#: src/components/status.jsx:2420
+#: src/components/status.jsx:3237
 #: src/components/status.jsx:3240
-#: src/components/status.jsx:3243
-#: src/pages/account-statuses.jsx:676
+#: src/pages/account-statuses.jsx:685
 #: src/pages/accounts.jsx:180
 #: src/pages/collection.jsx:288
 #: src/pages/hashtag.jsx:232
@@ -1181,7 +1181,7 @@ msgstr ""
 #: src/components/generic-accounts.jsx:214
 #: src/components/quotes-modal.jsx:129
 #: src/components/timeline.jsx:645
-#: src/pages/account-collections.jsx:234
+#: src/pages/account-collections.jsx:229
 #: src/pages/list.jsx:339
 #: src/pages/notifications.jsx:1115
 #: src/pages/search.jsx:553
@@ -1399,9 +1399,9 @@ msgid "<0>l</0> or <1>f</1>"
 msgstr ""
 
 #: src/components/keyboard-shortcuts-help.jsx:188
-#: src/components/status.jsx:1218
-#: src/components/status.jsx:3076
-#: src/components/status.jsx:3157
+#: src/components/status.jsx:1215
+#: src/components/status.jsx:3073
+#: src/components/status.jsx:3154
 msgid "Boost"
 msgstr ""
 
@@ -1410,17 +1410,17 @@ msgid "<0>Shift</0> + <1>b</1>"
 msgstr ""
 
 #: src/components/keyboard-shortcuts-help.jsx:201
-#: src/components/status.jsx:1331
-#: src/components/status.jsx:3193
-#: src/components/status.jsx:3207
+#: src/components/status.jsx:1328
+#: src/components/status.jsx:3190
+#: src/components/status.jsx:3204
 msgctxt "saved post"
 msgid "Save"
 msgstr "Save"
 
 #: src/components/keyboard-shortcuts-help.jsx:205
-#: src/components/status.jsx:1335
-#: src/components/status.jsx:3202
-#: src/components/status.jsx:3216
+#: src/components/status.jsx:1332
+#: src/components/status.jsx:3199
+#: src/components/status.jsx:3213
 msgid "Bookmark"
 msgstr ""
 
@@ -1556,14 +1556,14 @@ msgid "Media description"
 msgstr ""
 
 #: src/components/media-alt-modal.jsx:67
-#: src/components/status.jsx:1408
-#: src/components/status.jsx:1417
+#: src/components/status.jsx:1405
+#: src/components/status.jsx:1414
 #: src/components/translation-block.jsx:270
 msgid "Translate"
 msgstr ""
 
 #: src/components/media-alt-modal.jsx:78
-#: src/components/status.jsx:1438
+#: src/components/status.jsx:1435
 msgid "Speak"
 msgstr ""
 
@@ -1688,8 +1688,8 @@ msgstr ""
 
 #: src/components/media-post.jsx:133
 #: src/components/status-compact.jsx:74
-#: src/components/status.jsx:3745
-#: src/components/status.jsx:3820
+#: src/components/status.jsx:3742
+#: src/components/status.jsx:3817
 #: src/components/timeline.jsx:1166
 #: src/pages/catchup.jsx:81
 #: src/pages/catchup.jsx:2057
@@ -1816,9 +1816,9 @@ msgid "Likes"
 msgstr ""
 
 #: src/components/nav-menu.jsx:271
-#: src/pages/account-collections.jsx:70
-#: src/pages/account-collections.jsx:149
-#: src/pages/account-collections.jsx:171
+#: src/pages/account-collections.jsx:67
+#: src/pages/account-collections.jsx:146
+#: src/pages/account-collections.jsx:168
 #: src/pages/collection.jsx:269
 #: src/pages/search.jsx:164
 msgid "Collections"
@@ -1831,7 +1831,7 @@ msgid "Followed Hashtags"
 msgstr ""
 
 #: src/components/nav-menu.jsx:292
-#: src/pages/account-statuses.jsx:410
+#: src/pages/account-statuses.jsx:418
 #: src/pages/filters.jsx:60
 #: src/pages/filters.jsx:99
 #: src/pages/hashtag.jsx:373
@@ -2080,8 +2080,8 @@ msgid "[Unknown notification type: {type}]"
 msgstr ""
 
 #: src/components/notification.jsx:635
-#: src/components/status.jsx:1350
-#: src/components/status.jsx:1360
+#: src/components/status.jsx:1347
+#: src/components/status.jsx:1357
 msgid "Boosted/Liked by…"
 msgstr ""
 
@@ -2108,20 +2108,20 @@ msgstr "View #Wrapstodon"
 
 #: src/components/notification.jsx:1040
 #: src/components/quote-chain-modal.jsx:18
-#: src/components/status.jsx:266
+#: src/components/status.jsx:261
 msgid "Read more →"
 msgstr ""
 
 #: src/components/open-link-sheet.jsx:30
 #: src/components/related-actions.jsx:612
-#: src/components/status.jsx:1527
+#: src/components/status.jsx:1524
 #: src/pages/collection.jsx:329
 msgid "Link copied"
 msgstr ""
 
 #: src/components/open-link-sheet.jsx:33
 #: src/components/related-actions.jsx:615
-#: src/components/status.jsx:1530
+#: src/components/status.jsx:1527
 #: src/pages/collection.jsx:332
 msgid "Unable to copy link"
 msgstr ""
@@ -2134,14 +2134,14 @@ msgstr "Open link?"
 #: src/components/post-embed-modal.jsx:233
 #: src/components/related-actions.jsx:621
 #: src/components/shortcuts-settings.jsx:1207
-#: src/components/status.jsx:1536
+#: src/components/status.jsx:1533
 #: src/pages/collection.jsx:338
 msgid "Copy"
 msgstr ""
 
 #: src/components/open-link-sheet.jsx:82
 #: src/components/related-actions.jsx:642
-#: src/components/status.jsx:1558
+#: src/components/status.jsx:1555
 #: src/pages/collection.jsx:355
 msgid "Share…"
 msgstr ""
@@ -2221,7 +2221,7 @@ msgid "Refresh"
 msgstr ""
 
 #: src/components/post-embed-modal.jsx:202
-#: src/components/status.jsx:1571
+#: src/components/status.jsx:1568
 msgid "Embed post"
 msgstr ""
 
@@ -2480,13 +2480,13 @@ msgid "Show collections"
 msgstr "Show collections"
 
 #: src/components/related-actions.jsx:550
-#: src/pages/account-statuses.jsx:578
+#: src/pages/account-statuses.jsx:586
 msgid "Search my posts"
 msgstr "Search my posts"
 
 #: src/components/related-actions.jsx:636
 #: src/components/shortcuts-settings.jsx:1225
-#: src/components/status.jsx:1552
+#: src/components/status.jsx:1549
 msgid "Sharing doesn't seem to work."
 msgstr ""
 
@@ -2829,7 +2829,7 @@ msgid "Not available in current view mode"
 msgstr ""
 
 #: src/components/shortcuts-settings.jsx:412
-#: src/components/status.jsx:1685
+#: src/components/status.jsx:1682
 #: src/pages/collection.jsx:400
 #: src/pages/list.jsx:213
 msgid "Edit"
@@ -3035,393 +3035,393 @@ msgstr ""
 msgid "Import/export settings from/to server (Very experimental)"
 msgstr "Import/export settings from/to server (Very experimental)"
 
-#: src/components/status.jsx:295
+#: src/components/status.jsx:290
 msgid "Private posts cannot be quoted"
 msgstr "Private posts cannot be quoted"
 
-#: src/components/status.jsx:296
+#: src/components/status.jsx:291
 msgid "Request to quote"
 msgstr "Request to quote"
 
-#: src/components/status.jsx:297
+#: src/components/status.jsx:292
 msgid "Author will manually review"
 msgstr "Author will manually review"
 
-#: src/components/status.jsx:298
+#: src/components/status.jsx:293
 msgid "Only followers can quote this post"
 msgstr "Only followers can quote this post"
 
-#: src/components/status.jsx:299
+#: src/components/status.jsx:294
 msgid "You are not allowed to quote this post"
 msgstr "You are not allowed to quote this post"
 
-#: src/components/status.jsx:376
-#: src/components/status.jsx:3385
-#: src/components/status.jsx:3386
-#: src/components/status.jsx:3387
+#: src/components/status.jsx:371
+#: src/components/status.jsx:3382
+#: src/components/status.jsx:3383
+#: src/components/status.jsx:3384
 msgid "Post unavailable"
 msgstr "Post unavailable"
 
-#: src/components/status.jsx:642
-#: src/components/status.jsx:3753
+#: src/components/status.jsx:639
+#: src/components/status.jsx:3750
 msgid "<0/> <1>boosted</1>"
 msgstr "<0/> <1>boosted</1>"
 
-#: src/components/status.jsx:754
+#: src/components/status.jsx:751
 msgid "Sorry, your current logged-in server can't interact with this post from another server."
 msgstr "Sorry, your current logged-in server can't interact with this post from another server."
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:944
+#: src/components/status.jsx:941
 msgid "Unliked @{0}'s post"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:945
+#: src/components/status.jsx:942
 msgid "Liked @{0}'s post"
 msgstr "Liked @{0}'s post"
 
 #. "Saved" is Saved Posts.
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:986
+#: src/components/status.jsx:983
 msgid "Removed @{0}'s post from Saved"
 msgstr "Removed @{0}'s post from Saved"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:990
+#: src/components/status.jsx:987
 msgid "Unbookmarked @{0}'s post"
 msgstr "Unbookmarked @{0}'s post"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:992
+#: src/components/status.jsx:989
 msgid "Saved @{0}'s post"
 msgstr "Saved @{0}'s post"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:993
+#: src/components/status.jsx:990
 msgid "Bookmarked @{0}'s post"
 msgstr "Bookmarked @{0}'s post"
 
-#: src/components/status.jsx:1097
+#: src/components/status.jsx:1094
 msgid "Some media have no descriptions."
 msgstr ""
 
 #. placeholder {0}: rtf.format(-statusMonthsAgo, 'month')
-#: src/components/status.jsx:1104
+#: src/components/status.jsx:1101
 msgid "Old post (<0>{0}</0>)"
 msgstr ""
 
-#: src/components/status.jsx:1125
+#: src/components/status.jsx:1122
 msgid "Reply…"
 msgstr "Reply…"
 
-#: src/components/status.jsx:1139
-#: src/components/status.jsx:1153
+#: src/components/status.jsx:1136
+#: src/components/status.jsx:1150
 msgid "Reply all"
 msgstr "Reply all"
 
-#: src/components/status.jsx:1142
+#: src/components/status.jsx:1139
 msgid "{mentionsCount, plural, other {# mentions}}"
 msgstr "{mentionsCount, plural, other {# mentions}}"
 
 #. placeholder {0}: mentionsCount - 1
 #. placeholder {1}: username || acct
-#: src/components/status.jsx:1156
+#: src/components/status.jsx:1153
 msgid "{0, plural, other {<0>@{1}</0> first, # others below}}"
 msgstr "{0, plural, other {<0>@{1}</0> first, # others below}}"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1178
+#: src/components/status.jsx:1175
 msgid "Only <0>@{0}</0>"
 msgstr "Only <0>@{0}</0>"
 
-#: src/components/status.jsx:1218
-#: src/components/status.jsx:1296
-#: src/components/status.jsx:3076
-#: src/components/status.jsx:3155
+#: src/components/status.jsx:1215
+#: src/components/status.jsx:1293
+#: src/components/status.jsx:3073
+#: src/components/status.jsx:3152
 msgid "Unboost"
 msgstr ""
 
-#: src/components/status.jsx:1257
-#: src/components/status.jsx:3120
+#: src/components/status.jsx:1254
+#: src/components/status.jsx:3117
 msgid "Quote with link"
 msgstr "Quote with link"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1275
-#: src/components/status.jsx:1884
+#: src/components/status.jsx:1272
+#: src/components/status.jsx:1881
 msgid "Unboosted @{0}'s post"
 msgstr "Unboosted @{0}'s post"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1276
-#: src/components/status.jsx:1885
+#: src/components/status.jsx:1273
+#: src/components/status.jsx:1882
 msgid "Boosted @{0}'s post"
 msgstr "Boosted @{0}'s post"
 
-#: src/components/status.jsx:1298
-#: src/components/status.jsx:3154
+#: src/components/status.jsx:1295
+#: src/components/status.jsx:3151
 msgid "Boost/Quote…"
 msgstr "Boost/Quote…"
 
-#: src/components/status.jsx:1299
-#: src/components/status.jsx:3154
+#: src/components/status.jsx:1296
+#: src/components/status.jsx:3151
 msgid "Boost…"
 msgstr ""
 
-#: src/components/status.jsx:1311
-#: src/components/status.jsx:2252
-#: src/components/status.jsx:3174
+#: src/components/status.jsx:1308
+#: src/components/status.jsx:2249
+#: src/components/status.jsx:3171
 msgid "Unlike"
 msgstr ""
 
-#: src/components/status.jsx:1312
-#: src/components/status.jsx:2252
-#: src/components/status.jsx:2253
-#: src/components/status.jsx:3174
-#: src/components/status.jsx:3175
+#: src/components/status.jsx:1309
+#: src/components/status.jsx:2249
+#: src/components/status.jsx:2250
+#: src/components/status.jsx:3171
+#: src/components/status.jsx:3172
 msgid "Like"
 msgstr ""
 
 #. Short for "Remove from Saved".
-#: src/components/status.jsx:1324
+#: src/components/status.jsx:1321
 msgctxt "saved post"
 msgid "Unsave"
 msgstr "Unsave"
 
-#: src/components/status.jsx:1329
-#: src/components/status.jsx:3202
+#: src/components/status.jsx:1326
+#: src/components/status.jsx:3199
 msgid "Unbookmark"
 msgstr ""
 
-#: src/components/status.jsx:1371
-#: src/components/status.jsx:3137
+#: src/components/status.jsx:1368
+#: src/components/status.jsx:3134
 msgid "View Quotes"
 msgstr "View Quotes"
 
-#: src/components/status.jsx:1388
+#: src/components/status.jsx:1385
 msgid "Unwrap quote chain"
 msgstr "Unwrap quote chain"
 
-#: src/components/status.jsx:1455
+#: src/components/status.jsx:1452
 msgid "Post text copied"
 msgstr "Post text copied"
 
-#: src/components/status.jsx:1458
+#: src/components/status.jsx:1455
 msgid "Unable to copy post text"
 msgstr "Unable to copy post text"
 
-#: src/components/status.jsx:1464
+#: src/components/status.jsx:1461
 msgid "Copy post text"
 msgstr "Copy post text"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1482
+#: src/components/status.jsx:1479
 msgid "View post by <0>@{0}</0>"
 msgstr ""
 
-#: src/components/status.jsx:1501
+#: src/components/status.jsx:1498
 msgid "Show Edit History"
 msgstr ""
 
-#: src/components/status.jsx:1504
+#: src/components/status.jsx:1501
 msgid "Edited: {editedDateText}"
 msgstr ""
 
-#: src/components/status.jsx:1588
+#: src/components/status.jsx:1585
 msgid "Conversation unmuted"
 msgstr ""
 
-#: src/components/status.jsx:1588
+#: src/components/status.jsx:1585
 msgid "Conversation muted"
 msgstr ""
 
-#: src/components/status.jsx:1594
+#: src/components/status.jsx:1591
 msgid "Unable to unmute conversation"
 msgstr ""
 
-#: src/components/status.jsx:1595
+#: src/components/status.jsx:1592
 msgid "Unable to mute conversation"
 msgstr ""
 
-#: src/components/status.jsx:1604
+#: src/components/status.jsx:1601
 msgid "Unmute conversation"
 msgstr ""
 
-#: src/components/status.jsx:1611
+#: src/components/status.jsx:1608
 msgid "Mute conversation"
 msgstr ""
 
-#: src/components/status.jsx:1628
+#: src/components/status.jsx:1625
 msgid "Post unpinned from profile"
 msgstr ""
 
-#: src/components/status.jsx:1629
+#: src/components/status.jsx:1626
 msgid "Post pinned to profile"
 msgstr ""
 
-#: src/components/status.jsx:1634
+#: src/components/status.jsx:1631
 msgid "Unable to unpin post"
 msgstr ""
 
-#: src/components/status.jsx:1634
+#: src/components/status.jsx:1631
 msgid "Unable to pin post"
 msgstr ""
 
-#: src/components/status.jsx:1643
+#: src/components/status.jsx:1640
 msgid "Unpin from profile"
 msgstr ""
 
-#: src/components/status.jsx:1650
+#: src/components/status.jsx:1647
 msgid "Pin to profile"
 msgstr ""
 
-#: src/components/status.jsx:1695
+#: src/components/status.jsx:1692
 msgid "Delete this post?"
 msgstr ""
 
-#: src/components/status.jsx:1711
+#: src/components/status.jsx:1708
 msgid "Post deleted"
 msgstr ""
 
-#: src/components/status.jsx:1714
+#: src/components/status.jsx:1711
 msgid "Unable to delete post"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1738
+#: src/components/status.jsx:1735
 msgid "Remove my post from <0>@{0}</0>'s post?"
 msgstr "Remove my post from <0>@{0}</0>'s post?"
 
-#: src/components/status.jsx:1760
+#: src/components/status.jsx:1757
 msgid "Quote removed"
 msgstr "Quote removed"
 
-#: src/components/status.jsx:1764
+#: src/components/status.jsx:1761
 msgid "Unable to remove quote"
 msgstr "Unable to remove quote"
 
-#: src/components/status.jsx:1770
+#: src/components/status.jsx:1767
 msgid "Remove quote…"
 msgstr "Remove quote…"
 
-#: src/components/status.jsx:1784
+#: src/components/status.jsx:1781
 msgid "Report post…"
 msgstr ""
 
-#: src/components/status.jsx:2253
-#: src/components/status.jsx:2289
-#: src/components/status.jsx:3175
+#: src/components/status.jsx:2250
+#: src/components/status.jsx:2286
+#: src/components/status.jsx:3172
 msgid "Liked"
 msgstr ""
 
-#: src/components/status.jsx:2286
-#: src/components/status.jsx:3157
+#: src/components/status.jsx:2283
+#: src/components/status.jsx:3154
 msgid "Boosted"
 msgstr ""
 
 #. Post is saved to Saved Posts.
 #. Post is saved to Saved Posts.
-#: src/components/status.jsx:2298
-#: src/components/status.jsx:3211
+#: src/components/status.jsx:2295
+#: src/components/status.jsx:3208
 msgid "Saved"
 msgstr "Saved"
 
-#: src/components/status.jsx:2302
-#: src/components/status.jsx:3216
+#: src/components/status.jsx:2299
+#: src/components/status.jsx:3213
 msgid "Bookmarked"
 msgstr ""
 
-#: src/components/status.jsx:2307
+#: src/components/status.jsx:2304
 msgid "Pinned"
 msgstr ""
 
-#: src/components/status.jsx:2375
-#: src/components/status.jsx:2903
+#: src/components/status.jsx:2372
+#: src/components/status.jsx:2900
 msgid "Deleted"
 msgstr ""
 
-#: src/components/status.jsx:2413
-#: src/components/status.jsx:2474
+#: src/components/status.jsx:2410
+#: src/components/status.jsx:2471
 msgid "{repliesCount, plural, one {# reply} other {# replies}}"
 msgstr ""
 
-#: src/components/status.jsx:2419
-#: src/components/status.jsx:2486
-#: src/components/status.jsx:2933
+#: src/components/status.jsx:2416
+#: src/components/status.jsx:2483
+#: src/components/status.jsx:2930
 msgid "Edited"
 msgstr ""
 
-#: src/components/status.jsx:2581
-#: src/components/status.jsx:2643
+#: src/components/status.jsx:2578
+#: src/components/status.jsx:2640
 #: src/pages/collection.jsx:590
 msgid "Show content"
 msgstr ""
 
-#: src/components/status.jsx:2581
-#: src/components/status.jsx:2643
-#: src/components/status.jsx:2750
+#: src/components/status.jsx:2578
+#: src/components/status.jsx:2640
+#: src/components/status.jsx:2747
 msgid "Show less"
 msgstr ""
 
 #. placeholder {0}: filterInfo.titlesStr
 #. placeholder {0}: filterInfo?.titlesStr
-#: src/components/status.jsx:2746
+#: src/components/status.jsx:2743
 #: src/pages/catchup.jsx:2056
 msgid "Filtered: {0}"
 msgstr "Filtered: {0}"
 
-#: src/components/status.jsx:2750
+#: src/components/status.jsx:2747
 msgid "Show media"
 msgstr ""
 
-#: src/components/status.jsx:3028
-#: src/components/status.jsx:3040
+#: src/components/status.jsx:3025
+#: src/components/status.jsx:3037
 msgid "Comments"
 msgstr ""
 
 #. "Saved" is Saved Posts.
-#: src/components/status.jsx:3197
+#: src/components/status.jsx:3194
 msgid "Remove from Saved"
 msgstr "Remove from Saved"
 
-#: src/components/status.jsx:3383
+#: src/components/status.jsx:3380
 msgid "Post hidden by your filters"
 msgstr "Post hidden by your filters"
 
-#: src/components/status.jsx:3384
+#: src/components/status.jsx:3381
 msgid "Post pending"
 msgstr "Post pending"
 
-#: src/components/status.jsx:3388
+#: src/components/status.jsx:3385
 msgid "Post removed by author"
 msgstr "Post removed by author"
 
-#: src/components/status.jsx:3389
+#: src/components/status.jsx:3386
 msgid "Post hidden because you've blocked @{name}."
 msgstr "Post hidden because you've blocked @{name}."
 
-#: src/components/status.jsx:3391
+#: src/components/status.jsx:3388
 msgid "Post hidden because you've blocked {domain}."
 msgstr "Post hidden because you've blocked {domain}."
 
-#: src/components/status.jsx:3392
+#: src/components/status.jsx:3389
 msgid "Post hidden because you've muted @{name}."
 msgstr "Post hidden because you've muted @{name}."
 
-#: src/components/status.jsx:3467
+#: src/components/status.jsx:3464
 msgid "Show anyway"
 msgstr "Show anyway"
 
-#: src/components/status.jsx:3612
+#: src/components/status.jsx:3609
 msgid "Edit History"
 msgstr ""
 
-#: src/components/status.jsx:3616
+#: src/components/status.jsx:3613
 msgid "Failed to load history"
 msgstr ""
 
-#: src/components/status.jsx:3621
+#: src/components/status.jsx:3618
 msgid "Loading…"
 msgstr ""
 
@@ -3532,32 +3532,32 @@ msgstr "Login required."
 msgid "Go home"
 msgstr ""
 
-#: src/pages/account-collections.jsx:73
+#: src/pages/account-collections.jsx:70
 msgid "Collections featuring you"
 msgstr "Collections featuring you"
 
-#: src/pages/account-collections.jsx:76
+#: src/pages/account-collections.jsx:73
 msgid "Collections by {username}"
 msgstr "Collections by {username}"
 
-#: src/pages/account-collections.jsx:192
+#: src/pages/account-collections.jsx:189
 msgid "Created by you"
 msgstr "Created by you"
 
-#: src/pages/account-collections.jsx:198
+#: src/pages/account-collections.jsx:195
 msgid "Featuring you"
 msgstr "Featuring you"
 
 #. placeholder {0}: collections.length
-#: src/pages/account-collections.jsx:241
+#: src/pages/account-collections.jsx:236
 msgid "{0, plural, one {# collection} other {# collections}}"
 msgstr "{0, plural, one {# collection} other {# collections}}"
 
-#: src/pages/account-collections.jsx:265
+#: src/pages/account-collections.jsx:260
 msgid "No collections featuring you yet."
 msgstr "No collections featuring you yet."
 
-#: src/pages/account-collections.jsx:266
+#: src/pages/account-collections.jsx:261
 msgid "No collections yet."
 msgstr "No collections yet."
 
@@ -3581,79 +3581,79 @@ msgstr "Posts in {monthYear} by {accountDisplay}"
 msgid "Media posts by {accountDisplay}"
 msgstr "Media posts by {accountDisplay}"
 
-#: src/pages/account-statuses.jsx:394
-#: src/pages/account-statuses.jsx:403
+#: src/pages/account-statuses.jsx:402
+#: src/pages/account-statuses.jsx:411
 #: src/pages/catchup.jsx:1295
 msgid "Reset filters"
 msgstr ""
 
-#: src/pages/account-statuses.jsx:422
+#: src/pages/account-statuses.jsx:430
 msgid "Showing replies"
 msgstr "Showing replies"
 
-#: src/pages/account-statuses.jsx:424
+#: src/pages/account-statuses.jsx:432
 msgid "Hiding replies"
 msgstr "Hiding replies"
 
-#: src/pages/account-statuses.jsx:438
+#: src/pages/account-statuses.jsx:446
 msgid "Showing boosts"
 msgstr "Showing boosts"
 
-#: src/pages/account-statuses.jsx:440
+#: src/pages/account-statuses.jsx:448
 msgid "Hiding boosts"
 msgstr "Hiding boosts"
 
-#: src/pages/account-statuses.jsx:457
+#: src/pages/account-statuses.jsx:465
 msgid "Showing posts with media"
 msgstr ""
 
 #. placeholder {0}: tag.name
-#: src/pages/account-statuses.jsx:492
+#: src/pages/account-statuses.jsx:500
 msgid "Showing posts tagged with #{0}"
 msgstr ""
 
 #. placeholder {0}: date.toLocaleString( i18n.locale, { month: 'long', year: 'numeric', }, )
-#: src/pages/account-statuses.jsx:532
+#: src/pages/account-statuses.jsx:540
 msgid "Showing posts in {0}"
 msgstr "Showing posts in {0}"
 
 #. placeholder {0}: account?.username
-#: src/pages/account-statuses.jsx:579
+#: src/pages/account-statuses.jsx:587
 msgid "Search @{0}'s posts"
 msgstr "Search @{0}'s posts"
 
-#: src/pages/account-statuses.jsx:628
+#: src/pages/account-statuses.jsx:637
 #: src/pages/search.jsx:176
 #: src/pages/search.jsx:475
 msgid "Posts"
 msgstr ""
 
-#: src/pages/account-statuses.jsx:653
+#: src/pages/account-statuses.jsx:662
 msgid "Nothing to see here yet."
 msgstr ""
 
-#: src/pages/account-statuses.jsx:654
+#: src/pages/account-statuses.jsx:663
 #: src/pages/public.jsx:130
 #: src/pages/trending.jsx:452
 msgid "Unable to load posts"
 msgstr ""
 
-#: src/pages/account-statuses.jsx:695
-#: src/pages/account-statuses.jsx:725
+#: src/pages/account-statuses.jsx:704
+#: src/pages/account-statuses.jsx:734
 msgid "Unable to fetch account info"
 msgstr ""
 
 #. placeholder {0}: accountInstance ? ( <> {' '} (<b>{punycode.toUnicode(accountInstance)}</b>) </> ) : null
-#: src/pages/account-statuses.jsx:702
+#: src/pages/account-statuses.jsx:711
 msgid "Switch to account's server {0}"
 msgstr "Switch to account's server {0}"
 
-#: src/pages/account-statuses.jsx:732
+#: src/pages/account-statuses.jsx:741
 #: src/pages/collection.jsx:504
 msgid "Switch to my server (<0>{currentInstance}</0>)"
 msgstr "Switch to my server (<0>{currentInstance}</0>)"
 
-#: src/pages/account-statuses.jsx:805
+#: src/pages/account-statuses.jsx:814
 msgid "Month"
 msgstr ""
 

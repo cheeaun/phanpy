@@ -4,6 +4,7 @@ import { snapshot } from 'valtio/vanilla';
 import { api } from './api';
 import extractCollectionsPageInfo from './collections-url';
 import getDomain from './get-domain';
+import { memResolveAccount } from './resolve-account';
 import states, { saveStatus } from './states';
 
 export const unfurlQueue = new PQueue({
@@ -34,23 +35,8 @@ function _unfurlCollectionLink(_instance, url) {
   if (!info) return;
 
   const { domain, acct } = info;
-  const key = `${acct}@${domain}`;
-  if (states.accounts[key]) {
-    const account = states.accounts[key];
-    states.unfurledLinks[url] = {
-      id: account.id,
-      instance: domain,
-      url: `/${domain}/a/${account.id}/c`,
-      collections: true,
-    };
-    return Promise.resolve(states.unfurledLinks[url]);
-  }
-
-  const { masto } = api({ instance: domain });
-  return masto.v1.accounts
-    .lookup({ acct })
+  return memResolveAccount(acct, domain)
     .then((account) => {
-      states.accounts[key] = account;
       states.unfurledLinks[url] = {
         id: account.id,
         instance: domain,

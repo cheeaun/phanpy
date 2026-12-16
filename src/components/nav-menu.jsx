@@ -3,7 +3,7 @@ import './nav-menu.css';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ControlledMenu, MenuDivider, MenuItem } from '@szhsin/react-menu';
 import { memo } from 'preact/compat';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
 import { useLongPress } from 'use-long-press';
 import { useSnapshot } from 'valtio';
 
@@ -21,10 +21,12 @@ import Icon from './icon';
 import ListExclusiveBadge from './list-exclusive-badge';
 import MenuLink from './menu-link';
 import SubMenu2 from './submenu2';
+import Tooltip from './tooltip';
 
 function NavMenu(props) {
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
+  const tooltipId = useId();
   const { masto, instance, authenticated } = api();
 
   const [currentAccount, moreThanOneAccount] = useMemo(() => {
@@ -108,6 +110,9 @@ function NavMenu(props) {
           showAvatarInButton ? 'with-avatar' : ''
         } ${menuState === 'open' ? 'active' : ''}`}
         style={{ position: 'relative' }}
+        aria-label={t`Menu`}
+        interestfor={tooltipId}
+        aria-describedby={tooltipId}
         onClick={() => {
           buttonClickTS.current = Date.now();
           setMenuState((state) => (!state ? 'open' : undefined));
@@ -127,8 +132,9 @@ function NavMenu(props) {
             squircle={currentAccount?.info?.bot}
           />
         )}
-        <Icon icon="menu" size={showAvatarInButton ? 's' : 'l'} alt={t`Menu`} />
+        <Icon icon="menu" size={showAvatarInButton ? 's' : 'l'} />
       </button>
+      <Tooltip id={tooltipId}>{t`Menu`}</Tooltip>
       <ControlledMenu
         menuClassName="nav-menu"
         state={menuState}

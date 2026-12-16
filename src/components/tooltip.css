@@ -1,3 +1,26 @@
+@property --warm {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --warm: 0;
+  --tooltip-delay: 250ms;
+  --tooltip-grace: 150ms;
+  transition: --warm 0s var(--tooltip-grace);
+}
+
+:root:has(
+  [interestfor]:hover,
+  [interestfor]:focus-visible,
+  [data-tooltip-trigger]:hover,
+  [data-tooltip-trigger]:focus-within
+) {
+  --warm: 1;
+  transition: --warm 0s var(--tooltip-delay);
+}
+
 /* Fallback alignment when the tooltip overflows */
 @position-try --tooltip-align-start {
   justify-self: start;
@@ -52,6 +75,11 @@
     position-area: block-start center;
   }
 
+  &[data-placement='bottom'],
+  &[data-placement='top'] {
+    position-try-fallbacks: flip-block;
+  }
+
   &[data-placement='bottom-start'],
   &[data-placement='top-start'] {
     justify-self: start;
@@ -96,4 +124,15 @@
       }
     }
   }
+
+  &[data-plain]:popover-open {
+    pointer-events: none;
+    transition-delay: calc((1 - var(--warm)) * var(--tooltip-delay));
+  }
+}
+
+/* Instant handoff once a tooltip is already open */
+body:has(.tooltip:popover-open) [interestfor] {
+  interest-delay-start: 0ms;
+  --interest-delay-start: 0ms;
 }

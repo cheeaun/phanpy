@@ -27,7 +27,7 @@ export function loadInterestPolyfill() {
 
 function Tooltip({
   id,
-  anchor,
+  anchorRef,
   children,
   class: className = '',
   placement = 'bottom',
@@ -40,42 +40,107 @@ function Tooltip({
   onInterestRef.current = onInterest;
 
   useEffect(() => {
-    if (!anchor) return;
-    const describedBy = anchor.getAttribute('aria-describedby');
-    anchor.setAttribute('interestfor', id);
-    anchor.setAttribute(
+    const anchorElement = anchorRef?.current;
+    if (!anchorElement || !supportsTooltip) return;
+    const tooltip = ref.current;
+    if (!tooltip) return;
+
+    const describedBy = anchorElement.getAttribute('aria-describedby');
+    anchorElement.setAttribute(
       'aria-describedby',
       describedBy ? `${describedBy} ${id}` : id,
     );
+    const prevTrigger = anchorElement.getAttribute('data-tooltip-trigger');
+    anchorElement.setAttribute('data-tooltip-trigger', '');
+
+    const anchorName = `--tooltip-${id}`;
+    const prevAnchorName = anchorElement.style.getPropertyValue('anchor-name');
+    const prevPositionAnchor =
+      tooltip.style.getPropertyValue('position-anchor');
+    anchorElement.style.setProperty('anchor-name', anchorName);
+    tooltip.style.setProperty('position-anchor', anchorName);
+
     return () => {
-      anchor.removeAttribute('interestfor');
       if (describedBy) {
-        anchor.setAttribute('aria-describedby', describedBy);
+        anchorElement.setAttribute('aria-describedby', describedBy);
       } else {
-        anchor.removeAttribute('aria-describedby');
+        anchorElement.removeAttribute('aria-describedby');
+      }
+      if (prevTrigger === null) {
+        anchorElement.removeAttribute('data-tooltip-trigger');
+      } else {
+        anchorElement.setAttribute('data-tooltip-trigger', prevTrigger);
+      }
+      if (prevAnchorName) {
+        anchorElement.style.setProperty('anchor-name', prevAnchorName);
+      } else {
+        anchorElement.style.removeProperty('anchor-name');
+      }
+      if (prevPositionAnchor) {
+        tooltip.style.setProperty('position-anchor', prevPositionAnchor);
+      } else {
+        tooltip.style.removeProperty('position-anchor');
       }
     };
-  }, [anchor, id]);
+  }, [anchorRef, id]);
 
   useEffect(() => {
-    if (!import.meta.env.DEV || anchor) return;
+    if (!import.meta.env.DEV || anchorRef || !supportsTooltip) return;
     if (!document.querySelector(`[interestfor="${CSS.escape(id)}"]`)) {
       console.warn(`Tooltip "${id}" has no interestfor invoker`);
     }
-  }, [anchor, id]);
+  }, [anchorRef, id]);
 
   useEffect(() => {
     const tooltip = ref.current;
     if (!tooltip) return;
+    const anchorElement = anchorRef?.current;
 
-    loadInterestPolyfill();
-    const onInterestEvent = () => {
+    const show = () => {
       onInterestRef.current?.();
       setMounted(true);
+      if (anchorElement && !tooltip.matches(':popover-open')) {
+        tooltip.showPopover();
+      }
     };
+    const hide = () => {
+      if (tooltip.matches(':popover-open')) tooltip.hidePopover();
+    };
+
+    if (anchorElement) {
+      const onAnchorPointerEnter = (e) => {
+        if (e.pointerType === 'touch') return;
+        show();
+      };
+      const onAnchorPointerLeave = (e) => {
+        if (e.pointerType === 'touch') return;
+        hide();
+      };
+      const onAnchorFocusIn = () => show();
+      const onAnchorFocusOut = (e) => {
+        if (anchorElement.contains(e.relatedTarget)) return;
+        hide();
+      };
+
+      anchorElement.addEventListener('pointerenter', onAnchorPointerEnter);
+      anchorElement.addEventListener('pointerleave', onAnchorPointerLeave);
+      anchorElement.addEventListener('focusin', onAnchorFocusIn);
+      anchorElement.addEventListener('focusout', onAnchorFocusOut);
+      return () => {
+        anchorElement.removeEventListener('pointerenter', onAnchorPointerEnter);
+        anchorElement.removeEventListener('pointerleave', onAnchorPointerLeave);
+        anchorElement.removeEventListener('focusin', onAnchorFocusIn);
+        anchorElement.removeEventListener('focusout', onAnchorFocusOut);
+      };
+    }
+
+    loadInterestPolyfill();
+    const onInterestEvent = () => show();
     tooltip.addEventListener('interest', onInterestEvent);
-    return () => tooltip.removeEventListener('interest', onInterestEvent);
-  }, []);
+    return () => {
+      tooltip.removeEventListener('interest', onInterestEvent);
+    };
+  }, [anchorRef]);
 
   if (!supportsTooltip) return null;
 
@@ -85,6 +150,7 @@ function Tooltip({
       id={id}
       class={`tooltip ${className}`}
       data-placement={placement}
+      data-plain={anchorRef ? '' : undefined}
       popover="hint"
     >
       {mounted ? children : null}

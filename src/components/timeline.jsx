@@ -4,6 +4,7 @@ import { memo } from 'preact/compat';
 import {
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -37,6 +38,7 @@ import MediaPost from './media-post';
 import NavMenu from './nav-menu';
 import Status from './status';
 import ThreadBadge from './thread-badge';
+import Tooltip from './tooltip';
 
 const scrollIntoViewOptions = {
   block: 'start',
@@ -246,6 +248,7 @@ function Timeline({
 }) {
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
+  const homeTooltipId = useId();
   const autoHideBars = snapStates.settings.autoHideBars;
   const [items, setItems] = useState([]);
   const [uiState, setUIState] = useState('start');
@@ -559,9 +562,18 @@ function Timeline({
                 {headerStart !== null && headerStart !== undefined ? (
                   headerStart
                 ) : (
-                  <Link to="/" class="button plain4 home-button">
-                    <Icon icon="home" size="l" alt={t`Home`} />
-                  </Link>
+                  <>
+                    <Link
+                      to="/"
+                      class="button plain4 home-button"
+                      aria-label={t`Home`}
+                      interestfor={homeTooltipId}
+                      aria-describedby={homeTooltipId}
+                    >
+                      <Icon icon="home" size="l" />
+                    </Link>
+                    <Tooltip id={homeTooltipId}>{t`Home`}</Tooltip>
+                  </>
                 )}
               </div>
               {title && (titleComponent ? titleComponent : <h1>{title}</h1>)}

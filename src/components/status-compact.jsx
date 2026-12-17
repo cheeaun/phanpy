@@ -1,9 +1,10 @@
 import { Trans } from '@lingui/react/macro';
-import { useContext } from 'preact/hooks';
+import { useContext, useEffect } from 'preact/hooks';
 import { useSnapshot } from 'valtio';
 
 import FilterContext from '../utils/filter-context';
 import { isFiltered } from '../utils/filters';
+import { cacheAccount } from '../utils/resolve-account';
 import states, { getStatus, statusKey } from '../utils/states';
 import statusPeek from '../utils/status-peek';
 import { getCurrentAccID } from '../utils/store-utils';
@@ -14,11 +15,17 @@ import LazyRender from './lazy-render';
 function StatusCompact({ sKey }) {
   const snapStates = useSnapshot(states);
   const statusReply = snapStates.statusReply[sKey];
-  if (!statusReply) return null;
+  const status = statusReply && getStatus(statusReply.id, statusReply.instance);
+  const instance = statusReply?.instance;
+  const account = status?.account;
 
-  const { id, instance } = statusReply;
-  const status = getStatus(id, instance);
-  if (!status) return null;
+  useEffect(() => {
+    if (account) cacheAccount(account, instance);
+  }, [account, instance]);
+
+  if (!status || !statusReply) return null;
+
+  const { id } = statusReply;
 
   const {
     account: { id: accountId },

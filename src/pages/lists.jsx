@@ -11,11 +11,13 @@ import Loader from '../components/loader';
 import Modal from '../components/modal';
 import NavMenu from '../components/nav-menu';
 import { fetchLists } from '../utils/lists';
+import { supportsVersion } from '../utils/supports';
 import useTitle from '../utils/useTitle';
 
 function Lists() {
   const { t } = useLingui();
-  useTitle(t`Lists`, `/l`);
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
+  useTitle(customFeedsTerminology ? t`Custom Feeds` : t`Lists`, `/l`);
   const [uiState, setUIState] = useState('default');
 
   const [reloadCount, reload] = useReducer((c) => c + 1, 0);
@@ -51,7 +53,11 @@ function Lists() {
               </Link>
             </div>
             <h1>
-              <Trans>Lists</Trans>
+              {customFeedsTerminology ? (
+                <Trans>Custom Feeds</Trans>
+              ) : (
+                <Trans>Lists</Trans>
+              )}
             </h1>
             <div class="header-side">
               <button
@@ -59,7 +65,13 @@ function Lists() {
                 class="plain4"
                 onClick={() => setShowListAddEditModal(true)}
               >
-                <Icon icon="plus" size="l" alt={t`New list`} />
+                <Icon
+                  icon="plus"
+                  size="l"
+                  alt={
+                    customFeedsTerminology ? t`New custom feed` : t`New list`
+                  }
+                />
               </button>
             </div>
           </div>
@@ -104,19 +116,33 @@ function Lists() {
                     <p>
                       <small class="insignificant">
                         <ListExclusiveBadge />{' '}
-                        <Trans>
-                          Posts on this list are hidden from Home/Following
-                        </Trans>
+                        {customFeedsTerminology ? (
+                          <Trans>
+                            Posts in this feed are hidden from Home/Following
+                          </Trans>
+                        ) : (
+                          <Trans>
+                            Posts on this list are hidden from Home/Following
+                          </Trans>
+                        )}
                       </small>
                     </p>
                   )}
                   <p>
                     <small class="insignificant">
-                      <Plural
-                        value={lists.length}
-                        one="# list"
-                        other="# lists"
-                      />
+                      {customFeedsTerminology ? (
+                        <Plural
+                          value={lists.length}
+                          one="# feed"
+                          other="# feeds"
+                        />
+                      ) : (
+                        <Plural
+                          value={lists.length}
+                          one="# list"
+                          other="# lists"
+                        />
+                      )}
                     </small>
                   </p>
                 </footer>
@@ -128,11 +154,19 @@ function Lists() {
             </p>
           ) : uiState === 'error' ? (
             <p class="ui-state">
-              <Trans>Unable to load lists.</Trans>
+              {customFeedsTerminology ? (
+                <Trans>Unable to load feeds.</Trans>
+              ) : (
+                <Trans>Unable to load lists.</Trans>
+              )}
             </p>
           ) : (
             <p class="ui-state">
-              <Trans>No lists yet.</Trans>
+              {customFeedsTerminology ? (
+                <Trans>No custom feeds yet.</Trans>
+              ) : (
+                <Trans>No lists yet.</Trans>
+              )}
             </p>
           )}
         </main>

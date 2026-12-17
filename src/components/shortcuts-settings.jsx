@@ -15,14 +15,15 @@ import multiColumnUrl from '../assets/multi-column.svg';
 import tabMenuBarUrl from '../assets/tab-menu-bar.svg';
 
 import { api } from '../utils/api';
-import { SAVE_TERMINOLOGY } from '../utils/flags';
 import { fetchFollowedTags } from '../utils/followed-tags';
 import { getLists, getListTitle } from '../utils/lists';
 import pmem from '../utils/pmem';
+import resolveValue from '../utils/resolve-value';
 import showToast from '../utils/show-toast';
 import states from '../utils/states';
 import store from '../utils/store';
 import { getCurrentAccount, getCurrentAccountID } from '../utils/store-utils';
+import { supportsVersion } from '../utils/supports';
 
 import AsyncText from './AsyncText';
 import Icon from './icon';
@@ -51,11 +52,13 @@ const TYPES = [
 const TYPE_TEXT = {
   following: msg`Home / Following`,
   notifications: msg`Notifications`,
-  list: msg`Lists`,
   public: msg`Public (Local / Federated)`,
   search: msg`Search`,
   'account-statuses': msg`Account`,
-  bookmarks: SAVE_TERMINOLOGY ? msg`Saved Posts` : msg`Bookmarks`,
+  list: () =>
+    supportsVersion('mastodon', '>=5') ? msg`Custom Feeds` : msg`Lists`,
+  bookmarks: () =>
+    supportsVersion('mastodon', '>=5') ? msg`Saved Posts` : msg`Bookmarks`,
   favourites: msg`Likes`,
   hashtag: msg`Hashtag`,
   trending: msg`Trending`,
@@ -66,7 +69,8 @@ const TYPE_TEXT = {
 const TYPE_PARAMS = {
   list: [
     {
-      text: msg`List ID`,
+      text: () =>
+        supportsVersion('mastodon', '>=5') ? msg`Feed ID` : msg`List ID`,
       name: 'id',
       notRequired: true,
     },
@@ -161,7 +165,12 @@ export const SHORTCUTS_META = {
   },
   list: {
     id: ({ id }) => (id ? 'list' : 'lists'),
-    title: ({ id }) => (id ? getListTitle(id) : t`Lists`),
+    title: ({ id }) =>
+      id
+        ? getListTitle(id)
+        : supportsVersion('mastodon', '>=5')
+          ? t`Custom Feeds`
+          : t`Lists`,
     path: ({ id }) => (id ? `/l/${id}` : '/l'),
     icon: 'list',
     excludeViewMode: ({ id }) => (!id ? ['multi-column'] : []),
@@ -212,7 +221,8 @@ export const SHORTCUTS_META = {
   },
   bookmarks: {
     id: 'bookmarks',
-    title: SAVE_TERMINOLOGY ? msg`Saved Posts` : msg`Bookmarks`,
+    title: () =>
+      supportsVersion('mastodon', '>=5') ? t`Saved Posts` : t`Bookmarks`,
     path: '/b',
     icon: 'bookmark',
   },
@@ -334,12 +344,8 @@ function ShortcutsSettings({ onClose }) {
                 } else {
                   subtitle = _(subtitle);
                 }
-                if (typeof icon === 'function') {
-                  icon = icon(shortcut, i);
-                }
-                if (typeof excludeViewMode === 'function') {
-                  excludeViewMode = excludeViewMode(shortcut, i);
-                }
+                icon = resolveValue(icon, shortcut, i);
+                excludeViewMode = resolveValue(excludeViewMode, shortcut, i);
                 const excludedViewMode = excludeViewMode?.includes(
                   snapStates.settings.shortcutsViewMode,
                 );
@@ -540,7 +546,10 @@ function ShortcutsSettings({ onClose }) {
 }
 
 const FORM_NOTES = {
-  list: msg`Specific list is optional. For multi-column mode, list is required, else the column will not be shown.`,
+  list: () =>
+    supportsVersion('mastodon', '>=5')
+      ? msg`Specific feed is optional. For multi-column mode, feed is required, else the column will not be shown.`
+      : msg`Specific list is optional. For multi-column mode, list is required, else the column will not be shown.`,
   search: msg`For multi-column mode, search term is required, else the column will not be shown.`,
   hashtag: msg`Multiple hashtags are supported. Space-separated.`,
 };
@@ -560,6 +569,7 @@ function ShortcutForm({
   const [uiState, setUIState] = useState('default');
   const [lists, setLists] = useState([]);
   const [followedHashtags, setFollowedHashtags] = useState([]);
+  const formNote = resolveValue(FORM_NOTES[currentType]);
   useEffect(() => {
     (async () => {
       if (currentType !== 'list') return;
@@ -661,7 +671,9 @@ function ShortcutForm({
               >
                 <option></option>
                 {TYPES.map((type) => (
-                  <option value={type}>{_(TYPE_TEXT[type])}</option>
+                  <option value={type}>
+                    {_(resolveValue(TYPE_TEXT[type]))}
+                  </option>
                 ))}
               </select>
             </label>
@@ -673,7 +685,11 @@ function ShortcutForm({
                   <p>
                     <label>
                       <span>
-                        <Trans>List</Trans>
+                        {supportsVersion('mastodon', '>=5') ? (
+                          <Trans>Feed</Trans>
+                        ) : (
+                          <Trans>List</Trans>
+                        )}
                       </span>
                       <select
                         name="id"
@@ -695,7 +711,7 @@ function ShortcutForm({
               return (
                 <p>
                   <label>
-                    <span>{_(text)}</span>{' '}
+                    <span>{_(resolveValue(text))}</span>{' '}
                     <input
                       type={type}
                       switch={type === 'checkbox' || undefined}
@@ -727,10 +743,10 @@ function ShortcutForm({
               );
             },
           )}
-          {!!FORM_NOTES[currentType] && (
+          {!!formNote && (
             <p class="form-note insignificant">
               <Icon icon="info" />
-              {_(FORM_NOTES[currentType])}
+              {_(formNote)}
             </p>
           )}
           <footer>
@@ -942,7 +958,7 @@ function ImportExport({ shortcuts, onClose }) {
                         *
                       </span>
                       <span>
-                        {_(TYPE_TEXT[shortcut.type])}
+                        {_(resolveValue(TYPE_TEXT[shortcut.type]))}
                         {shortcut.type === 'list' &&
                           !!shortcut.id &&
                           ' ⚠️'}{' '}
@@ -951,7 +967,7 @@ function ImportExport({ shortcuts, onClose }) {
                             shortcut[name] ? (
                               <>
                                 <span class="tag collapsed insignificant">
-                                  {_(text)}:{' '}
+                                  {_(resolveValue(text))}:{' '}
                                   {type === 'checkbox'
                                     ? shortcut[name] === 'on'
                                       ? '✅'
@@ -972,9 +988,15 @@ function ImportExport({ shortcuts, onClose }) {
                   <br />
                   <small>
                     ⚠️{' '}
-                    <Trans>
-                      List may not work if it's from a different account.
-                    </Trans>
+                    {supportsVersion('mastodon', '>=5') ? (
+                      <Trans>
+                        Feed may not work if it's from a different account.
+                      </Trans>
+                    ) : (
+                      <Trans>
+                        List may not work if it's from a different account.
+                      </Trans>
+                    )}
                   </small>
                 </p>
               </>

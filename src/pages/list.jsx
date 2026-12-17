@@ -20,6 +20,7 @@ import { api } from '../utils/api';
 import { filteredItems } from '../utils/filters';
 import { getList, getLists } from '../utils/lists';
 import states, { saveStatus } from '../utils/states';
+import { supportsVersion } from '../utils/supports';
 import useTitle from '../utils/useTitle';
 
 const LIMIT = 20;
@@ -28,6 +29,7 @@ function List(props) {
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
   const { masto, instance } = api();
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   const id = props?.id || useParams()?.id;
   // const navigate = useNavigate();
   const latestItem = useRef();
@@ -81,7 +83,9 @@ function List(props) {
 
   const [lists, setLists] = useState([]);
 
-  const [list, setList] = useState({ title: 'List' });
+  const [list, setList] = useState({
+    title: customFeedsTerminology ? t`Custom Feed` : t`List`,
+  });
   // const [title, setTitle] = useState(`List`);
   useTitle(list.title, `/l/:id`);
   useEffect(() => {
@@ -124,7 +128,11 @@ function List(props) {
             overflow="auto"
             menuButton={
               <button type="button" class="plain4">
-                <Icon icon="list" size="l" alt={t`Lists`} />
+                <Icon
+                  icon="list"
+                  size="l"
+                  alt={customFeedsTerminology ? t`Custom Feeds` : t`Lists`}
+                />
                 <Icon icon="chevron-down" size="s" />
               </button>
             }
@@ -136,7 +144,11 @@ function List(props) {
           >
             <MenuLink to="/l">
               <span>
-                <Trans>All Lists</Trans>
+                {customFeedsTerminology ? (
+                  <Trans>All Custom Feeds</Trans>
+                ) : (
+                  <Trans>All Lists</Trans>
+                )}
               </span>
             </MenuLink>
             {lists?.length > 0 && (
@@ -176,9 +188,15 @@ function List(props) {
               <>
                 <MenuHeader className="plain">
                   <ListExclusiveBadge />{' '}
-                  <Trans>
-                    Posts on this list are hidden from Home/Following
-                  </Trans>
+                  {customFeedsTerminology ? (
+                    <Trans>
+                      Posts in this feed are hidden from Home/Following
+                    </Trans>
+                  ) : (
+                    <Trans>
+                      Posts on this list are hidden from Home/Following
+                    </Trans>
+                  )}
                 </MenuHeader>
                 <MenuDivider />
               </>
@@ -331,6 +349,7 @@ function ListManageMembers({ listID, onClose }) {
 function RemoveAddButton({ account, listID }) {
   const { t } = useLingui();
   const { masto } = api();
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   const [uiState, setUIState] = useState('default');
   const [removed, setRemoved] = useState(false);
 
@@ -339,10 +358,17 @@ function RemoveAddButton({ account, listID }) {
       confirm={!removed}
       confirmLabel={
         <span>
-          <Trans>
-            Remove <span class="bidi-isolate">@{account.username}</span> from
-            list?
-          </Trans>
+          {customFeedsTerminology ? (
+            <Trans>
+              Remove <span class="bidi-isolate">@{account.username}</span> from
+              feed?
+            </Trans>
+          ) : (
+            <Trans>
+              Remove <span class="bidi-isolate">@{account.username}</span> from
+              list?
+            </Trans>
+          )}
         </span>
       }
       align="end"

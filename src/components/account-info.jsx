@@ -22,6 +22,7 @@ import handleContentLinks from '../utils/handle-content-links';
 import niceDateTime from '../utils/nice-date-time';
 import pmem from '../utils/pmem';
 import { supportsNativeQuote } from '../utils/quote-utils';
+import { refreshAccountCache } from '../utils/resolve-account';
 import shortenNumber from '../utils/shorten-number';
 import showToast from '../utils/show-toast';
 import states, { hideAllModals } from '../utils/states';
@@ -154,21 +155,27 @@ function AccountInfo({
   useEffect(() => {
     if (!isString) {
       setInfo(account);
+      setUIState('default');
       return;
     }
     setUIState('loading');
+    let ignore = false;
     (async () => {
       try {
         const info = await fetchAccount();
-        states.accounts[`${info.id}@${instance}`] = info;
+        if (ignore) return;
         setInfo(info);
         setUIState('default');
       } catch (e) {
+        if (ignore) return;
         console.error(e);
         setInfo(null);
         setUIState('error');
       }
     })();
+    return () => {
+      ignore = true;
+    };
   }, [isString, account, fetchAccount, reloadCount]);
 
   const {
@@ -360,7 +367,7 @@ function AccountInfo({
       if (newAccount.id === id) {
         console.log('Updated account info', newAccount);
         setInfo(newAccount);
-        states.accounts[`${newAccount.id}@${instance}`] = newAccount;
+        refreshAccountCache(newAccount, instance);
       }
     },
     [id, instance],

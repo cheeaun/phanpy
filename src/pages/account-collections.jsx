@@ -5,7 +5,6 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import punycode from 'punycode/';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useSnapshot } from 'valtio';
 
 import CollectionAddEdit from '../components/collection-add-edit';
 import CollectionCard from '../components/collection-card';
@@ -16,11 +15,10 @@ import Modal from '../components/modal';
 import NavMenu from '../components/nav-menu';
 import { api } from '../utils/api';
 import { COLLECTIONS_LIMIT } from '../utils/collections';
+import { memFetchAccount } from '../utils/resolve-account';
 import states from '../utils/states';
 import { getCurrentAccountID } from '../utils/store-utils';
 import useTitle from '../utils/useTitle';
-
-import { memFetchAccount } from './account-statuses';
 
 function AccountCollections() {
   const { t } = useLingui();
@@ -30,7 +28,6 @@ function AccountCollections() {
   const ic = searchParams.get('ic');
   const isInCollections = ic != null;
 
-  const snapStates = useSnapshot(states);
   const { instance, masto } = api({
     instance: params?.instance,
   });
@@ -43,7 +40,7 @@ function AccountCollections() {
     setAccount(undefined);
     (async () => {
       try {
-        const acc = await memFetchAccount(uid, masto);
+        const acc = await memFetchAccount(uid, instance);
         if (aborted) return;
         setAccount(acc);
       } catch (e) {
@@ -54,7 +51,7 @@ function AccountCollections() {
     return () => {
       aborted = true;
     };
-  }, [uid, masto]);
+  }, [uid, instance]);
 
   const { acct } = account || {};
   const unicodeAcct = acct ? punycode.toUnicode(acct) : '';
@@ -210,9 +207,7 @@ function AccountCollections() {
                       size="l"
                       instance={instance}
                       creatorAccount={
-                        collection.accountId
-                          ? snapStates.accounts[collection.accountId]
-                          : null
+                        collection.accountId === account?.id ? account : null
                       }
                       showMeta={!isInCollections}
                     />

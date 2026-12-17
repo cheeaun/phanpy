@@ -5,6 +5,23 @@ import unblockIcon from '@mingcute/icons/core-regular/forbid-circle';
 import moonIcon from '@mingcute/icons/core-regular/moon';
 import unpinIcon from '@mingcute/icons/core-regular/pin';
 import replyIcon from '@mingcute/icons/core-regular/share-forward';
+import squareListIcon from 'lucide/dist/esm/icons/square-list.mjs';
+import squareMenuIcon from 'lucide/dist/esm/icons/square-menu.mjs';
+
+const lucideIcon = (elements) => ({
+  viewBox: '0 0 24 24',
+  elements: elements.map(([tag, attributes]) => ({
+    tag,
+    attributes: {
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      ...attributes,
+    },
+  })),
+});
 
 // These icons don't need further customizations, use as-is
 export { default as x } from '@mingcute/icons/core-regular/close';
@@ -47,7 +64,6 @@ export { default as 'chevron-down' } from '@mingcute/icons/core-regular/down';
 export { default as thread } from '@mingcute/icons/core-regular/route';
 export { default as group } from '@mingcute/icons/core-regular/group';
 export { default as bot } from '@mingcute/icons/core-regular/android-2';
-export { default as menu } from '@mingcute/icons/core-regular/rows-4';
 export { default as list } from '@mingcute/icons/core-regular/list-check';
 export { default as search } from '@mingcute/icons/core-regular/search-2';
 export { default as hashtag } from '@mingcute/icons/core-regular/hashtag';
@@ -126,6 +142,9 @@ export { default as collections } from '@mingcute/icons/core-regular/board';
 export { default as web } from '@mingcute/icons/core-regular/earth-2';
 
 // Here's the customizations
+export const menu = lucideIcon(squareMenuIcon);
+const squareList = lucideIcon(squareListIcon);
+export { squareList as 'square-list' };
 export const poll = { module: pollIcon, rotate: '90deg' };
 export const popin = { module: popinIcon, rotate: '180deg' };
 export const reply = {
@@ -162,5 +181,6 @@ export const RTL_ICONS = new Set([
   'quote',
   'quote2',
   'reply',
+  'square-list',
   'unmute',
 ]);

@@ -24,7 +24,7 @@ import Timeline from '../components/timeline';
 import { api } from '../utils/api';
 import isSearchEnabled from '../utils/is-search-enabled';
 import mem from '../utils/mem';
-import pmem from '../utils/pmem';
+import { accountKey, memFetchAccount } from '../utils/resolve-account';
 import showToast from '../utils/show-toast';
 import states, { saveStatus } from '../utils/states';
 import {
@@ -113,7 +113,7 @@ function AccountStatuses({ columnMode, ...props }) {
   const accountStatusesIterator = useRef();
 
   const allSearchParams = [month, excludeReplies, excludeBoosts, tagged, media];
-  const [account, setAccount] = useState();
+  const account = snapStates.accounts[accountKey(id, instance)];
   const searchOffsetRef = useRef(0);
   useEffect(() => {
     searchOffsetRef.current = 0;
@@ -310,15 +310,16 @@ function AccountStatuses({ columnMode, ...props }) {
   useTitle(title, '/:instance?/a/:id');
 
   const fetchAccount = useCallback(() => {
-    return memFetchAccount(id, masto);
-  }, [id, masto]);
+    return memFetchAccount(id, instance);
+  }, [id, instance]);
 
   useEffect(() => {
+    let ignore = false;
     (async () => {
       try {
         const acc = await fetchAccount();
+        if (ignore) return;
         console.log(acc);
-        setAccount(acc);
       } catch (e) {
         console.error(e);
       }
@@ -329,6 +330,7 @@ function AccountStatuses({ columnMode, ...props }) {
           const featuredTags = await masto.v1.accounts
             .$select(id)
             .featuredTags.list();
+          if (ignore) return;
           console.log({ featuredTags });
           setFeaturedTags(featuredTags);
         } catch (e) {
@@ -336,7 +338,14 @@ function AccountStatuses({ columnMode, ...props }) {
         }
       }
     })();
-  }, [id, mediaFirst]);
+    return () => {
+      ignore = true;
+    };
+  }, [id, mediaFirst, fetchAccount]);
+
+  useEffect(() => {
+    if (!account) fetchAccount().catch(() => {});
+  }, [account, fetchAccount]);
 
   const { displayName, acct, emojis } = account || {};
 
@@ -350,7 +359,6 @@ function AccountStatuses({ columnMode, ...props }) {
     const repliesFiltered = columnMode ? excludeReplies : !excludeReplies;
     const filtered =
       repliesFiltered || excludeBoosts || tagged || media || !!month;
-    const cachedAccount = snapStates.accounts[`${id}@${instance}`];
 
     const buildParamStr = (updates) => {
       const params = new URLSearchParams(searchParams.toString());
@@ -372,7 +380,7 @@ function AccountStatuses({ columnMode, ...props }) {
         ) : (
           <AccountInfo
             instance={instance}
-            account={cachedAccount || id}
+            account={account || id}
             fetchAccount={fetchAccount}
             authenticated={authenticated}
             standalone
@@ -593,6 +601,7 @@ function AccountStatuses({ columnMode, ...props }) {
     featuredTags,
     fetchAccount,
     searchEnabled,
+    account,
     ...allSearchParams,
   ]);
 
@@ -850,12 +859,5 @@ function MonthPicker(props) {
     </div>
   );
 }
-
-export function fetchAccount(id, masto) {
-  return masto.v1.accounts.$select(id).fetch();
-}
-export const memFetchAccount = pmem(fetchAccount, {
-  expires: 30 * 60 * 1000, // 30 minutes
-});
 
 export default AccountStatuses;

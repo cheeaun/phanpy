@@ -3,29 +3,30 @@ import './nav-menu.css';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ControlledMenu, MenuDivider, MenuItem } from '@szhsin/react-menu';
 import { memo } from 'preact/compat';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
 import { useLongPress } from 'use-long-press';
 import { useSnapshot } from 'valtio';
 
 import { api } from '../utils/api';
 import { isSupported as collectionsSupported } from '../utils/collections';
-import { SAVE_TERMINOLOGY } from '../utils/flags';
 import { getLists } from '../utils/lists';
 import safeBoundingBoxPadding from '../utils/safe-bounding-box-padding';
 import states from '../utils/states';
 import store from '../utils/store';
 import { getAccounts, getCurrentAccountID } from '../utils/store-utils';
-import supports from '../utils/supports';
+import supports, { supportsVersion } from '../utils/supports';
 
 import Avatar from './avatar';
 import Icon from './icon';
 import ListExclusiveBadge from './list-exclusive-badge';
 import MenuLink from './menu-link';
 import SubMenu2 from './submenu2';
+import Tooltip from './tooltip';
 
 function NavMenu(props) {
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
+  const tooltipId = useId();
   const { masto, instance, authenticated } = api();
 
   const [currentAccount, moreThanOneAccount] = useMemo(() => {
@@ -109,6 +110,9 @@ function NavMenu(props) {
           showAvatarInButton ? 'with-avatar' : ''
         } ${menuState === 'open' ? 'active' : ''}`}
         style={{ position: 'relative' }}
+        aria-label={t`Menu`}
+        interestfor={tooltipId}
+        aria-describedby={tooltipId}
         onClick={() => {
           buttonClickTS.current = Date.now();
           setMenuState((state) => (!state ? 'open' : undefined));
@@ -128,8 +132,9 @@ function NavMenu(props) {
             squircle={currentAccount?.info?.bot}
           />
         )}
-        <Icon icon="menu" size={showAvatarInButton ? 's' : 'l'} alt={t`Menu`} />
+        <Icon icon="menu" size={showAvatarInButton ? 's' : 'l'} />
       </button>
+      <Tooltip id={tooltipId}>{t`Menu`}</Tooltip>
       <ControlledMenu
         menuClassName="nav-menu"
         state={menuState}
@@ -238,7 +243,7 @@ function NavMenu(props) {
               <MenuLink to="/b">
                 <Icon icon="bookmark" size="l" />{' '}
                 <span>
-                  {SAVE_TERMINOLOGY ? (
+                  {supportsVersion('mastodon', '>=5') ? (
                     <Trans>Saved Posts</Trans>
                   ) : (
                     <Trans>Bookmarks</Trans>
@@ -437,6 +442,7 @@ function NavMenu(props) {
 }
 
 function ListMenu({ menuState }) {
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   const supportsLists = supports('@mastodon/lists');
   const [lists, setLists] = useState([]);
   useEffect(() => {
@@ -453,9 +459,16 @@ function ListMenu({ menuState }) {
       gap={-8}
       label={
         <>
-          <Icon icon="list" size="l" />
+          <Icon
+            icon={customFeedsTerminology ? 'square-list' : 'list'}
+            size="l"
+          />
           <span class="menu-grow">
-            <Trans>Lists</Trans>
+            {customFeedsTerminology ? (
+              <Trans>Custom Feeds</Trans>
+            ) : (
+              <Trans>Lists</Trans>
+            )}
           </span>
           <Icon icon="chevron-right" />
         </>
@@ -463,7 +476,11 @@ function ListMenu({ menuState }) {
     >
       <MenuLink to="/l">
         <span>
-          <Trans>All Lists</Trans>
+          {customFeedsTerminology ? (
+            <Trans>All Custom Feeds</Trans>
+          ) : (
+            <Trans>All Lists</Trans>
+          )}
         </span>
       </MenuLink>
       {lists?.length > 0 && (
@@ -488,9 +505,13 @@ function ListMenu({ menuState }) {
   ) : (
     supportsLists && (
       <MenuLink to="/l">
-        <Icon icon="list" size="l" />
+        <Icon icon={customFeedsTerminology ? 'square-list' : 'list'} size="l" />
         <span>
-          <Trans>Lists</Trans>
+          {customFeedsTerminology ? (
+            <Trans>Custom Feeds</Trans>
+          ) : (
+            <Trans>Lists</Trans>
+          )}
         </span>
       </MenuLink>
     )

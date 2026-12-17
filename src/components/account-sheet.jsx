@@ -1,25 +1,64 @@
 import { useLingui } from '@lingui/react/macro';
-import { useEffect } from 'preact/hooks';
+import { useCallback, useEffect, useState } from 'preact/hooks';
 
 import { api } from '../utils/api';
-import states from '../utils/states';
+import {
+  cacheAccount,
+  fetchAccount as fetchAccountById,
+  memFetchAccount,
+  memResolveAccount,
+} from '../utils/resolve-account';
 import useLocationChange from '../utils/useLocationChange';
 
 import AccountInfo from './account-info';
 import Icon from './icon';
 
-function AccountSheet({ account, instance: propInstance, onClose }) {
+function AccountSheet({
+  account: initialAccount,
+  accountId,
+  instance: propInstance,
+  onClose,
+}) {
   const { t } = useLingui();
-  const { masto, instance, authenticated } = api({ instance: propInstance });
+  const { instance, authenticated } = api({ instance: propInstance });
+  const [account, setAccount] = useState(initialAccount);
   const isString = typeof account === 'string';
 
   useEffect(() => {
-    if (!isString) {
-      states.accounts[`${account.id}@${instance}`] = account;
-    }
-  }, [account]);
+    setAccount(initialAccount);
+  }, [initialAccount, accountId, instance]);
+
+  // Cache the account for the account page's initial paint
+  useEffect(() => {
+    if (isString) return;
+    cacheAccount(account, instance);
+  }, [account, instance, isString]);
+
+  // Refresh the cached account used for the initial paint
+  useEffect(() => {
+    if (isString || !accountId) return;
+    let ignore = false;
+    fetchAccountById(accountId, instance)
+      .then((acc) => {
+        if (ignore) return;
+        cacheAccount(acc, instance);
+        setAccount(acc);
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, [accountId, instance, isString]);
 
   useLocationChange(onClose);
+
+  const fetchAccount = useCallback(
+    () =>
+      accountId
+        ? memFetchAccount(accountId, instance)
+        : memResolveAccount(account, instance),
+    [account, accountId, instance],
+  );
 
   return (
     <div
@@ -42,53 +81,7 @@ function AccountSheet({ account, instance: propInstance, onClose }) {
         instance={instance}
         authenticated={authenticated}
         account={account}
-        fetchAccount={async () => {
-          if (isString) {
-            try {
-              const info = await masto.v1.accounts.lookup({
-                acct: account,
-                skip_webfinger: false,
-              });
-              return info;
-            } catch (e) {
-              const result = await masto.v2.search.list({
-                q: account,
-                type: 'accounts',
-                limit: authenticated ? 1 : 11, // Magic number
-                resolve: authenticated,
-              });
-              if (result.accounts.length) {
-                const accountWithSameString = result.accounts.find(
-                  (a) => a.url === account || account.startsWith(a.url),
-                );
-                if (accountWithSameString) {
-                  return accountWithSameString;
-                }
-              }
-              if (/^https?:\/\/[^/]+\/@[^/]+$/.test(account)) {
-                const accountURL = URL.parse(account);
-                if (accountURL) {
-                  const { hostname, pathname } = accountURL;
-                  const acct =
-                    pathname.replace(/^\//, '').replace(/\/$/, '') +
-                    '@' +
-                    hostname;
-                  const result = await masto.v2.search.list({
-                    q: acct,
-                    type: 'accounts',
-                    limit: 1,
-                    resolve: authenticated,
-                  });
-                  if (result.accounts.length) {
-                    return result.accounts[0];
-                  }
-                }
-              }
-            }
-          } else {
-            return account;
-          }
-        }}
+        fetchAccount={fetchAccount}
       />
     </div>
   );

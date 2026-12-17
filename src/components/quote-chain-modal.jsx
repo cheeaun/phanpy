@@ -127,6 +127,7 @@ export default function QuoteChainModal({
                     e.preventDefault();
                     postEl.dispatchEvent(
                       new MouseEvent('contextmenu', {
+                        cancelable: true,
                         clientX: e.clientX,
                         clientY: e.clientY,
                       }),

@@ -7,6 +7,7 @@ import extractCollectionsPageInfo from './collections-url';
 import isMastodonLinkMaybe from './isMastodonLinkMaybe';
 import pmem from './pmem';
 import rateLimit from './ratelimit';
+import { clearAccountCaches } from './resolve-account';
 import store from './store';
 import unfurlMastodonLink, { unfurlCollectionLink } from './unfurl-link';
 
@@ -103,6 +104,7 @@ const states = proxy({
 export default states;
 
 export function initStates() {
+  clearAccountCaches();
   // init all account based states
   // all keys that uses store.account.get() should be initialized here
   states.notificationsLast = store.account.get('notificationsLast') || null;

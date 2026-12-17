@@ -432,7 +432,11 @@ function App() {
     if (code) {
       console.log({ code });
 
-      const isPopup = window.opener && !window.opener.closed;
+      // Only the window opened by openAuthPopup() is the auth popup. A tab that
+      // was opened from another page (e.g. a link with target="_blank" from a
+      // bookmark manager) also has window.opener, and must handle the code itself.
+      const isPopup =
+        window.name === 'auth-popup' && window.opener && !window.opener.closed;
 
       if (isPopup) {
         try {

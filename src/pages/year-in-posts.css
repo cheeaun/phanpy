@@ -864,12 +864,17 @@
     background-position: center bottom;
   }
 
-  &.animated {
+  &.animated,
+  &.generating {
     &::before,
     &::after {
       animation: slow-grid var(--grid-duration) linear infinite;
       animation-delay: 1.1s;
     }
+  }
+
+  &.generating {
+    --grid-duration: 1.5s;
   }
 }
 

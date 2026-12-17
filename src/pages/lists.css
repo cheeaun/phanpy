@@ -20,6 +20,22 @@
   gap: 4px;
 }
 
+.list-form-radios {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline-start: 24px;
+}
+
+.list-form-radios label {
+  display: flex;
+  gap: 4px;
+}
+
+.list-form-radios:has(input:disabled) {
+  opacity: 0.5;
+}
+
 .list-form-footer {
   display: flex;
   gap: 8px;

@@ -5,8 +5,8 @@ import { memo } from 'preact/compat';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { useSnapshot } from 'valtio';
 
-import { SAVE_TERMINOLOGY } from '../utils/flags';
 import states from '../utils/states';
+import { supportsVersion } from '../utils/supports';
 
 import Icon from './icon';
 import Modal from './modal';
@@ -23,6 +23,7 @@ function SequentialKeys({ key1, key2 }) {
 export default memo(function KeyboardShortcutsHelp() {
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
+  const saveTerminology = supportsVersion('mastodon', '>=5');
 
   function onClose() {
     states.showKeyboardShortcutsHelp = false;
@@ -196,7 +197,7 @@ export default memo(function KeyboardShortcutsHelp() {
                     keys: <kbd>q</kbd>,
                   },
                   {
-                    action: SAVE_TERMINOLOGY
+                    action: saveTerminology
                       ? t({
                           message: 'Save',
                           context: 'saved post',
@@ -229,7 +230,7 @@ export default memo(function KeyboardShortcutsHelp() {
                     keys: <SequentialKeys key1="g" key2="p" />,
                   },
                   {
-                    action: SAVE_TERMINOLOGY
+                    action: saveTerminology
                       ? t`Go to Saved Posts`
                       : t`Go to Bookmarks`,
                     keys: <SequentialKeys key1="g" key2="b" />,

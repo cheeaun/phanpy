@@ -496,11 +496,21 @@ function Compose({
           focusTextarea();
         }
       }
-      setVisibility(
+      const nextVisibility =
         visibility === 'public' && prefs['posting:default:visibility']
           ? prefs['posting:default:visibility'].toLowerCase()
-          : visibility,
-      );
+          : visibility;
+      setVisibility(nextVisibility);
+      // A reply starts a new post. The default quote permission has to be
+      // applied here too, or a self-reply that continues a thread keeps the
+      // initial "anyone can quote" policy.
+      if (prefs['posting:default:quote_policy']) {
+        let policy = prefs['posting:default:quote_policy'].toLowerCase();
+        if (nextVisibility === 'private' || nextVisibility === 'direct') {
+          policy = 'nobody';
+        }
+        setQuoteApprovalPolicy(policy);
+      }
       setLanguage(
         fixLanguage(language) ||
           prefs['posting:default:language']?.toLowerCase() ||

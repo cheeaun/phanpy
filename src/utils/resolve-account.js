@@ -2,6 +2,35 @@ import { api } from './api';
 import pmem from './pmem';
 import states from './states';
 
+function normalizeAcct(acct = '') {
+  return acct.toLowerCase().replace(/^@/, '');
+}
+
+function normalizeURL(url = '') {
+  return url.toLowerCase().replace(/\/+$/, '');
+}
+
+function parseProfileURL(handleOrUrl) {
+  const ref = normalizeURL(handleOrUrl);
+  if (!/^https?:\/\/[^/]+\/@[^/]+$/.test(ref)) return null;
+  const accountURL = URL.parse(ref);
+  if (!accountURL) return null;
+  const { hostname, pathname } = accountURL;
+  const username = pathname.replace(/^\/@?/, '').replace(/\/$/, '');
+  return `${username}@${hostname}`;
+}
+
+function accountMatches(account, handleOrUrl) {
+  const profileAcct = parseProfileURL(handleOrUrl);
+  if (profileAcct) {
+    return (
+      normalizeAcct(account.acct) === normalizeAcct(profileAcct) ||
+      normalizeURL(account.url) === normalizeURL(handleOrUrl)
+    );
+  }
+  return normalizeAcct(account.acct) === normalizeAcct(handleOrUrl);
+}
+
 // Resolve a handle or profile URL, falling back to search
 export async function resolveAccount(handleOrUrl, { masto, authenticated }) {
   try {
@@ -10,39 +39,30 @@ export async function resolveAccount(handleOrUrl, { masto, authenticated }) {
       skip_webfinger: false,
     });
   } catch (e) {
+    const searchLimit = authenticated ? 1 : 11; // Magic number
     const result = await masto.v2.search.list({
       q: handleOrUrl,
       type: 'accounts',
-      limit: authenticated ? 1 : 11, // Magic number
+      limit: searchLimit,
       resolve: authenticated,
     });
-    if (result.accounts.length) {
-      const lowerHandleOrUrl = handleOrUrl.toLowerCase();
-      const accountWithSameString = result.accounts.find((a) => {
-        const lowerUrl = a.url.toLowerCase();
-        return (
-          lowerUrl === lowerHandleOrUrl || lowerHandleOrUrl.startsWith(lowerUrl)
-        );
-      });
-      if (accountWithSameString) {
-        return accountWithSameString;
-      }
+    const accountWithSameString = result.accounts.find((a) =>
+      accountMatches(a, handleOrUrl),
+    );
+    if (accountWithSameString) {
+      return accountWithSameString;
     }
-    if (/^https?:\/\/[^/]+\/@[^/]+$/.test(handleOrUrl)) {
-      const accountURL = URL.parse(handleOrUrl);
-      if (accountURL) {
-        const { hostname, pathname } = accountURL;
-        const acct =
-          pathname.replace(/^\//, '').replace(/\/$/, '') + '@' + hostname;
-        const result = await masto.v2.search.list({
-          q: acct,
-          type: 'accounts',
-          limit: 1,
-          resolve: authenticated,
-        });
-        if (result.accounts.length) {
-          return result.accounts[0];
-        }
+    const profileAcct = parseProfileURL(handleOrUrl);
+    if (profileAcct) {
+      const result = await masto.v2.search.list({
+        q: profileAcct,
+        type: 'accounts',
+        limit: searchLimit,
+        resolve: authenticated,
+      });
+      const match = result.accounts.find((a) => accountMatches(a, handleOrUrl));
+      if (match) {
+        return match;
       }
     }
     // Reject so the memoized caller doesn't cache a failed lookup

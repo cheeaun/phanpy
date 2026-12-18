@@ -3472,6 +3472,7 @@ const QuoteStatus = memo(({ quote, level = 0 }) => {
   return (
     <Parent id={q.instance + q.id} key={q.instance + q.id}>
       <Link
+        as="div"
         key={q.instance + q.id}
         to={`${q.instance ? `/${q.instance}` : ''}/s/${q.id}`}
         class={`status-card-link ${q.native ? 'quote-post-native' : ''}`}
@@ -3820,6 +3821,7 @@ function FilteredStatus({
             </header>
             <main tabIndex="-1">
               <Link
+                as="div"
                 ref={statusPeekRef}
                 class="status-link"
                 to={url}

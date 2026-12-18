@@ -18,7 +18,7 @@
       filter: saturate(0.5);
     }
 
-    &:is(a) {
+    &:is(a, [role='link']) {
       pointer-events: auto;
       display: block;
       text-decoration: none;

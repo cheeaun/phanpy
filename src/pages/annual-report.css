@@ -190,7 +190,7 @@
       dd {
         margin-block-end: 1em;
 
-        > a {
+        > :is(a, [role='link']) {
           display: block;
           color: inherit;
           text-decoration: none;

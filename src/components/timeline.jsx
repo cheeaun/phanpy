@@ -804,6 +804,7 @@ export const TimelineItem = memo(
                         if (_pinned) useItemID = false;
                         return (
                           <Link
+                            as="div"
                             class="status-carousel-link timeline-item-alt"
                             to={url}
                           >
@@ -835,6 +836,7 @@ export const TimelineItem = memo(
                 return (
                   <li key={statusID}>
                     <Link
+                      as="div"
                       class="status-carousel-link timeline-item-alt"
                       to={url}
                     >
@@ -891,7 +893,7 @@ export const TimelineItem = memo(
               isStart ? 'start' : isEnd ? 'end' : 'middle'
             } ${_differentAuthor ? 'timeline-item-diff-author' : ''}`}
           >
-            <Link class="status-link timeline-item" to={url}>
+            <Link as="div" class="status-link timeline-item" to={url}>
               {showCompact ? (
                 <TimelineStatusCompact
                   status={item}
@@ -947,7 +949,7 @@ export const TimelineItem = memo(
 
     return (
       <li key={itemKey}>
-        <Link class="status-link timeline-item" to={url}>
+        <Link as="div" class="status-link timeline-item" to={url}>
           {useItemID ? (
             <Status
               statusID={statusID}

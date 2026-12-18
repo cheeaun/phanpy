@@ -35,6 +35,7 @@ function NameText({
   short,
   external,
   subtle,
+  as = 'a',
   onClick,
 }) {
   const { i18n } = useLingui();
@@ -77,13 +78,18 @@ function NameText({
         ) === 0)) ||
     shortenedAlphaNumericDisplayName === acct.toLowerCase();
 
+  const Component = external ? 'a' : as;
+  const isAnchor = Component === 'a';
+  const linkProps = isAnchor
+    ? { href: url, target: external ? '_blank' : null }
+    : { type: 'button' };
+
   return (
-    <a
+    <Component
+      {...linkProps}
       class={`name-text ${showAcct ? 'show-acct' : ''} ${short ? 'short' : ''} ${
         subtle ? 'subtle' : ''
       }`}
-      href={url}
-      target={external ? '_blank' : null}
       title={
         displayName
           ? `${displayName} (${acct2 ? '' : '@'}${unicodeAcct})`
@@ -91,7 +97,7 @@ function NameText({
       }
       onClick={(e) => {
         if (external) return;
-        if (e.shiftKey) return; // Save link? 🤷‍♂️
+        if (isAnchor && e.shiftKey) return; // Save link? 🤷‍♂️
         e.preventDefault();
         e.stopPropagation();
         if (onClick) return onClick(e);
@@ -150,7 +156,7 @@ function NameText({
           <RolesTags roles={roles} accountUrl={url} />
         </>
       )}
-    </a>
+    </Component>
   );
 }
 

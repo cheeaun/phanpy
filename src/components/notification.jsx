@@ -11,7 +11,6 @@ import { isFiltered } from '../utils/filters';
 import shortenNumber from '../utils/shorten-number';
 import states, { statusKey } from '../utils/states';
 import { getCurrentAccountID } from '../utils/store-utils';
-import useTruncated from '../utils/useTruncated';
 
 import Avatar from './avatar';
 import CollectionCard from './collection-card';
@@ -22,6 +21,7 @@ import Link from './link';
 import NameText from './name-text';
 import Status from './status';
 import Tooltip from './tooltip';
+import TruncatedLink from './truncated-link';
 
 const NOTIFICATION_ICONS = {
   mention: 'comment',
@@ -1046,12 +1046,6 @@ function Notification({
       </div>
     </div>
   );
-}
-
-function TruncatedLink(props) {
-  const { t } = useLingui();
-  const ref = useTruncated();
-  return <Link {...props} data-read-more={t`Read more →`} ref={ref} />;
 }
 
 export default memo(Notification, (oldProps, newProps) => {

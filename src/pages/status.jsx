@@ -304,7 +304,13 @@ function StatusPage(params) {
 function StatusParent(props) {
   const { linkable, to, onClick, ...restProps } = props;
   return linkable ? (
-    <Link class="status-link" to={to} onClick={onClick} {...restProps} />
+    <Link
+      as="div"
+      class="status-link"
+      to={to}
+      onClick={onClick}
+      {...restProps}
+    />
   ) : (
     <div class="status-focus" tabIndex={0} {...restProps} />
   );
@@ -1074,7 +1080,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
     if (mediaStatusID && showMedia) {
       timer = setTimeout(() => {
         const status = scrollableRef.current?.querySelector(
-          `.status-link[href*="/${mediaStatusID}"]`,
+          `[data-status-id="${CSS.escape(mediaStatusID)}"]`,
         );
         if (status) {
           status.scrollIntoView(scrollIntoViewOptions);
@@ -1202,6 +1208,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
             <StatusParent
               linkable={isLinkable}
               to={instance ? `/${instance}/s/${statusID}` : `/s/${statusID}`}
+              data-status-id={statusID}
               onClick={() => {
                 resetScrollPosition(statusID);
               }}

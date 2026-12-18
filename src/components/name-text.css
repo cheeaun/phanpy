@@ -2,7 +2,28 @@
   color: inherit;
   text-decoration: none;
   display: inline;
+  overflow-wrap: anywhere;
   unicode-bidi: isolate;
+
+  &:is(button) {
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-align: inherit;
+    user-select: text;
+    vertical-align: baseline;
+    white-space: inherit;
+
+    & > * {
+      vertical-align: baseline;
+    }
+
+    &:not(:disabled, .disabled):is(:hover, :focus),
+    &:not(:disabled, .disabled):active {
+      filter: none;
+    }
+  }
 
   b {
     font-weight: 600;
@@ -17,8 +38,8 @@
 .name-text.show-acct {
   display: inline-block;
 }
-a.name-text:is(:hover, :focus) b,
-a.name-text.short:is(:hover, :focus) i {
+:is(a, button).name-text:is(:hover, :focus) b,
+:is(a, button).name-text.short:is(:hover, :focus) i {
   text-decoration: underline;
   text-decoration-color: var(--text-insignificant-color);
 }

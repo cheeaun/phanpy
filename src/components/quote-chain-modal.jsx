@@ -5,18 +5,11 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 
 import { api } from '../utils/api';
 import { getStatus } from '../utils/states';
-import useTruncated from '../utils/useTruncated';
 
 import Icon from './icon';
-import Link from './link';
 import Loader from './loader';
 import Status from './status';
-
-function TruncatedLink(props) {
-  const { t } = useLingui();
-  const ref = useTruncated();
-  return <Link {...props} data-read-more={t`Read more →`} ref={ref} />;
-}
+import TruncatedLink from './truncated-link';
 
 const FETCH_DELAY = 500; // Delay between fetches to avoid rate limiting
 const BATCH_LIMIT = 30; // The chain might get very long, so fetch in batches

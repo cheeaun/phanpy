@@ -1131,6 +1131,7 @@ function YearInPosts() {
                                 />
                               ) : (
                                 <Link
+                                  as="div"
                                   class="status-link timeline-item"
                                   to={
                                     post.reblog
@@ -1253,6 +1254,7 @@ const IntersectionPostItem = ({ root, post, instance, defaultShow }) => {
     >
       {show ? (
         <Link
+          as="div"
           class="status-link timeline-item"
           to={`/${instance}/s/${statusId}`}
         >

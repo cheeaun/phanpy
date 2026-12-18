@@ -181,6 +181,7 @@ function Search({ columnMode, ...props }) {
         renderItem: (item) => (
           <li key={item.id}>
             <Link
+              as="div"
               class="status-link"
               to={instance ? `/${instance}/s/${item.id}` : `/s/${item.id}`}
             >

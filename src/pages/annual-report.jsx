@@ -134,7 +134,7 @@ export default function AnnualReport() {
                               <dt>{k}</dt>
                               <dd>
                                 {value && (
-                                  <Link to={`/${instance}/s/${value}`}>
+                                  <Link as="div" to={`/${instance}/s/${value}`}>
                                     <Status
                                       status={statuses?.find(
                                         (s) => s.id === value,

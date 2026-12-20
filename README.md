@@ -465,22 +465,22 @@ All design files are in the [`design`](design/) folder.
     </tr>
     <tr>
       <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/fracl"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15791971/medium/88bdda3090339f16f6083390d32bb434_default.png" />
+          <br />
+          <sub><b>Francesco</b></sub>
+          <br />
+          <sub><b>(fracl)</b></sub></a>
+        <br />
+        <sub><b>9273 words</b></sub>
+        <br /><sub><b><code title="Italian">it</code></b></sub>
+      </td>
+      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/SadmL_AI"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16539171/medium/0ce95ef6b3b0566136191fbedc1563d0.png" />
           <br />
           <sub><b>SadmL_AI</b></sub></a>
         <br />
         <sub><b>4370 words</b></sub>
         <br /><sub><b><code title="Russian">ru</code></b></sub>
-      </td>
-      <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/fracl"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15791971/medium/1790a2101ceb13f61816b8fe6fbe6d90.jpeg" />
-          <br />
-          <sub><b>Francesco</b></sub>
-          <br />
-          <sub><b>(fracl)</b></sub></a>
-        <br />
-        <sub><b>8903 words</b></sub>
-        <br /><sub><b><code title="Italian">it</code></b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/databio"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/3711/medium/c97239bb54623a50eb43cc6b801bb156.jpg" />
@@ -507,7 +507,7 @@ All design files are in the [`design`](design/) folder.
           <br />
           <sub><b>(A.Mason)</b></sub></a>
         <br />
-        <sub><b>3317 words</b></sub>
+        <sub><b>3347 words</b></sub>
         <br /><sub><b><code title="Polish">pl</code></b></sub>
       </td>
       <td align="center" valign="top">

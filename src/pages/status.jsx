@@ -258,12 +258,17 @@ function StatusPage(params) {
 
   useEffect(() => {
     const $deckContainers = document.querySelectorAll('.deck-container');
+    const previouslyInert = Array.from($deckContainers).filter(
+      ($deckContainer) => $deckContainer.hasAttribute('inert'),
+    );
     $deckContainers.forEach(($deckContainer) => {
       $deckContainer.setAttribute('inert', '');
     });
     return () => {
       $deckContainers.forEach(($deckContainer) => {
-        $deckContainer.removeAttribute('inert');
+        if (!previouslyInert.includes($deckContainer)) {
+          $deckContainer.removeAttribute('inert');
+        }
       });
     };
   }, []);

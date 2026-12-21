@@ -1,5 +1,6 @@
 import './year-in-posts.css';
 
+import { msg, ph, plural } from '@lingui/core/macro';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { MenuDivider, MenuItem } from '@szhsin/react-menu';
 import FlexSearch from 'flexsearch';
@@ -71,12 +72,12 @@ function getCurrentTimezoneOffset() {
 }
 
 const FILTER_KEYS = {
-  all: 'All',
-  original: 'Original',
-  replies: 'Replies',
-  quotes: 'Quotes',
-  boosts: 'Boosts',
-  media: 'Media',
+  all: msg`All`,
+  original: msg`Original`,
+  replies: msg`Replies`,
+  quotes: msg`Quotes`,
+  boosts: msg`Boosts`,
+  media: msg`Media`,
 };
 
 const SORT_OPTIONS = [
@@ -105,7 +106,7 @@ function getMonth(month) {
 const SEARCH_RESULT_PAGE_SIZE = 30;
 
 function YearInPosts() {
-  const { i18n } = useLingui();
+  const { i18n, _, t } = useLingui();
   const [searchParams, setSearchParams] = useSearchParams();
   const yearParam = searchParams.get('year');
   const monthParam = searchParams.get('month');
@@ -113,15 +114,25 @@ function YearInPosts() {
   const [searchQuery, setSearchQuery] = useState('');
   const year = getYear(yearParam);
   const month = getMonth(monthParam);
+  const monthYear =
+    year && month !== null
+      ? DateTimeFormat(i18n.locale, {
+          month: 'long',
+          year: 'numeric',
+        }).format(new Date(year, month, 1))
+      : null;
 
   useTitle(
     searchQuery
-      ? `Year in Posts ${year} - Search: ${searchQuery}`
+      ? t`Year in Posts (${year}) — Search: ${ph({ query: searchQuery })}`
       : year
         ? month !== null
-          ? `Year in Posts ${year} - ${getMonthName(month, i18n.locale)}`
-          : `Year in Posts ${year}`
-        : 'Year in Posts',
+          ? t({
+              message: `Year in Posts (${ph({ monthYear })})`,
+              comment: 'Year in Posts ([March 2025])',
+            })
+          : t`Year in Posts (${year})`
+        : t`Year in Posts`,
     '/yip',
   );
 
@@ -216,14 +227,14 @@ function YearInPosts() {
       } catch (error) {
         setUIState('error');
         console.error('Failed to generate year posts:', error);
-        showToast('Unable to generate year posts. Please try again.');
+        showToast(t`Unable to generate Year in Posts. Please try again.`);
       } finally {
         if (uiState === 'generating') {
           setUIState('default');
         }
       }
     } else {
-      showToast('Invalid year.');
+      showToast(t`Invalid year`);
     }
   };
 
@@ -235,7 +246,7 @@ function YearInPosts() {
     } catch (e) {
       setUIState('error');
       console.error('Failed to regenerate year posts:', error);
-      showToast('Unable to regenerate year posts. Please try again.');
+      showToast(t`Unable to regenerate Year in Posts. Please try again.`);
     } finally {
       if (uiState === 'generating') {
         setUIState('default');
@@ -244,7 +255,8 @@ function YearInPosts() {
   }
 
   async function handleRemoveYear(yearToRemove) {
-    if (!confirm(`Remove year ${yearToRemove} posts?`)) return;
+    if (!confirm(t`Remove archived posts for ${ph({ year: yearToRemove })}?`))
+      return;
     try {
       await removeYear(yearToRemove);
       setAvailableYears((years) =>
@@ -252,7 +264,9 @@ function YearInPosts() {
       );
     } catch (e) {
       console.error(e);
-      alert('Failed to remove year data');
+      alert(
+        t`Unable to remove archived posts for ${ph({ year: yearToRemove })}`,
+      );
     }
   }
 
@@ -710,7 +724,7 @@ function YearInPosts() {
                     setSearchQuery('');
                   }}
                 >
-                  <Icon icon="grid" size="l" alt="Year in Posts" />
+                  <Icon icon="grid" size="l" alt={t`Year in Posts`} />
                 </Link>
               ) : year ? (
                 <Link
@@ -720,11 +734,11 @@ function YearInPosts() {
                     setSearchQuery('');
                   }}
                 >
-                  <Icon icon="month" size="l" alt="Year in Posts" />
+                  <Icon icon="month" size="l" alt={t`Year in Posts`} />
                 </Link>
               ) : (
                 <Link to="/" class="button plain4">
-                  <Icon icon="home" size="l" alt="Home" />
+                  <Icon icon="home" size="l" alt={t`Home`} />
                 </Link>
               )}
             </div>
@@ -733,7 +747,7 @@ function YearInPosts() {
                 {showSearchField ? (
                   <SearchField
                     ref={searchFieldRef}
-                    placeholder={`Search posts in ${year}…`}
+                    placeholder={t`Search posts in ${year}…`}
                     searchQuery={searchQuery}
                     onSearch={(val) => {
                       setSearchQuery(val);
@@ -751,15 +765,18 @@ function YearInPosts() {
                     <b>{year}</b>
                     {uiState === 'results' && (
                       <div>
-                        {/* <Plural
-                          value={posts.length}
-                          one="# post"
-                          other="# posts"
-                        /> */}
-                        {month !== null
-                          ? `${getMonthName(month)} – ${monthsWithPosts[month].count} posts`
-                          : `${posts.length} posts`}
-                        {/* TODO: Use Plural above when finalized */}
+                        {month !== null ? (
+                          plural(ph({ count: monthsWithPosts[month].count }), {
+                            one: `${ph({ month: getMonthName(month) })} – # post`,
+                            other: `${ph({ month: getMonthName(month) })} – # posts`,
+                          })
+                        ) : (
+                          <Plural
+                            value={ph({ count: posts.length })}
+                            one="# post"
+                            other="# posts"
+                          />
+                        )}
                       </div>
                     )}
                   </h1>
@@ -784,13 +801,13 @@ function YearInPosts() {
                       }
                     }}
                   >
-                    <Icon icon="search" size="l" alt="Search" />
+                    <Icon icon="search" size="l" alt={t`Search`} />
                   </button>
                   <Menu2
                     align="end"
                     menuButton={
                       <button type="button" class="plain4">
-                        <Icon icon="more" size="l" alt="More" />
+                        <Icon icon="more" size="l" alt={t`More`} />
                       </button>
                     }
                   >
@@ -802,7 +819,9 @@ function YearInPosts() {
                       }}
                     >
                       <Icon icon="check-circle" alt="☑️" />{' '}
-                      <span class="menu-grow">Media only</span>
+                      <span class="menu-grow">
+                        <Trans>Media only</Trans>
+                      </span>
                     </MenuItem>
                   </Menu2>
                 </>
@@ -817,22 +836,30 @@ function YearInPosts() {
               {uiState !== 'generating' ? (
                 <>
                   <h1>
-                    Year in Posts <sup>beta</sup>
+                    <Trans>
+                      Year in Posts <sup>beta</sup>
+                    </Trans>
                   </h1>
-                  <p>A year-at-a-glance view of your posts.</p>
+                  <p>
+                    <Trans>A year-at-a-glance view of your posts.</Trans>
+                  </p>
                   <details>
-                    <summary>What is this?</summary>
+                    <summary>
+                      <Trans>What is this?</Trans>
+                    </summary>
                     <p>
-                      Year in Posts is a simple, searchable archive of your
-                      posts, offering a year-at-a-glance view with calendar
-                      visualizations and straight-forward interface to sort and
-                      filter through posts.
+                      <Trans>
+                        Year in Posts is a simple, searchable archive of your
+                        posts, offering a year-at-a-glance view with calendar
+                        visualizations and straightforward interface to sort and
+                        filter through posts.
+                      </Trans>
                     </p>
                     <img
                       src={yearInPostsUrl}
                       width="1200"
                       height="900"
-                      alt="Preview of Year in Posts UI"
+                      alt={t`Preview of Year in Posts UI`}
                     />
                     <p>
                       <button
@@ -841,7 +868,7 @@ function YearInPosts() {
                           e.target.closest('details').open = false;
                         }}
                       >
-                        Let's explore my posts
+                        <Trans>Let's explore my posts</Trans>
                       </button>
                     </p>
                   </details>
@@ -858,28 +885,33 @@ function YearInPosts() {
                       />
                     </label>
                     <button type="submit" disabled={uiState === 'generating'}>
-                      <Icon icon="arrow-right" alt="Generate" size="l" />
+                      <Icon icon="arrow-right" alt={t`Generate`} size="l" />
                     </button>
                   </form>
                   <div class="insignificant">
                     <small>
                       <p>
-                        This downloads your posts (excluding media files) from
-                        the server and saves them locally. It may take a longer
-                        time and require more disk space.
+                        <Trans>
+                          This downloads your posts (excluding media) from the
+                          server and saves them locally. It may take a while and
+                          use more disk space.
+                        </Trans>
                       </p>
                       <p>
-                        Once archived, updated or deleted posts are not
-                        reflected in the archive until regenerated.
+                        <Trans>
+                          The archive is a snapshot. Updated or deleted posts
+                          will not be reflected until you regenerate it.
+                        </Trans>
                       </p>
                     </small>
                   </div>
                   {!searchEnabled && (
                     <p class="insignificant">
                       <small>
-                        ⚠️ Your server doesn't support advanced search, this
-                        will make more requests to the server and take much
-                        longer time.
+                        <Trans>
+                          ⚠️ Your server doesn't support advanced search. This
+                          may take longer and make more requests to the server.
+                        </Trans>
                       </small>
                     </p>
                   )}
@@ -887,14 +919,20 @@ function YearInPosts() {
               ) : (
                 <div class="ui-state year-in-posts-start">
                   <Loader abrupt />
-                  <p class="insignificant">Generating Year in Posts…</p>
-                  <p class="insignificant">This might take a while.</p>
+                  <p class="insignificant">
+                    <Trans>Generating Year in Posts…</Trans>
+                  </p>
+                  <p class="insignificant">
+                    <Trans>This might take a while.</Trans>
+                  </p>
                 </div>
               )}
 
               {availableYears.length > 0 && uiState !== 'generating' && (
                 <div class="year-selection">
-                  <p>Archived Year in Posts:</p>
+                  <p>
+                    <Trans>Archived Year in Posts:</Trans>
+                  </p>
                   <ul>
                     {availableYears.map(
                       ({ year, count, fetchedAt, size, timezoneOffset }) => {
@@ -912,14 +950,16 @@ function YearInPosts() {
                               <Icon icon="month" /> {year}
                             </Link>{' '}
                             <small class="ib insignificant">
-                              {/* <Plural value={count} one="# post" other="# posts" /> */}
-                              {count} posts{' '}
-                              {/* TODO: Use Plural above when finalized */}
+                              <Plural
+                                value={count}
+                                one="# post"
+                                other="# posts"
+                              />
                             </small>{' '}
                             {size && (
                               <small
                                 class="tag insignificant collapsed"
-                                title={`${size.toLocaleString(i18n.locale || undefined)} bytes`}
+                                title={prettyBytes(size, { unit: 'byte' })}
                               >
                                 ~{prettyBytes(size)}
                               </small>
@@ -927,7 +967,11 @@ function YearInPosts() {
                             <MenuConfirm
                               align="end"
                               confirmLabel={
-                                <span>Regenerate {year} posts?</span>
+                                <span>
+                                  <Trans>
+                                    Regenerate Year in Posts for {year}?
+                                  </Trans>
+                                </span>
                               }
                               onClick={() => {
                                 handleRegenerate(year);
@@ -959,7 +1003,10 @@ function YearInPosts() {
                                     class={`tag insignificant collapsed ${tzMismatch ? 'warn' : ''}`}
                                     title={
                                       tzMismatch
-                                        ? `Generated in ${formatTimezoneOffset(timezoneOffset)}, current timezone is ${formatTimezoneOffset(currentOffset)}`
+                                        ? t({
+                                            message: `Generated in ${ph({ timezone: formatTimezoneOffset(timezoneOffset) })} (current timezone: ${ph({ currentTimezone: formatTimezoneOffset(currentOffset) })})`,
+                                            comment: 'UTC offsets, e.g. UTC+8',
+                                          })
                                         : formatTimezoneOffset(timezoneOffset)
                                     }
                                   >
@@ -977,7 +1024,7 @@ function YearInPosts() {
                                 handleRemoveYear(year);
                               }}
                             >
-                              <Icon icon="x" alt="Remove" />
+                              <Icon icon="x" alt={t`Remove`} />
                             </button>
                           </li>
                         );
@@ -1020,7 +1067,8 @@ function YearInPosts() {
                           class={`filter-cat plain ${postType === key ? 'is-active' : ''}`}
                           onClick={() => setPostType(key)}
                         >
-                          {label} <span class="count">{filterCounts[key]}</span>
+                          {_(label)}{' '}
+                          <span class="count">{filterCounts[key]}</span>
                         </button>
                       ),
                   )}
@@ -1029,7 +1077,9 @@ function YearInPosts() {
 
               {(month !== null || searchQuery) && filteredPosts.length > 1 && (
                 <div class="sort-controls">
-                  <span class="filter-label">Sort</span>{' '}
+                  <span class="filter-label">
+                    <Trans>Sort</Trans>
+                  </span>{' '}
                   <fieldset class="radio-field-group">
                     {SORT_OPTIONS.filter((o) => {
                       if (o.key === 'relevance') return !!searchQuery;
@@ -1063,11 +1113,11 @@ function YearInPosts() {
                         />
                         {
                           {
-                            relevance: `Relevance`,
-                            createdAt: `Date`,
-                            repliesCount: `Replies`,
-                            favouritesCount: `Likes`,
-                            reblogsCount: `Boosts`,
+                            relevance: t`Relevance`,
+                            createdAt: t`Date`,
+                            repliesCount: t`Replies`,
+                            favouritesCount: t`Likes`,
+                            reblogsCount: t`Boosts`,
                           }[key]
                         }
                         {sortBy === key &&
@@ -1164,7 +1214,7 @@ function YearInPosts() {
                           setSearchLimit((l) => l + SEARCH_RESULT_PAGE_SIZE)
                         }
                       >
-                        More…
+                        <Trans>More…</Trans>
                       </button>
                     </div>
                   )}
@@ -1377,8 +1427,7 @@ function CalendarBar({ year, month, monthsWithPosts, postType }) {
                     </div>
                   )}
               <div class="month-metadata">
-                {/* <Plural value={count} one="# post" other="# posts" /> */}
-                {count} posts {/* TODO: Use Plural above when finalized */}
+                <Plural value={count} one="# post" other="# posts" />
               </div>
             </Link>
           );
@@ -1417,6 +1466,7 @@ function CalendarLegend() {
 
 const SearchField = forwardRef(
   ({ searchQuery, onSearch, placeholder, onEscape }, ref) => {
+    const { t } = useLingui();
     const searchInputRef = useRef(null);
 
     useImperativeHandle(ref, () => ({
@@ -1448,7 +1498,7 @@ const SearchField = forwardRef(
           type="search"
           name="q"
           class="block"
-          placeholder={placeholder || 'Search posts…'}
+          placeholder={placeholder || t`Search posts…`}
           defaultValue={searchQuery}
           dir="auto"
           autocomplete="off"

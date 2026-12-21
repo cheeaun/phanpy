@@ -241,7 +241,8 @@ msgstr "{0, plural, one {Last 1 post in the past year(s)} other {Last {1} posts 
 
 #: src/components/account-info.jsx:1078
 #: src/pages/catchup.jsx:75
-#: src/pages/year-in-posts.jsx:1396
+#: src/pages/year-in-posts.jsx:76
+#: src/pages/year-in-posts.jsx:1445
 msgid "Original"
 msgstr ""
 
@@ -253,7 +254,9 @@ msgstr ""
 #: src/pages/catchup.jsx:2255
 #: src/pages/status.jsx:1273
 #: src/pages/status.jsx:2025
-#: src/pages/year-in-posts.jsx:1400
+#: src/pages/year-in-posts.jsx:77
+#: src/pages/year-in-posts.jsx:1118
+#: src/pages/year-in-posts.jsx:1449
 msgid "Replies"
 msgstr ""
 
@@ -263,7 +266,8 @@ msgstr ""
 #: src/pages/catchup.jsx:77
 #: src/pages/catchup.jsx:1602
 #: src/pages/settings.jsx:1508
-#: src/pages/year-in-posts.jsx:1406
+#: src/pages/year-in-posts.jsx:78
+#: src/pages/year-in-posts.jsx:1455
 msgid "Quotes"
 msgstr "Quotes"
 
@@ -273,7 +277,9 @@ msgstr "Quotes"
 #: src/pages/catchup.jsx:1601
 #: src/pages/catchup.jsx:2267
 #: src/pages/settings.jsx:1502
-#: src/pages/year-in-posts.jsx:1412
+#: src/pages/year-in-posts.jsx:79
+#: src/pages/year-in-posts.jsx:1120
+#: src/pages/year-in-posts.jsx:1461
 msgid "Boosts"
 msgstr ""
 
@@ -653,6 +659,7 @@ msgstr "Max {maxItems} accounts"
 #: src/pages/home.jsx:64
 #: src/pages/notifications.jsx:764
 #: src/pages/scheduled-posts.jsx:74
+#: src/pages/year-in-posts.jsx:741
 msgid "Home"
 msgstr ""
 
@@ -684,6 +691,7 @@ msgstr "Choice {0}"
 #: src/components/shortcuts-settings.jsx:769
 #: src/pages/catchup.jsx:1233
 #: src/pages/filters.jsx:420
+#: src/pages/year-in-posts.jsx:1027
 msgid "Remove"
 msgstr ""
 
@@ -1011,6 +1019,7 @@ msgstr ""
 
 #: src/components/drafts.jsx:279
 #: src/pages/account-statuses.jsx:470
+#: src/pages/year-in-posts.jsx:80
 msgid "Media"
 msgstr ""
 
@@ -1064,6 +1073,7 @@ msgstr "Exit"
 #: src/pages/scheduled-posts.jsx:89
 #: src/pages/status.jsx:1663
 #: src/pages/trending.jsx:485
+#: src/pages/year-in-posts.jsx:810
 msgid "More"
 msgstr ""
 
@@ -1389,6 +1399,7 @@ msgstr ""
 #: src/components/shortcuts-settings.jsx:194
 #: src/pages/search.jsx:56
 #: src/pages/search.jsx:448
+#: src/pages/year-in-posts.jsx:804
 msgid "Search"
 msgstr ""
 
@@ -1808,6 +1819,7 @@ msgstr ""
 
 #: src/components/nav-menu.jsx:261
 #: src/components/text-expander.jsx:215
+#: src/pages/year-in-posts.jsx:1217
 msgid "More…"
 msgstr ""
 
@@ -1819,6 +1831,7 @@ msgstr ""
 #: src/pages/favourites.jsx:13
 #: src/pages/favourites.jsx:31
 #: src/pages/settings.jsx:1498
+#: src/pages/year-in-posts.jsx:1119
 msgid "Likes"
 msgstr ""
 
@@ -2800,6 +2813,7 @@ msgstr ""
 
 #: src/components/shortcuts-settings.jsx:127
 #: src/pages/hashtag.jsx:389
+#: src/pages/year-in-posts.jsx:823
 msgid "Media only"
 msgstr ""
 
@@ -3822,6 +3836,7 @@ msgid "Help"
 msgstr ""
 
 #: src/pages/catchup.jsx:1068
+#: src/pages/year-in-posts.jsx:848
 msgid "What is this?"
 msgstr ""
 
@@ -3898,6 +3913,7 @@ msgid "Fetching posts…"
 msgstr ""
 
 #: src/pages/catchup.jsx:1260
+#: src/pages/year-in-posts.jsx:926
 msgid "This might take a while."
 msgstr ""
 
@@ -3914,6 +3930,7 @@ msgstr ""
 #: src/pages/catchup.jsx:1471
 #: src/pages/mentions.jsx:235
 #: src/pages/search.jsx:461
+#: src/pages/year-in-posts.jsx:75
 msgid "All"
 msgstr ""
 
@@ -3924,10 +3941,12 @@ msgstr ""
 
 #: src/pages/catchup.jsx:1568
 #: src/pages/collection.jsx:362
+#: src/pages/year-in-posts.jsx:1081
 msgid "Sort"
 msgstr ""
 
 #: src/pages/catchup.jsx:1598
+#: src/pages/year-in-posts.jsx:1117
 msgid "Date"
 msgstr "Date"
 
@@ -4905,6 +4924,13 @@ msgstr ""
 msgid "Replace text as blocks, useful when taking screenshots, for privacy reasons."
 msgstr ""
 
+#: src/pages/settings.jsx:949
+#: src/pages/year-in-posts.jsx:135
+#: src/pages/year-in-posts.jsx:727
+#: src/pages/year-in-posts.jsx:737
+msgid "Year in Posts"
+msgstr "Year in Posts"
+
 #: src/pages/settings.jsx:953
 msgid "Install {CLIENT_NAME}"
 msgstr "Install {CLIENT_NAME}"
@@ -5225,6 +5251,114 @@ msgstr ""
 #: src/pages/welcome.jsx:231
 msgid "<0>Built</0> by <1>@cheeaun</1>. <2>Privacy Policy</2>."
 msgstr ""
+
+#: src/pages/year-in-posts.jsx:127
+msgid "Year in Posts ({year}) — Search: {query}"
+msgstr "Year in Posts ({year}) — Search: {query}"
+
+#. Year in Posts ([March 2025])
+#: src/pages/year-in-posts.jsx:130
+msgid "Year in Posts ({monthYear})"
+msgstr "Year in Posts ({monthYear})"
+
+#: src/pages/year-in-posts.jsx:134
+msgid "Year in Posts ({year})"
+msgstr "Year in Posts ({year})"
+
+#: src/pages/year-in-posts.jsx:230
+msgid "Unable to generate Year in Posts. Please try again."
+msgstr "Unable to generate Year in Posts. Please try again."
+
+#: src/pages/year-in-posts.jsx:237
+msgid "Invalid year"
+msgstr "Invalid year"
+
+#: src/pages/year-in-posts.jsx:249
+msgid "Unable to regenerate Year in Posts. Please try again."
+msgstr "Unable to regenerate Year in Posts. Please try again."
+
+#: src/pages/year-in-posts.jsx:258
+msgid "Remove archived posts for {year}?"
+msgstr "Remove archived posts for {year}?"
+
+#: src/pages/year-in-posts.jsx:268
+msgid "Unable to remove archived posts for {year}"
+msgstr "Unable to remove archived posts for {year}"
+
+#: src/pages/year-in-posts.jsx:750
+msgid "Search posts in {year}…"
+msgstr "Search posts in {year}…"
+
+#: src/pages/year-in-posts.jsx:769
+msgid "{count, plural, one {{month} – # post} other {{month} – # posts}}"
+msgstr "{count, plural, one {{month} – # post} other {{month} – # posts}}"
+
+#: src/pages/year-in-posts.jsx:774
+#: src/pages/year-in-posts.jsx:953
+#: src/pages/year-in-posts.jsx:1430
+msgid "{count, plural, one {# post} other {# posts}}"
+msgstr "{count, plural, one {# post} other {# posts}}"
+
+#: src/pages/year-in-posts.jsx:839
+msgid "Year in Posts <0>beta</0>"
+msgstr "Year in Posts <0>beta</0>"
+
+#: src/pages/year-in-posts.jsx:844
+msgid "A year-at-a-glance view of your posts."
+msgstr "A year-at-a-glance view of your posts."
+
+#: src/pages/year-in-posts.jsx:851
+msgid "Year in Posts is a simple, searchable archive of your posts, offering a year-at-a-glance view with calendar visualizations and straightforward interface to sort and filter through posts."
+msgstr "Year in Posts is a simple, searchable archive of your posts, offering a year-at-a-glance view with calendar visualizations and straightforward interface to sort and filter through posts."
+
+#: src/pages/year-in-posts.jsx:862
+msgid "Preview of Year in Posts UI"
+msgstr "Preview of Year in Posts UI"
+
+#: src/pages/year-in-posts.jsx:871
+msgid "Let's explore my posts"
+msgstr "Let's explore my posts"
+
+#: src/pages/year-in-posts.jsx:888
+msgid "Generate"
+msgstr "Generate"
+
+#: src/pages/year-in-posts.jsx:894
+msgid "This downloads your posts (excluding media) from the server and saves them locally. It may take a while and use more disk space."
+msgstr "This downloads your posts (excluding media) from the server and saves them locally. It may take a while and use more disk space."
+
+#: src/pages/year-in-posts.jsx:901
+msgid "The archive is a snapshot. Updated or deleted posts will not be reflected until you regenerate it."
+msgstr "The archive is a snapshot. Updated or deleted posts will not be reflected until you regenerate it."
+
+#: src/pages/year-in-posts.jsx:911
+msgid "⚠️ Your server doesn't support advanced search. This may take longer and make more requests to the server."
+msgstr "⚠️ Your server doesn't support advanced search. This may take longer and make more requests to the server."
+
+#: src/pages/year-in-posts.jsx:923
+msgid "Generating Year in Posts…"
+msgstr "Generating Year in Posts…"
+
+#: src/pages/year-in-posts.jsx:934
+msgid "Archived Year in Posts:"
+msgstr "Archived Year in Posts:"
+
+#: src/pages/year-in-posts.jsx:971
+msgid "Regenerate Year in Posts for {year}?"
+msgstr "Regenerate Year in Posts for {year}?"
+
+#. UTC offsets, e.g. UTC+8
+#: src/pages/year-in-posts.jsx:1006
+msgid "Generated in {timezone} (current timezone: {currentTimezone})"
+msgstr "Generated in {timezone} (current timezone: {currentTimezone})"
+
+#: src/pages/year-in-posts.jsx:1116
+msgid "Relevance"
+msgstr "Relevance"
+
+#: src/pages/year-in-posts.jsx:1501
+msgid "Search posts…"
+msgstr "Search posts…"
 
 #: src/utils/open-compose.js:24
 msgid "Looks like your browser is blocking popups."

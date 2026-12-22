@@ -18,6 +18,7 @@ import { useThrottledCallback } from 'use-debounce';
 
 import yearInPostsUrl from '../assets/features/year-in-posts.png';
 
+import CustomEmoji from '../components/custom-emoji';
 import Icon from '../components/icon';
 import Link from '../components/link';
 import Loader from '../components/loader';
@@ -41,6 +42,7 @@ import {
   loadAvailableYears,
   removeYear,
 } from '../utils/year-in-posts';
+import { extractEmojiCounts, pickTopEmoji } from '../utils/year-in-posts-emoji';
 
 const MIN_YEAR = 2005; // https://en.wikipedia.org/wiki/Microblogging#Origin
 
@@ -78,6 +80,7 @@ const FILTER_KEYS = {
   quotes: msg`Quotes`,
   boosts: msg`Boosts`,
   media: msg`Media`,
+  emoji: msg`Emoji`,
 };
 
 const SORT_OPTIONS = [
@@ -101,6 +104,16 @@ function getYear(year) {
 function getMonth(month) {
   month = parseInt(month, 10);
   return month >= 0 && month <= 11 ? month : null;
+}
+
+function getPostEmojiText(post) {
+  return [
+    post.spoilerText,
+    getHTMLText(post.content),
+    ...(post.poll?.options?.map((option) => option.title) || []),
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 const SEARCH_RESULT_PAGE_SIZE = 30;
@@ -270,6 +283,18 @@ function YearInPosts() {
     }
   }
 
+  const postEmojis = useMemo(() => {
+    const emojisByPostId = new Map();
+    posts.forEach((post) => {
+      if (post.reblog) return;
+      const emojis = extractEmojiCounts(getPostEmojiText(post), post.emojis);
+      if (emojis.custom.length > 0 || emojis.native.length > 0) {
+        emojisByPostId.set(post.id, emojis);
+      }
+    });
+    return emojisByPostId;
+  }, [posts]);
+
   const monthHeatmaps = useMemo(() => {
     const heatmaps = {};
     posts.forEach((post) => {
@@ -424,6 +449,40 @@ function YearInPosts() {
     return grids;
   }, [posts, year, postType]);
 
+  const monthEmojiGrids = useMemo(() => {
+    if (postType !== 'emoji') return {};
+    const grids = {};
+    posts.forEach((post) => {
+      const date = new Date(post.createdAt);
+      const m = date.getMonth();
+      const d = date.getDate();
+      if (!grids[m]) grids[m] = {};
+      if (!grids[m][d]) grids[m][d] = [];
+      const emojis = postEmojis.get(post.id);
+      if (emojis) grids[m][d].push(emojis);
+    });
+
+    Object.keys(grids).forEach((month) => {
+      const days = grids[month];
+      const firstDayOfMonth = new Date(year, parseInt(month), 1);
+      const firstDayOfWeek = firstDayOfMonth.getDay();
+
+      const calendar = [];
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        calendar.push(null);
+      }
+
+      for (let day = 1; day <= 31; day++) {
+        calendar.push({ emoji: pickTopEmoji(days[day] || []) });
+      }
+
+      grids[month] = calendar;
+    });
+
+    return grids;
+  }, [posts, year, postType, postEmojis]);
+
   const monthsWithPosts = useMemo(() => {
     const monthCounts = {};
     const monthTypes = {};
@@ -461,6 +520,7 @@ function YearInPosts() {
           count,
           heatmap: monthHeatmaps[month] || [],
           mediaGrid: monthMediaGrids[month] || [],
+          emojiGrid: monthEmojiGrids[month] || [],
           original: types.original,
           reply: types.reply,
           quote: types.quote,
@@ -468,7 +528,7 @@ function YearInPosts() {
         };
       })
       .sort((a, b) => a.month - b.month);
-  }, [posts, monthHeatmaps, monthMediaGrids]);
+  }, [posts, monthHeatmaps, monthMediaGrids, monthEmojiGrids]);
 
   const searchIndexRef = useRef(null);
   useEffect(() => {
@@ -547,6 +607,7 @@ function YearInPosts() {
       quotes: 0,
       boosts: 0,
       media: 0,
+      emoji: 0,
     };
 
     monthPosts.forEach((post) => {
@@ -564,13 +625,18 @@ function YearInPosts() {
       }
 
       const status = post.reblog || post;
-      if (!post.reblog && status.mediaAttachments?.length > 0) {
-        counts.media++;
+      if (!post.reblog) {
+        if (status.mediaAttachments?.length > 0) {
+          counts.media++;
+        }
+        if (postEmojis.has(post.id)) {
+          counts.emoji++;
+        }
       }
     });
 
     return [counts, monthPosts];
-  }, [searchedPosts, month, searchQuery]);
+  }, [searchedPosts, month, searchQuery, postEmojis]);
 
   const [filteredPosts, hasMore] = useMemo(() => {
     const filtered = monthPosts.filter((post) => {
@@ -579,6 +645,8 @@ function YearInPosts() {
       } else if (postType === 'media') {
         const status = post.reblog || post;
         return !post.reblog && status.mediaAttachments?.length > 0;
+      } else if (postType === 'emoji') {
+        return !post.reblog && postEmojis.has(post.id);
       } else if (postType === 'quotes') {
         return (
           supportsNativeQuote() &&
@@ -628,7 +696,15 @@ function YearInPosts() {
       return [sorted.slice(0, searchLimit), sorted.length > searchLimit];
     }
     return [sorted, false];
-  }, [monthPosts, postType, searchQuery, searchLimit, sortBy, sortOrder]);
+  }, [
+    monthPosts,
+    postType,
+    searchQuery,
+    searchLimit,
+    sortBy,
+    sortOrder,
+    postEmojis,
+  ]);
 
   // Auto-switch to 'all' when filtered results are empty but there are results in other categories
   useEffect(() => {
@@ -821,6 +897,18 @@ function YearInPosts() {
                       <Icon icon="check-circle" alt="☑️" />{' '}
                       <span class="menu-grow">
                         <Trans>Media only</Trans>
+                      </span>
+                    </MenuItem>
+                    <MenuItem
+                      type="checkbox"
+                      checked={postType === 'emoji'}
+                      onClick={() => {
+                        setPostType(postType === 'emoji' ? 'all' : 'emoji');
+                      }}
+                    >
+                      <Icon icon="check-circle" alt="☑️" />{' '}
+                      <span class="menu-grow">
+                        <Trans>Emoji only</Trans>
                       </span>
                     </MenuItem>
                   </Menu2>
@@ -1052,7 +1140,9 @@ function YearInPosts() {
                     monthsWithPosts={monthsWithPosts}
                     postType={postType}
                   />
-                  {month === null && <CalendarLegend />}
+                  {month === null && !['media', 'emoji'].includes(postType) && (
+                    <CalendarLegend />
+                  )}
                 </>
               )}
 
@@ -1327,7 +1417,7 @@ function CalendarBar({ year, month, monthsWithPosts, postType }) {
   const { i18n } = useLingui();
   return (
     <div
-      class={`calendar-bar ${month === null ? 'grid' : 'horizontal'} ${postType === 'media' ? 'media-grid' : ''}`}
+      class={`calendar-bar ${month === null ? 'grid' : 'horizontal'} ${postType === 'media' ? 'media-grid' : ''} ${postType === 'emoji' ? 'emoji-grid' : ''}`}
     >
       {monthsWithPosts.map(
         ({
@@ -1335,6 +1425,7 @@ function CalendarBar({ year, month, monthsWithPosts, postType }) {
           count,
           heatmap,
           mediaGrid,
+          emojiGrid,
           original,
           reply,
           quote,
@@ -1396,36 +1487,63 @@ function CalendarBar({ year, month, monthsWithPosts, postType }) {
                       })}
                     </div>
                   )
-                : heatmap.length > 0 && (
-                    <div class="month-heatmap">
-                      {heatmap.map((dayData, i) => {
-                        const total = dayData.count || 0;
-                        const originalRatio =
-                          total > 0 ? dayData.original / total : 0;
-                        const replyRatio =
-                          total > 0 ? dayData.reply / total : 0;
-                        const quoteRatio =
-                          total > 0 ? dayData.quote / total : 0;
-                        const boostRatio =
-                          total > 0 ? dayData.boost / total : 0;
+                : postType === 'emoji'
+                  ? emojiGrid.length > 0 && (
+                      <div class="month-emoji-grid">
+                        {emojiGrid.map((item, i) => {
+                          if (!item)
+                            return <span key={i} class="emoji-day empty" />;
 
-                        return (
-                          <span
-                            key={i}
-                            class={`heatmap-day ${dayData.day === null ? 'empty' : ''} ${i % 7 === 0 || i % 7 === 6 ? 'weekend' : ''}`}
-                            data-ratio={dayData.ratio}
-                            style={{
-                              '--ratio': dayData.ratio,
-                              '--original-ratio': originalRatio,
-                              '--reply-ratio': replyRatio,
-                              '--quote-ratio': quoteRatio,
-                              '--boost-ratio': boostRatio,
-                            }}
-                          />
-                        );
-                      })}
-                    </div>
-                  )}
+                          const { emoji } = item;
+                          if (!emoji)
+                            return <span key={i} class="emoji-day no-emoji" />;
+
+                          return (
+                            <span key={i} class="emoji-day" aria-hidden="true">
+                              {emoji.type === 'custom' ? (
+                                <CustomEmoji
+                                  url={emoji.url}
+                                  staticUrl={emoji.staticUrl}
+                                  alt=""
+                                />
+                              ) : (
+                                emoji.emoji
+                              )}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )
+                  : heatmap.length > 0 && (
+                      <div class="month-heatmap">
+                        {heatmap.map((dayData, i) => {
+                          const total = dayData.count || 0;
+                          const originalRatio =
+                            total > 0 ? dayData.original / total : 0;
+                          const replyRatio =
+                            total > 0 ? dayData.reply / total : 0;
+                          const quoteRatio =
+                            total > 0 ? dayData.quote / total : 0;
+                          const boostRatio =
+                            total > 0 ? dayData.boost / total : 0;
+
+                          return (
+                            <span
+                              key={i}
+                              class={`heatmap-day ${dayData.day === null ? 'empty' : ''} ${i % 7 === 0 || i % 7 === 6 ? 'weekend' : ''}`}
+                              data-ratio={dayData.ratio}
+                              style={{
+                                '--ratio': dayData.ratio,
+                                '--original-ratio': originalRatio,
+                                '--reply-ratio': replyRatio,
+                                '--quote-ratio': quoteRatio,
+                                '--boost-ratio': boostRatio,
+                              }}
+                            />
+                          );
+                        })}
+                      </div>
+                    )}
               <div class="month-metadata">
                 <Plural value={count} one="# post" other="# posts" />
               </div>

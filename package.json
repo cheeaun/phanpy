@@ -23,24 +23,23 @@
     "test:headed": "playwright test --headed",
     "formatting": "oxfmt --check || oxfmt",
     "formatting-check": "oxfmt --check",
-    "git:po-filter": "git config --local diff.po-filter.textconv \"sed 's/:[0-9]*$//'\"",
-    "postinstall": "npx exifreader build"
+    "git:po-filter": "git config --local diff.po-filter.textconv \"sed 's/:[0-9]*$//'\""
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "~0.10.4",
-    "@formatjs/intl-segmenter": "~12.3.5",
+    "@formatjs/intl-segmenter": "~12.3.7",
     "@formkit/auto-animate": "~0.11.0",
     "@github/text-expander-element": "~2.9.4",
     "@justinribeiro/lite-youtube": "~1.9.0",
-    "@lingui/detect-locale": "~6.12.0",
-    "@lingui/react": "~6.12.0",
+    "@lingui/detect-locale": "~6.13.0",
+    "@lingui/react": "~6.13.0",
     "@mingcute/icons": "~3.1.0",
-    "@szhsin/react-menu": "~4.5.2",
+    "@szhsin/react-menu": "~4.5.3",
     "chroma-js": "~3.3.0",
     "compare-versions": "~6.1.1",
-    "exifreader": "~4.57.0",
+    "exifreader": "~4.58.0",
     "fast-blurhash": "~1.2.0",
-    "fast-equals": "~6.4.3",
+    "fast-equals": "~6.4.4",
     "flexsearch": "~0.8.212",
     "fuse.js": "~7.5.0",
     "gifuct-js": "~2.1.2",
@@ -50,7 +49,7 @@
     "intl-locale-textinfo-polyfill": "~3.0.1",
     "js-cookie": "~3.0.8",
     "just-debounce-it": "~3.2.0",
-    "lucide": "~1.89.0",
+    "lucide": "~1.95.0",
     "lz-string": "~1.5.0",
     "masto": "~8.0.1",
     "micro-memoize": "~5.2.4",
@@ -64,11 +63,11 @@
     "react-router-dom": "6.6.2",
     "react-zoom-pan-pinch": "~4.4.0",
     "swiped-events": "~1.2.0",
-    "temml": "~0.14.0",
+    "temml": "~0.14.1",
     "tinyld": "~1.3.4",
     "toastify-js": "~1.12.0",
     "uid": "~2.0.2",
-    "use-debounce": "~10.1.1",
+    "use-debounce": "~10.1.2",
     "use-long-press": "~3.3.0",
     "use-resize-observer": "~10.0.0",
     "valtio": "2.3.2",
@@ -77,18 +76,18 @@
   "devDependencies": {
     "@emnapi/core": "~1.11.3",
     "@emnapi/runtime": "~1.11.3",
-    "@lingui/cli": "~6.12.0",
-    "@lingui/vite-plugin": "~6.12.0",
-    "@playwright/test": "~1.65.2",
+    "@lingui/cli": "~6.13.0",
+    "@lingui/vite-plugin": "~6.13.0",
+    "@playwright/test": "~1.66.1",
     "@preact/preset-vite": "~2.10.6",
-    "@types/node": "~26.6.11",
-    "oxfmt": "~0.82.0",
-    "postcss": "~8.5.34",
+    "@types/node": "~26.6.12",
+    "oxfmt": "~0.84.0",
+    "postcss": "~8.5.35",
     "postcss-dark-theme-class": "~2.0.0",
     "postcss-preset-env": "~11.6.3",
     "sonda": "~0.14.0",
     "twitter-text": "~3.1.0",
-    "vite": "~8.4.2",
+    "vite": "~8.4.5",
     "vite-plugin-generate-file": "~0.3.1",
     "vite-plugin-html-config": "~2.0.2",
     "vite-plugin-pwa": "~2.0.0",
@@ -118,27 +117,6 @@
     "defaults",
     "android >= 4"
   ],
-  "exifreader": {
-    "include": {
-      "jpeg": true,
-      "png": true,
-      "heic": true,
-      "webp": true,
-      "exif": [
-        "ImageDescription"
-      ],
-      "iptc": [
-        "Caption/Abstract"
-      ],
-      "xmp": true
-    },
-    "exclude": {
-      "mpf": true,
-      "photoshop": true,
-      "thumbnail": true,
-      "icc": true
-    }
-  },
   "overrides": {
     "@babel/plugin-transform-runtime": "~7.29.7"
   },
@@ -146,6 +124,6 @@
     "core-js@2.6.12": true,
     "fsevents@2.3.2": true,
     "fsevents@2.3.3": true,
-    "exifreader@4.57.0": true
+    "exifreader": false
   }
 }

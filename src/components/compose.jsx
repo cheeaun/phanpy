@@ -1309,7 +1309,7 @@ function Compose({
           onKeyDown={(e) => {
             if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
               formRef.current.dispatchEvent(
-                new Event('submit', { cancelable: true }),
+                new Event('submit', { cancelable: true, bubbles: true }),
               );
             }
           }}

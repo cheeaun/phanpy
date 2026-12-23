@@ -910,6 +910,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
     },
     {
       useKey: true,
+      preventDefault: true,
       ignoreEventWhen: (e) => e.metaKey || e.ctrlKey || e.altKey || e.shiftKey,
     },
   );

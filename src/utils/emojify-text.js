@@ -1,18 +1,9 @@
+import escapeHTML from './escape-html';
+
 const ESCAPE_REGEX = /[.*+?^${}()|[\]\\]/g;
-const HTML_ESCAPE_MAP = {
-  '&': '&amp;',
-  '"': '&quot;',
-  '<': '&lt;',
-  '>': '&gt;',
-};
-const HTML_ESCAPE_REGEX = /[&"<>]/g;
 
 function escapeRegex(str) {
   return str.replace(ESCAPE_REGEX, '\\$&');
-}
-
-function escapeHTML(str) {
-  return str.replace(HTML_ESCAPE_REGEX, (char) => HTML_ESCAPE_MAP[char]);
 }
 
 function emojifyText(text, emojis = []) {
@@ -45,10 +36,10 @@ function emojifyText(text, emojis = []) {
     const escapedShortcode = escapeHTML(match);
 
     const sourceTag = staticUrl
-      ? `<source srcset="${staticUrl}" media="(prefers-reduced-motion: reduce)"></source>`
+      ? `<source srcset="${escapeHTML(staticUrl)}" media="(prefers-reduced-motion: reduce)"></source>`
       : '';
 
-    return `<picture>${sourceTag}<img class="shortcode-emoji emoji" src="${url}" alt="${escapedShortcode}" title="${shortcode}" width="16" height="16" loading="lazy" decoding="async" fetchPriority="low" onload="try { this.dataset.isLarger = this.naturalWidth > (this.width * 2) || this.naturalHeight > (this.height * 2) } catch (e) {}" /></picture>`;
+    return `<picture>${sourceTag}<img class="shortcode-emoji emoji" src="${escapeHTML(url)}" alt="${escapedShortcode}" title="${escapeHTML(shortcode)}" width="16" height="16" loading="lazy" decoding="async" fetchPriority="low" onload="try { this.dataset.isLarger = this.naturalWidth > (this.width * 2) || this.naturalHeight > (this.height * 2) } catch (e) {}" /></picture>`;
   });
 }
 

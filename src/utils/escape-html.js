@@ -8,5 +8,5 @@ const HTML_ENTITIES = {
 };
 
 export default function escapeHTML(text) {
-  return text.replace(HTML_CHARS_REGEX, (c) => HTML_ENTITIES[c]);
+  return String(text ?? '').replace(HTML_CHARS_REGEX, (c) => HTML_ENTITIES[c]);
 }

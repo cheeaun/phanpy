@@ -13,6 +13,7 @@ const containPixelfed = /pixelfed/i;
 const notContainPixelfed = /^(?!.*pixelfed).*$/i;
 const containPleroma = /pleroma/i;
 const containAkkoma = /akkoma/i;
+const containPlamenu = /plamenu/i;
 const containGTS = /gotosocial/i;
 const platformFeatures = {
   '@mastodon/lists': notContainPixelfed,
@@ -30,6 +31,7 @@ const platformFeatures = {
   '@pixelfed/global-feed': containPixelfed,
   '@pleroma/local-visibility-post': containPleroma,
   '@akkoma/local-visibility-post': containAkkoma,
+  '@plamenu/local-visibility-post': containPlamenu,
 };
 
 let supportsCache = {};
@@ -82,7 +84,8 @@ export function supportsVersion(software, range, { instanceInfo } = {}) {
     const key = `${software}-${softwareName}-${version}-${range}`;
     if (key in versionCache) return versionCache[key];
     return (versionCache[key] =
-      softwareName === software && versionSatisfies(version, range));
+      supports(`@${software}`, { instanceInfo }) &&
+      versionSatisfies(version, range));
   } catch (e) {
     return false;
   }
@@ -93,8 +96,9 @@ function supports(feature, { instanceInfo } = {}) {
     instanceInfo ??= getInstanceInfo();
     let { version, domain, softwareName = 'mastodon' } = instanceInfo;
 
-    if (softwareName === 'hometown') {
+    if (softwareName === 'hometown' || softwareName === 'plamenu') {
       // Hometown is a Mastodon fork and inherits its features
+      // Plamenu reports its Mastodon compatibility version in the instance API
       softwareName = 'mastodon';
     }
 

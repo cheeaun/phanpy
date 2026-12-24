@@ -99,6 +99,18 @@ test.describe('supports()', () => {
     ).toBe(true);
   });
 
+  test('supports Mastodon features and local posts on Plamenu', () => {
+    const instanceInfo = {
+      softwareName: 'plamenu',
+      version: '5.0.4 (compatible; Plamenu 0.8.0)',
+    };
+    expect(supports('@mastodon/annual-report', { instanceInfo })).toBe(true);
+    expect(supports('@plamenu/local-visibility-post', { instanceInfo })).toBe(
+      true,
+    );
+    expect(supportsVersion('mastodon', '>=5', { instanceInfo })).toBe(true);
+  });
+
   test('treats Hometown as Mastodon', () => {
     expect(
       supports('@mastodon/endorsements', {

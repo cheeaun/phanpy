@@ -2147,7 +2147,8 @@ function Compose({
                   <Trans>Public</Trans>
                 </option>
                 {(supports('@pleroma/local-visibility-post') ||
-                  supports('@akkoma/local-visibility-post')) && (
+                  supports('@akkoma/local-visibility-post') ||
+                  supports('@plamenu/local-visibility-post')) && (
                   <option value="local">
                     <Trans>Local</Trans>
                   </option>

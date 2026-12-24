@@ -409,8 +409,10 @@ function Media({
           style={
             showOriginal
               ? {
-                  backgroundImage: `url(${previewUrl})`,
-                  '--bg-image': `url(${previewUrl})`,
+                  backgroundImage: previewUrl
+                    ? `url(${previewUrl})`
+                    : undefined,
+                  '--bg-image': previewUrl ? `url(${previewUrl})` : undefined,
                   backgroundSize: imageSmallerThanParent
                     ? `${width}px ${height}px`
                     : undefined,
@@ -591,7 +593,7 @@ function Media({
     const gifHTML = `
       <video
         src="${url}"
-        poster="${previewUrl}"
+        ${previewUrl ? `poster="${previewUrl}"` : ''}
         width="${width}"
         height="${height}"
         data-orientation="${orientation}"
@@ -614,7 +616,7 @@ function Media({
     const videoHTML = `
       <video
         src="${videoURL}"
-        poster="${previewUrl}"
+        ${previewUrl ? `poster="${previewUrl}"` : ''}
         width="${width}"
         height="${height}"
         data-orientation="${orientation}"

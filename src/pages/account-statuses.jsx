@@ -25,6 +25,7 @@ import { api } from '../utils/api';
 import isSearchEnabled from '../utils/is-search-enabled';
 import mem from '../utils/mem';
 import { accountKey, memFetchAccount } from '../utils/resolve-account';
+import retryableValues from '../utils/retryable-values';
 import showToast from '../utils/show-toast';
 import states, { saveStatus } from '../utils/states';
 import {
@@ -232,16 +233,15 @@ function AccountStatuses({ columnMode, ...props }) {
       }
     }
     if (firstLoad || !accountStatusesIterator.current) {
-      accountStatusesIterator.current = masto.v1.accounts
-        .$select(id)
-        .statuses.list({
+      accountStatusesIterator.current = retryableValues(
+        masto.v1.accounts.$select(id).statuses.list({
           limit: LIMIT,
           exclude_replies: excludeReplies,
           exclude_reblogs: excludeBoosts,
           only_media: media || undefined,
           tagged,
-        })
-        .values();
+        }),
+      );
     }
     const { value, done } = await accountStatusesIterator.current.next();
     if (value?.length) {

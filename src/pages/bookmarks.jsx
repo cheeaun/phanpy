@@ -3,6 +3,7 @@ import { useRef } from 'preact/hooks';
 
 import Timeline from '../components/timeline';
 import { api } from '../utils/api';
+import retryableValues from '../utils/retryable-values';
 import { saveStatus } from '../utils/states';
 import { supportsVersion } from '../utils/supports';
 import useTitle from '../utils/useTitle';
@@ -17,9 +18,9 @@ function Bookmarks() {
   const bookmarksIterator = useRef();
   async function fetchBookmarks(firstLoad) {
     if (firstLoad || !bookmarksIterator.current) {
-      bookmarksIterator.current = masto.v1.bookmarks
-        .list({ limit: LIMIT })
-        .values();
+      bookmarksIterator.current = retryableValues(
+        masto.v1.bookmarks.list({ limit: LIMIT }),
+      );
     }
     const results = await bookmarksIterator.current.next();
     results.value?.forEach((item) => {

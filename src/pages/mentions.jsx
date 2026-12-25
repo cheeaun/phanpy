@@ -9,6 +9,7 @@ import Timeline from '../components/timeline';
 import { api } from '../utils/api';
 import { fixNotifications } from '../utils/group-notifications';
 import { fetchRelationships } from '../utils/relationships';
+import retryableValues from '../utils/retryable-values';
 import { saveStatus } from '../utils/states';
 import { getCurrentAccountID } from '../utils/store-utils';
 import useTitle from '../utils/useTitle';
@@ -50,12 +51,12 @@ function Mentions({ columnMode, ...props }) {
 
   async function fetchMentions(firstLoad) {
     if (firstLoad || !mentionsIterator.current) {
-      mentionsIterator.current = masto.v1.notifications
-        .list({
+      mentionsIterator.current = retryableValues(
+        masto.v1.notifications.list({
           limit: LIMIT,
           types: ['mention', 'quote'],
-        })
-        .values();
+        }),
+      );
     }
     const results = await mentionsIterator.current.next();
     let { value } = results;
@@ -102,11 +103,11 @@ function Mentions({ columnMode, ...props }) {
   const latestConversationItem = useRef();
   async function fetchConversations(firstLoad) {
     if (firstLoad || !conversationsIterator.current) {
-      conversationsIterator.current = masto.v1.conversations
-        .list({
+      conversationsIterator.current = retryableValues(
+        masto.v1.conversations.list({
           limit: LIMIT,
-        })
-        .values();
+        }),
+      );
     }
     const results = await conversationsIterator.current.next();
     let { value } = results;

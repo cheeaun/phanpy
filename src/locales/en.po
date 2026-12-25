@@ -150,7 +150,7 @@ msgstr "Go to account page"
 #. Infinitive form
 #. Infinitive form
 #: src/components/account-info.jsx:418
-#: src/components/timeline.jsx:692
+#: src/components/timeline.jsx:699
 #: src/components/timeline2.jsx:753
 #: src/pages/home.jsx:246
 #: src/pages/notifications.jsx:1092
@@ -647,8 +647,8 @@ msgstr "Max {maxItems} accounts"
 #: src/components/columns.jsx:29
 #: src/components/nav-menu.jsx:194
 #: src/components/shortcuts-settings.jsx:149
-#: src/components/timeline.jsx:569
-#: src/components/timeline.jsx:575
+#: src/components/timeline.jsx:571
+#: src/components/timeline.jsx:577
 #: src/components/timeline2.jsx:626
 #: src/components/timeline2.jsx:632
 #: src/pages/account-collections.jsx:139
@@ -809,7 +809,7 @@ msgstr "Attachment #{i} failed"
 
 #: src/components/compose.jsx:1562
 #: src/components/status.jsx:2615
-#: src/components/timeline.jsx:1191
+#: src/components/timeline.jsx:1198
 msgid "Content warning"
 msgstr ""
 
@@ -1036,14 +1036,14 @@ msgstr "Edit History Snapshots"
 #: src/components/edit-history-controls.jsx:35
 #: src/components/gif-picker-modal.jsx:208
 #: src/components/media-modal.jsx:504
-#: src/components/timeline.jsx:1104
+#: src/components/timeline.jsx:1111
 msgid "Previous"
 msgstr ""
 
 #: src/components/edit-history-controls.jsx:47
 #: src/components/gif-picker-modal.jsx:226
 #: src/components/media-modal.jsx:523
-#: src/components/timeline.jsx:1121
+#: src/components/timeline.jsx:1128
 msgid "Next"
 msgstr ""
 
@@ -1069,10 +1069,10 @@ msgstr "Exit"
 #: src/pages/collection.jsx:288
 #: src/pages/hashtag.jsx:232
 #: src/pages/list.jsx:197
-#: src/pages/public.jsx:147
+#: src/pages/public.jsx:150
 #: src/pages/scheduled-posts.jsx:89
 #: src/pages/status.jsx:1664
-#: src/pages/trending.jsx:485
+#: src/pages/trending.jsx:486
 #: src/pages/year-in-posts.jsx:886
 msgid "More"
 msgstr ""
@@ -1200,7 +1200,7 @@ msgstr ""
 
 #: src/components/generic-accounts.jsx:215
 #: src/components/quotes-modal.jsx:131
-#: src/components/timeline.jsx:657
+#: src/components/timeline.jsx:659
 #: src/pages/account-collections.jsx:229
 #: src/pages/list.jsx:353
 #: src/pages/notifications.jsx:1116
@@ -1212,7 +1212,7 @@ msgstr ""
 #: src/components/generic-accounts.jsx:220
 #: src/components/quote-chain-modal.jsx:163
 #: src/components/quotes-modal.jsx:135
-#: src/components/timeline.jsx:662
+#: src/components/timeline.jsx:664
 #: src/components/timeline2.jsx:731
 #: src/pages/search.jsx:559
 msgid "The end."
@@ -1706,7 +1706,7 @@ msgstr ""
 #: src/components/status-compact.jsx:81
 #: src/components/status.jsx:3743
 #: src/components/status.jsx:3818
-#: src/components/timeline.jsx:1180
+#: src/components/timeline.jsx:1187
 #: src/pages/catchup.jsx:81
 #: src/pages/catchup.jsx:2058
 msgid "Filtered"
@@ -1751,8 +1751,8 @@ msgstr ""
 
 #: src/components/nav-menu.jsx:203
 #: src/components/shortcuts-settings.jsx:150
-#: src/pages/following.jsx:23
-#: src/pages/following.jsx:156
+#: src/pages/following.jsx:24
+#: src/pages/following.jsx:157
 #: src/pages/following2.jsx:18
 #: src/pages/following2.jsx:133
 msgctxt "section title"
@@ -1771,11 +1771,11 @@ msgstr ""
 #: src/components/shortcuts-settings.jsx:65
 #: src/components/shortcuts-settings.jsx:156
 #: src/pages/home.jsx:258
-#: src/pages/mentions.jsx:25
-#: src/pages/mentions.jsx:256
+#: src/pages/mentions.jsx:26
+#: src/pages/mentions.jsx:257
 #: src/pages/notifications.jsx:989
 #: src/pages/settings.jsx:1494
-#: src/pages/trending.jsx:395
+#: src/pages/trending.jsx:396
 msgid "Mentions"
 msgstr ""
 
@@ -1804,16 +1804,16 @@ msgstr ""
 #: src/components/nav-menu.jsx:247
 #: src/components/shortcuts-settings.jsx:61
 #: src/components/shortcuts-settings.jsx:225
-#: src/pages/bookmarks.jsx:15
-#: src/pages/bookmarks.jsx:33
+#: src/pages/bookmarks.jsx:16
+#: src/pages/bookmarks.jsx:34
 msgid "Saved Posts"
 msgstr "Saved Posts"
 
 #: src/components/nav-menu.jsx:249
 #: src/components/shortcuts-settings.jsx:61
 #: src/components/shortcuts-settings.jsx:225
-#: src/pages/bookmarks.jsx:15
-#: src/pages/bookmarks.jsx:33
+#: src/pages/bookmarks.jsx:16
+#: src/pages/bookmarks.jsx:34
 msgid "Bookmarks"
 msgstr ""
 
@@ -1828,8 +1828,8 @@ msgstr ""
 #: src/components/shortcuts-settings.jsx:231
 #: src/pages/catchup.jsx:1600
 #: src/pages/catchup.jsx:2261
-#: src/pages/favourites.jsx:13
-#: src/pages/favourites.jsx:31
+#: src/pages/favourites.jsx:14
+#: src/pages/favourites.jsx:32
 #: src/pages/settings.jsx:1498
 #: src/pages/year-in-posts.jsx:1209
 msgid "Likes"
@@ -1889,7 +1889,7 @@ msgstr ""
 #: src/components/nav-menu.jsx:369
 #: src/components/shortcuts-settings.jsx:64
 #: src/components/shortcuts-settings.jsx:187
-#: src/pages/trending.jsx:455
+#: src/pages/trending.jsx:456
 msgid "Trending"
 msgstr ""
 
@@ -3474,27 +3474,27 @@ msgstr "{index}/{total}"
 msgid "{index}/X"
 msgstr "{index}/X"
 
-#: src/components/timeline.jsx:591
+#: src/components/timeline.jsx:593
 #: src/pages/settings.jsx:1530
 msgid "New posts"
 msgstr ""
 
 #. placeholder {0}: fItems.length
-#: src/components/timeline.jsx:727
+#: src/components/timeline.jsx:734
 msgid "{0, plural, one {# Boost} other {# Boosts}}"
 msgstr "{0, plural, one {# Boost} other {# Boosts}}"
 
-#: src/components/timeline.jsx:732
+#: src/components/timeline.jsx:739
 msgid "Pinned posts"
 msgstr "Pinned posts"
 
-#: src/components/timeline.jsx:788
+#: src/components/timeline.jsx:795
 #: src/pages/settings.jsx:602
 msgid "About boosts carousel"
 msgstr "About boosts carousel"
 
 #. placeholder {0}: filterInfo.titlesStr
-#: src/components/timeline.jsx:1175
+#: src/components/timeline.jsx:1182
 msgid "<0>Filtered</0>: <1>{0}</1>"
 msgstr ""
 
@@ -3660,8 +3660,8 @@ msgid "Nothing to see here yet."
 msgstr ""
 
 #: src/pages/account-statuses.jsx:663
-#: src/pages/public.jsx:130
-#: src/pages/trending.jsx:463
+#: src/pages/public.jsx:133
+#: src/pages/trending.jsx:464
 msgid "Unable to load posts"
 msgstr ""
 
@@ -3745,19 +3745,19 @@ msgstr ""
 msgid "Note: <0>Default</0> account will always be used for first load. Switched accounts will persist during the session."
 msgstr ""
 
-#: src/pages/bookmarks.jsx:37
+#: src/pages/bookmarks.jsx:38
 msgid "No saved posts yet. Go save something!"
 msgstr "No saved posts yet. Go save something!"
 
-#: src/pages/bookmarks.jsx:38
+#: src/pages/bookmarks.jsx:39
 msgid "No bookmarks yet. Go bookmark something!"
 msgstr "No bookmarks yet. Go bookmark something!"
 
-#: src/pages/bookmarks.jsx:42
+#: src/pages/bookmarks.jsx:43
 msgid "Unable to load saved posts."
 msgstr "Unable to load saved posts."
 
-#: src/pages/bookmarks.jsx:43
+#: src/pages/bookmarks.jsx:44
 msgid "Unable to load bookmarks."
 msgstr ""
 
@@ -3928,7 +3928,7 @@ msgid "Shared by {0}"
 msgstr ""
 
 #: src/pages/catchup.jsx:1471
-#: src/pages/mentions.jsx:235
+#: src/pages/mentions.jsx:236
 #: src/pages/search.jsx:461
 #: src/pages/year-in-posts.jsx:77
 msgid "All"
@@ -4085,11 +4085,11 @@ msgstr "No accounts in this collection yet."
 msgid "Marked as sensitive"
 msgstr "Marked as sensitive"
 
-#: src/pages/favourites.jsx:33
+#: src/pages/favourites.jsx:34
 msgid "No likes yet. Go like something!"
 msgstr "No likes yet. Go like something!"
 
-#: src/pages/favourites.jsx:34
+#: src/pages/favourites.jsx:35
 msgid "Unable to load likes."
 msgstr ""
 
@@ -4242,12 +4242,12 @@ msgstr ""
 msgid "No hashtags followed yet."
 msgstr ""
 
-#: src/pages/following.jsx:158
+#: src/pages/following.jsx:159
 #: src/pages/following2.jsx:135
 msgid "Nothing to see here."
 msgstr ""
 
-#: src/pages/following.jsx:159
+#: src/pages/following.jsx:160
 #: src/pages/following2.jsx:136
 #: src/pages/list.jsx:115
 msgid "Unable to load posts."
@@ -4270,12 +4270,12 @@ msgid "{hashtagTitle}"
 msgstr ""
 
 #: src/pages/hashtag.jsx:210
-#: src/pages/public.jsx:125
+#: src/pages/public.jsx:128
 msgid "This timeline is disabled on this server."
 msgstr "This timeline is disabled on this server."
 
 #: src/pages/hashtag.jsx:212
-#: src/pages/public.jsx:127
+#: src/pages/public.jsx:130
 msgid "Login required to see posts from this server."
 msgstr "Login required to see posts from this server."
 
@@ -4345,26 +4345,26 @@ msgid "Add to Shortcuts"
 msgstr ""
 
 #: src/pages/hashtag.jsx:521
-#: src/pages/public.jsx:172
-#: src/pages/trending.jsx:492
+#: src/pages/public.jsx:175
+#: src/pages/trending.jsx:493
 msgid "Enter a new server e.g. \"mastodon.social\""
 msgstr "Enter a new server e.g. \"mastodon.social\""
 
 #: src/pages/hashtag.jsx:524
-#: src/pages/public.jsx:175
-#: src/pages/trending.jsx:495
+#: src/pages/public.jsx:178
+#: src/pages/trending.jsx:496
 msgid "Invalid server"
 msgstr "Invalid server"
 
 #: src/pages/hashtag.jsx:538
-#: src/pages/public.jsx:189
-#: src/pages/trending.jsx:507
+#: src/pages/public.jsx:192
+#: src/pages/trending.jsx:508
 msgid "Go to another server…"
 msgstr "Go to another server…"
 
 #: src/pages/hashtag.jsx:551
-#: src/pages/public.jsx:202
-#: src/pages/trending.jsx:518
+#: src/pages/public.jsx:205
+#: src/pages/trending.jsx:519
 msgid "Go to my server (<0>{currentInstance}</0>)"
 msgstr "Go to my server (<0>{currentInstance}</0>)"
 
@@ -4454,23 +4454,23 @@ msgstr ""
 msgid "Don't have an account? Create one!"
 msgstr ""
 
-#: src/pages/mentions.jsx:25
+#: src/pages/mentions.jsx:26
 msgid "Private mentions"
 msgstr ""
 
-#: src/pages/mentions.jsx:221
+#: src/pages/mentions.jsx:222
 msgid "Only followings"
 msgstr "Only followings"
 
-#: src/pages/mentions.jsx:247
+#: src/pages/mentions.jsx:248
 msgid "Private"
 msgstr ""
 
-#: src/pages/mentions.jsx:258
+#: src/pages/mentions.jsx:259
 msgid "No one mentioned you :("
 msgstr ""
 
-#: src/pages/mentions.jsx:259
+#: src/pages/mentions.jsx:260
 msgid "Unable to load mentions."
 msgstr ""
 
@@ -4608,31 +4608,31 @@ msgstr ""
 msgid "Dismissed"
 msgstr ""
 
-#: src/pages/public.jsx:30
+#: src/pages/public.jsx:31
 msgid "Local timeline ({instance})"
 msgstr ""
 
-#: src/pages/public.jsx:31
+#: src/pages/public.jsx:32
 msgid "Federated timeline ({instance})"
 msgstr ""
 
-#: src/pages/public.jsx:117
+#: src/pages/public.jsx:120
 msgid "Local timeline"
 msgstr ""
 
-#: src/pages/public.jsx:117
+#: src/pages/public.jsx:120
 msgid "Federated timeline"
 msgstr ""
 
-#: src/pages/public.jsx:128
+#: src/pages/public.jsx:131
 msgid "No one has posted anything yet."
 msgstr ""
 
-#: src/pages/public.jsx:156
+#: src/pages/public.jsx:159
 msgid "Switch to Federated"
 msgstr "Switch to Federated"
 
-#: src/pages/public.jsx:163
+#: src/pages/public.jsx:166
 msgid "Switch to Local"
 msgstr "Switch to Local"
 
@@ -5137,34 +5137,34 @@ msgstr ""
 msgid "View post with its replies"
 msgstr ""
 
-#: src/pages/trending.jsx:77
+#: src/pages/trending.jsx:78
 msgid "Trending ({instance})"
 msgstr "Trending ({instance})"
 
-#: src/pages/trending.jsx:235
+#: src/pages/trending.jsx:236
 msgid "Trending News"
 msgstr ""
 
 #. By [Author]
 #. placeholder {0}: author ? ( <NameText account={author} showAvatar as="button" /> ) : authorUrl ? ( <button type="button" class="author-link" onClick={(e) => { e.stopPropagation(); window.open( authorUrl, '_blank', 'noopener', ); }} > {authorName} </button> ) : ( authorName )
-#: src/pages/trending.jsx:350
+#: src/pages/trending.jsx:351
 msgid "By {0}"
 msgstr "By {0}"
 
-#: src/pages/trending.jsx:422
+#: src/pages/trending.jsx:423
 msgid "Back to showing trending posts"
 msgstr ""
 
 #. placeholder {0}: currentLink .replace(/^https?:\/\/(www\.)?/i, '') .replace(/\/$/, '')
-#: src/pages/trending.jsx:427
+#: src/pages/trending.jsx:428
 msgid "Showing posts mentioning <0>{0}</0>"
 msgstr ""
 
-#: src/pages/trending.jsx:439
+#: src/pages/trending.jsx:440
 msgid "Trending posts"
 msgstr ""
 
-#: src/pages/trending.jsx:462
+#: src/pages/trending.jsx:463
 msgid "No trending posts."
 msgstr ""
 

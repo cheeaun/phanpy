@@ -163,8 +163,9 @@ function Collection() {
     if (!curator?.acct) return '';
     if (curator.acct.includes('@')) return curator.acct;
     const curatorURL = URL.parse(curator?.url);
-    const domain =
-      curatorURL?.hostname || collectionURLInfo?.hostname || instance;
+    const domain = getInstanceAccountDomain(
+      curatorURL?.hostname || collectionURLInfo?.hostname || instance,
+    );
     return domain ? `${curator.acct}@${domain}` : curator.acct;
   }, [curator?.acct, curator?.url, collectionURLInfo?.hostname, instance]);
 

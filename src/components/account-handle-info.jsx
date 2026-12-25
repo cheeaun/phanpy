@@ -1,9 +1,11 @@
 import { Trans } from '@lingui/react/macro';
 import punycode from 'punycode/';
 
+import { resolveFullAcct } from '../utils/store-utils';
+
 function AccountHandleInfo({ acct, instance }) {
   // acct = username or username@server
-  const fullAcct = acct.includes('@') ? acct : `${acct}@${instance}`;
+  const fullAcct = resolveFullAcct(acct, instance);
   let [username, server] = punycode.toUnicode(fullAcct).split('@');
   const encodedAcct = punycode.toASCII(acct);
   return (

@@ -9,6 +9,7 @@ import { memo } from 'preact/compat';
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -32,6 +33,7 @@ import Menu2 from '../components/menu2';
 import NameText from '../components/name-text';
 import RelativeTime from '../components/relative-time';
 import Status from '../components/status';
+import Tooltip from '../components/tooltip';
 import { api } from '../utils/api';
 import {
   EditHistoryProvider,
@@ -256,12 +258,17 @@ function StatusPage(params) {
 
   useEffect(() => {
     const $deckContainers = document.querySelectorAll('.deck-container');
+    const previouslyInert = Array.from($deckContainers).filter(
+      ($deckContainer) => $deckContainer.hasAttribute('inert'),
+    );
     $deckContainers.forEach(($deckContainer) => {
       $deckContainer.setAttribute('inert', '');
     });
     return () => {
       $deckContainers.forEach(($deckContainer) => {
-        $deckContainer.removeAttribute('inert');
+        if (!previouslyInert.includes($deckContainer)) {
+          $deckContainer.removeAttribute('inert');
+        }
       });
     };
   }, []);
@@ -302,7 +309,13 @@ function StatusPage(params) {
 function StatusParent(props) {
   const { linkable, to, onClick, ...restProps } = props;
   return linkable ? (
-    <Link class="status-link" to={to} onClick={onClick} {...restProps} />
+    <Link
+      as="div"
+      class="status-link"
+      to={to}
+      onClick={onClick}
+      {...restProps}
+    />
   ) : (
     <div class="status-focus" tabIndex={0} {...restProps} />
   );
@@ -319,6 +332,7 @@ const segmenter =
 
 function StatusThread({ id, closeLink = '/', instance: propInstance }) {
   const { t } = useLingui();
+  const tooltipId = useId();
   const [searchParams, setSearchParams] = useSearchParams();
   const mediaParam = searchParams.get('media');
   const mediaStatusID = searchParams.get('mediaStatusID');
@@ -896,6 +910,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
     },
     {
       useKey: true,
+      preventDefault: true,
       ignoreEventWhen: (e) => e.metaKey || e.ctrlKey || e.altKey || e.shiftKey,
     },
   );
@@ -1071,7 +1086,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
     if (mediaStatusID && showMedia) {
       timer = setTimeout(() => {
         const status = scrollableRef.current?.querySelector(
-          `.status-link[href*="/${mediaStatusID}"]`,
+          `[data-status-id="${CSS.escape(mediaStatusID)}"]`,
         );
         if (status) {
           status.scrollIntoView(scrollIntoViewOptions);
@@ -1199,6 +1214,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
             <StatusParent
               linkable={isLinkable}
               to={instance ? `/${instance}/s/${statusID}` : `/s/${statusID}`}
+              data-status-id={statusID}
               onClick={() => {
                 resetScrollPosition(statusID);
               }}
@@ -1520,6 +1536,9 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                   <button
                     type="button"
                     class="ancestors-indicator light small"
+                    aria-label={t`Go to main post`}
+                    interestfor={`${tooltipId}-ancestors-main`}
+                    aria-describedby={`${tooltipId}-ancestors-main`}
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
@@ -1528,12 +1547,14 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                         block: 'start',
                       });
                     }}
-                    title={t`Go to main post`}
                   >
                     <Icon
                       icon={heroPointer === 'down' ? 'arrow-down' : 'arrow-up'}
                     />
                   </button>
+                  <Tooltip id={`${tooltipId}-ancestors-main`}>
+                    {t`Go to main post`}
+                  </Tooltip>
                 </>
               ) : (
                 <>
@@ -1541,6 +1562,9 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                   <button
                     type="button"
                     class="ancestors-indicator light small"
+                    aria-label={t`${ancestors.length} posts above ‒ Go to top`}
+                    interestfor={`${tooltipId}-ancestors-top`}
+                    aria-describedby={`${tooltipId}-ancestors-top`}
                     onClick={(e) => {
                       // Scroll to top
                       e.preventDefault();
@@ -1551,7 +1575,6 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                       });
                     }}
                     hidden={!ancestors.length || reachTopPost}
-                    title={t`${ancestors.length} posts above ‒ Go to top`}
                   >
                     <Icon icon="arrow-up" />
                     {ancestors
@@ -1583,6 +1606,9 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                       </>
                     )}
                   </button>
+                  <Tooltip id={`${tooltipId}-ancestors-top`}>
+                    {t`${ancestors.length} posts above ‒ Go to top`}
+                  </Tooltip>
                 </>
               )}
             </h1>
@@ -1593,6 +1619,9 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                 style={{
                   display: viewMode === 'full' ? '' : 'none',
                 }}
+                aria-label={t`Switch to Side Peek view`}
+                interestfor={`${tooltipId}-switch-view`}
+                aria-describedby={`${tooltipId}-switch-view`}
                 onClick={() => {
                   setViewMode(null);
                   searchParams.delete('media');
@@ -1600,21 +1629,29 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                   searchParams.delete('view');
                   setSearchParams(searchParams);
                 }}
-                title={t`Switch to Side Peek view`}
               >
                 <Icon icon="layout4" size="l" />
               </button>
+              <Tooltip id={`${tooltipId}-switch-view`}>
+                {t`Switch to Side Peek view`}
+              </Tooltip>
               {showRefresh && (
-                <button
-                  type="button"
-                  class="plain4 button-refresh"
-                  onClick={() => {
-                    states.reloadStatusPage++;
-                    setShowRefresh(false);
-                  }}
-                >
-                  <Icon icon="refresh" size="l" alt={t`Refresh`} />
-                </button>
+                <>
+                  <button
+                    type="button"
+                    class="plain4 button-refresh"
+                    aria-label={t`Refresh`}
+                    interestfor={`${tooltipId}-refresh`}
+                    aria-describedby={`${tooltipId}-refresh`}
+                    onClick={() => {
+                      states.reloadStatusPage++;
+                      setShowRefresh(false);
+                    }}
+                  >
+                    <Icon icon="refresh" size="l" />
+                  </button>
+                  <Tooltip id={`${tooltipId}-refresh`}>{t`Refresh`}</Tooltip>
+                </>
               )}
               <Menu2
                 align="end"

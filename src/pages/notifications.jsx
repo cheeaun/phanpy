@@ -941,6 +941,7 @@ function Notifications({ columnMode }) {
                                 {request.lastStatus?.id && (
                                   <div class="last-post">
                                     <Link
+                                      as="div"
                                       class="status-link"
                                       to={`/${instance}/s/${request.lastStatus.id}`}
                                     >

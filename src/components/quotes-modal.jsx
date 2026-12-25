@@ -88,6 +88,7 @@ export default function QuotesModal({
               {posts.map((post) => (
                 <li key={post.id} class="quoted-post-item">
                   <Link
+                    as="div"
                     to={
                       instance ? `/${instance}/s/${post.id}` : `/s/${post.id}`
                     }
@@ -100,6 +101,7 @@ export default function QuotesModal({
                         e.preventDefault();
                         post.dispatchEvent(
                           new MouseEvent('contextmenu', {
+                            cancelable: true,
                             clientX: e.clientX,
                             clientY: e.clientY,
                           }),

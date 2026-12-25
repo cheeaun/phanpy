@@ -139,6 +139,7 @@ Prerequisites: Node.js 22+
 - [masto.js](https://github.com/neet/masto.js/) - Mastodon API client
 - [Iconify](https://iconify.design/) - Icon library
   - [MingCute icons](https://www.mingcute.com/)
+  - [Lucide icons](https://lucide.dev/)
 - [Lingui](https://lingui.dev/) - Internationalization
 - Vanilla CSS - _Yes, I'm old school._
 
@@ -336,9 +337,10 @@ These are self-hosted by other wonderful folks.
 - [phanpy.vmst.io](https://phanpy.vmst.io/) by [@vmstan@vmst.io](https://vmst.io/@vmstan)
 - [phanpy.linuxusers.in](https://phanpy.linuxusers.in) by [@dharmik@linuxusers.in](https://linuxusers.in/dharmik)
 - [phanpy.blablalinux.be](https://phanpy.blablalinux.be) by [@blablalinux@mastodon.blablalinux.be](https://mastodon.blablalinux.be/@blablalinux)
-- [fedi.woodpeckersnest.space](https://fedi.woodpeckersnest.space) by [@roughnecks@mastodon.social](https://mastodon.social/@roughnecks)
 
 > Note: Add yours by creating a pull request.
+
+See [COMMUNITY_DEPLOYMENTS.md](COMMUNITY_DEPLOYMENTS.md) for each deployment's version status.
 
 There are also mobile app wrappers:
 - **[iPhanpy](https://github.com/matfantinel/iphanpy)** by [@fantinel@hachyderm.io](https://hachyderm.io/@fantinel) (iOS) — [App Store](https://apps.apple.com/app/iphanpy-for-mastodon/id6755365082)
@@ -437,7 +439,7 @@ All design files are in the [`design`](design/) folder.
           <br />
           <sub><b>(ghose)</b></sub></a>
         <br />
-        <sub><b>8398 words</b></sub>
+        <sub><b>8464 words</b></sub>
         <br /><sub><b><code title="Galician">gl</code></b></sub>
       </td>
       <td align="center" valign="top">
@@ -463,22 +465,22 @@ All design files are in the [`design`](design/) folder.
     </tr>
     <tr>
       <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/fracl"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15791971/medium/88bdda3090339f16f6083390d32bb434_default.png" />
+          <br />
+          <sub><b>Francesco</b></sub>
+          <br />
+          <sub><b>(fracl)</b></sub></a>
+        <br />
+        <sub><b>9273 words</b></sub>
+        <br /><sub><b><code title="Italian">it</code></b></sub>
+      </td>
+      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/SadmL_AI"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16539171/medium/0ce95ef6b3b0566136191fbedc1563d0.png" />
           <br />
           <sub><b>SadmL_AI</b></sub></a>
         <br />
         <sub><b>4370 words</b></sub>
         <br /><sub><b><code title="Russian">ru</code></b></sub>
-      </td>
-      <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/fracl"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15791971/medium/1790a2101ceb13f61816b8fe6fbe6d90.jpeg" />
-          <br />
-          <sub><b>Francesco</b></sub>
-          <br />
-          <sub><b>(fracl)</b></sub></a>
-        <br />
-        <sub><b>8903 words</b></sub>
-        <br /><sub><b><code title="Italian">it</code></b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/databio"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/3711/medium/c97239bb54623a50eb43cc6b801bb156.jpg" />
@@ -499,6 +501,16 @@ All design files are in the [`design`](design/) folder.
         <br /><sub><b><code title="Lithuanian">lt</code></b></sub>
       </td>
       <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/A.Mason"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16945821/medium/3da66a1dde4951ad34c33ca23241b864_default.png" />
+          <br />
+          <sub><b>Robert A.Mason</b></sub>
+          <br />
+          <sub><b>(A.Mason)</b></sub></a>
+        <br />
+        <sub><b>3347 words</b></sub>
+        <br /><sub><b><code title="Polish">pl</code></b></sub>
+      </td>
+      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/ZiriSut"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14041603/medium/6ab77a0467b06aeb49927c6d9c409f89.jpg" />
           <br />
           <sub><b>ZiriSut</b></sub></a>
@@ -516,6 +528,8 @@ All design files are in the [`design`](design/) folder.
         <sub><b>3194 words</b></sub>
         <br /><sub><b><code title="Arabic">ar</code></b>, <b><code title="French">fr</code></b>, <b><code title="Kabyle">kab</code></b></sub>
       </td>
+    </tr>
+    <tr>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/cbasje"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15460040/medium/1cfcfe5f5511b783b5d9f2b968bad819.png" />
           <br />
@@ -526,8 +540,6 @@ All design files are in the [`design`](design/) folder.
         <sub><b>2849 words</b></sub>
         <br /><sub><b><code title="Dutch">nl</code></b></sub>
       </td>
-    </tr>
-    <tr>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/rezahosseinzadeh"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16527325/medium/37ebb27e7a50f7f85ae93beafc7028a2.jpg" />
           <br />
@@ -545,16 +557,6 @@ All design files are in the [`design`](design/) folder.
         <br />
         <sub><b>2837 words</b></sub>
         <br /><sub><b><code title="Korean">ko</code></b></sub>
-      </td>
-      <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/A.Mason"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16945821/medium/3da66a1dde4951ad34c33ca23241b864_default.png" />
-          <br />
-          <sub><b>Robert A.Mason</b></sub>
-          <br />
-          <sub><b>(A.Mason)</b></sub></a>
-        <br />
-        <sub><b>2646 words</b></sub>
-        <br /><sub><b><code title="Polish">pl</code></b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/zkreml"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16530601/medium/e1b6d5c24953b6405405c1ab33c0fa46.jpeg" />

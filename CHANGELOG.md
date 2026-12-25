@@ -11,6 +11,16 @@
 
 -->
 
+## November 30, 2026
+
+📢 https://mastodon.social/@cheeaun/117705055901143346
+
+- 💾 "Bookmarks" renamed to "Saved Posts"
+- 🙈 Wellbeing: hide post and profile metrics
+- 🔤 Display options: lowercase timeline post text, show username instead of display name
+- ⏰ Time format setting (auto, 12-hour, 24-hour)
+- 🐛 Bug fixes
+
 ## October 5, 2026
 
 📢 https://mastodon.social/@cheeaun/117388840265015008

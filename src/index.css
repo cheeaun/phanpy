@@ -350,6 +350,9 @@ a {
 a:is(:hover, :focus) {
   text-decoration-color: var(--link-color);
 }
+[role='link'] {
+  cursor: pointer;
+}
 
 img {
   max-width: 100%;

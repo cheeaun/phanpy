@@ -1,0 +1,26 @@
+name: Ask for tools
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  ask-for-tools:
+    if: >-
+      contains(fromJSON('["FIRST_TIMER", "FIRST_TIME_CONTRIBUTOR"]'),
+        github.event.pull_request.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment asking for tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          cat > comment.md <<'EOF'
+          Thanks for the PR! If you used any tools or assistants to help write or generate these changes and haven't already mentioned them, could you either add a line to the description or leave a comment with their names and versions?
+          EOF
+          gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file comment.md

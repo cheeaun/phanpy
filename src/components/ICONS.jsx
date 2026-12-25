@@ -1,10 +1,28 @@
 // These icons need further customizations (below the exports)
-import pollIcon from '@mingcute/icons/core-regular/chart-bar';
 import popinIcon from '@mingcute/icons/core-regular/external-link';
 import unblockIcon from '@mingcute/icons/core-regular/forbid-circle';
 import moonIcon from '@mingcute/icons/core-regular/moon';
 import unpinIcon from '@mingcute/icons/core-regular/pin';
 import replyIcon from '@mingcute/icons/core-regular/share-forward';
+import listTodoIcon from 'lucide/dist/esm/icons/list-todo.mjs';
+import squareListIcon from 'lucide/dist/esm/icons/square-list.mjs';
+import squareMenuIcon from 'lucide/dist/esm/icons/square-menu.mjs';
+import stickerIcon from 'lucide/dist/esm/icons/sticker.mjs';
+
+const lucideIcon = (elements) => ({
+  viewBox: '0 0 24 24',
+  elements: elements.map(([tag, attributes]) => ({
+    tag,
+    attributes: {
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      ...attributes,
+    },
+  })),
+});
 
 // These icons don't need further customizations, use as-is
 export { default as x } from '@mingcute/icons/core-regular/close';
@@ -47,7 +65,6 @@ export { default as 'chevron-down' } from '@mingcute/icons/core-regular/down';
 export { default as thread } from '@mingcute/icons/core-regular/route';
 export { default as group } from '@mingcute/icons/core-regular/group';
 export { default as bot } from '@mingcute/icons/core-regular/android-2';
-export { default as menu } from '@mingcute/icons/core-regular/rows-4';
 export { default as list } from '@mingcute/icons/core-regular/list-check';
 export { default as search } from '@mingcute/icons/core-regular/search-2';
 export { default as hashtag } from '@mingcute/icons/core-regular/hashtag';
@@ -73,7 +90,6 @@ export { default as block } from '@mingcute/icons/core-regular/forbid-circle';
 export { default as flag } from '@mingcute/icons/core-regular/flag-1';
 export { default as time } from '@mingcute/icons/core-regular/time';
 export { default as refresh } from '@mingcute/icons/core-regular/refresh-2';
-export { default as emoji2 } from '@mingcute/icons/core-regular/emoji-2';
 export { default as filter } from '@mingcute/icons/core-regular/filter-2';
 export { default as filters } from '@mingcute/icons/core-regular/filter';
 export { default as chart } from '@mingcute/icons/core-regular/chart-line';
@@ -126,7 +142,11 @@ export { default as collections } from '@mingcute/icons/core-regular/board';
 export { default as web } from '@mingcute/icons/core-regular/earth-2';
 
 // Here's the customizations
-export const poll = { module: pollIcon, rotate: '90deg' };
+export const menu = lucideIcon(squareMenuIcon);
+export const emoji2 = lucideIcon(stickerIcon);
+const squareList = lucideIcon(squareListIcon);
+export { squareList as 'square-list' };
+export const poll = lucideIcon(listTodoIcon);
 export const popin = { module: popinIcon, rotate: '180deg' };
 export const reply = {
   module: replyIcon,
@@ -162,5 +182,6 @@ export const RTL_ICONS = new Set([
   'quote',
   'quote2',
   'reply',
+  'square-list',
   'unmute',
 ]);

@@ -248,6 +248,27 @@
         color: inherit;
       }
 
+      .author-link {
+        background: none;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        overflow-wrap: anywhere;
+        padding: 0;
+        text-decoration: underline;
+        text-decoration-color: var(--link-faded-color);
+        text-decoration-thickness: 1px;
+        user-select: text;
+        vertical-align: baseline;
+        white-space: inherit;
+
+        &:not(:disabled, .disabled):is(:hover, :focus),
+        &:not(:disabled, .disabled):active {
+          filter: none;
+          text-decoration-color: var(--link-color);
+        }
+      }
+
       .avatar {
         width: 16px !important;
         height: 16px !important;

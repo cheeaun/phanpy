@@ -11,6 +11,7 @@ import {
 } from 'preact/hooks';
 
 import { api } from '../utils/api';
+import { getCollectionLimits } from '../utils/collections';
 import { fetchRelationships } from '../utils/relationships';
 import showToast from '../utils/show-toast';
 
@@ -33,6 +34,7 @@ const CollectionManageAccounts = forwardRef(function CollectionManageAccounts(
 ) {
   const { t } = useLingui();
   const { masto } = api({ instance });
+  const { maxItems } = getCollectionLimits();
 
   const [collectionItems, setCollectionItems] = useState(
     collection?.items || [],
@@ -104,6 +106,7 @@ const CollectionManageAccounts = forwardRef(function CollectionManageAccounts(
     () => new Set(collectionItems.map((i) => i.accountId)),
     [collectionItems],
   );
+  const isFull = collectionItems.length >= maxItems;
 
   return (
     <div id="collection-manage-accounts-container" class="sheet">
@@ -165,16 +168,22 @@ const CollectionManageAccounts = forwardRef(function CollectionManageAccounts(
             );
           })}
         </ul>
-        <button
-          type="button"
-          class="light"
-          onClick={() => setShowAddAccount(true)}
-        >
-          <Icon icon="plus" />{' '}
-          <span>
-            <Trans>Add account</Trans>
+        <div class="collection-manage-accounts-actions">
+          <button
+            type="button"
+            class="light"
+            disabled={isFull}
+            onClick={() => setShowAddAccount(true)}
+          >
+            <Icon icon="plus" />{' '}
+            <span>
+              <Trans>Add account</Trans>
+            </span>
+          </button>{' '}
+          <span class="insignificant">
+            <Trans>Max {maxItems} accounts</Trans>
           </span>
-        </button>
+        </div>
       </main>
       {showAddAccount && (
         <Modal

@@ -181,6 +181,7 @@ function Search({ columnMode, ...props }) {
         renderItem: (item) => (
           <li key={item.id}>
             <Link
+              as="div"
               class="status-link"
               to={instance ? `/${instance}/s/${item.id}` : `/s/${item.id}`}
             >
@@ -331,7 +332,7 @@ function Search({ columnMode, ...props }) {
   );
 
   const itemsSelector =
-    '.timeline > li > a, .hashtag-list > li > a, .collections-list > li > a';
+    '.timeline > li > a, .timeline > li > .status-link, .hashtag-list > li > a, .collections-list > li > a';
   const jRef = useHotkeys(
     'j',
     () => {

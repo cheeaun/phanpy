@@ -1,8 +1,12 @@
 import { satisfies } from 'compare-versions';
 
-import features from '../data/features.json';
+import features from '../data/features.json' with { type: 'json' };
 
-import { getCurrentInstance, getCurrentNodeInfo } from './store-utils';
+import {
+  clearInstanceCache,
+  getCurrentInstance,
+  getCurrentNodeInfo,
+} from './store-utils';
 
 // Non-semver(?) UA string detection
 const containPixelfed = /pixelfed/i;
@@ -29,19 +33,65 @@ const platformFeatures = {
 };
 
 let supportsCache = {};
+let versionCache = {};
 
 // Instance data can arrive late
 export function clearSupportsCache() {
   supportsCache = {};
+  versionCache = {};
+  clearInstanceCache();
 }
 
 const semverExtract = /^\d+\.\d+(\.\d+)?/;
 const atSoftwareSlashMatch = /^@([a-z]+)\//i;
 
-function supports(feature) {
+function getInstanceInfo() {
+  const { version, domain } = getCurrentInstance();
+  const softwareName = getCurrentNodeInfo()?.software?.name || 'mastodon';
+  return { version, domain, softwareName };
+}
+
+export function versionSatisfies(version, range) {
   try {
-    let { version, domain } = getCurrentInstance();
-    let softwareName = getCurrentNodeInfo()?.software?.name || 'mastodon';
+    if (
+      satisfies(version, range, {
+        includePrerelease: true,
+        loose: true,
+      })
+    ) {
+      return true;
+    }
+  } catch (e) {}
+  try {
+    // E.g. "4.2.1 (compatible; Iceshrimp 2023.12.14-dev-046d237af)" is invalid semver 😅
+    // This regex extracts numbers with dots out and tries again
+    // Hopefully this doesn't break anything
+    return satisfies(version.match(semverExtract)?.[0], range, {
+      includePrerelease: true,
+      loose: false,
+    });
+  } catch (e) {
+    return false;
+  }
+}
+
+export function supportsVersion(software, range, { instanceInfo } = {}) {
+  try {
+    instanceInfo ??= getInstanceInfo();
+    const { version, softwareName = 'mastodon' } = instanceInfo;
+    const key = `${software}-${softwareName}-${version}-${range}`;
+    if (key in versionCache) return versionCache[key];
+    return (versionCache[key] =
+      softwareName === software && versionSatisfies(version, range));
+  } catch (e) {
+    return false;
+  }
+}
+
+function supports(feature, { instanceInfo } = {}) {
+  try {
+    instanceInfo ??= getInstanceInfo();
+    let { version, domain, softwareName = 'mastodon' } = instanceInfo;
 
     if (softwareName === 'hometown') {
       // Hometown is a Mastodon fork and inherits its features
@@ -69,24 +119,8 @@ function supports(feature) {
     const featureSoftware = featureMatch[1];
 
     const doesSoftwareMatch = featureSoftware === softwareName.toLowerCase();
-    let satisfiesRange = satisfies(version, range, {
-      includePrerelease: true,
-      loose: true,
-    });
-    if (!satisfiesRange) {
-      try {
-        // E.g. "4.2.1 (compatible; Iceshrimp 2023.12.14-dev-046d237af)" is invalid semver 😅
-        // This regex extracts numbers with dots out and tries again
-        // Hopefully this doesn't break anything
-        satisfiesRange = satisfies(version.match(semverExtract)?.[0], range, {
-          includePrerelease: true,
-          loose: false,
-        });
-      } catch (e) {
-        // Ignore
-      }
-    }
-    return (supportsCache[key] = doesSoftwareMatch && satisfiesRange);
+    return (supportsCache[key] =
+      doesSoftwareMatch && versionSatisfies(version, range));
   } catch (e) {
     return false;
   }

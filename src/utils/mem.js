@@ -7,8 +7,8 @@ if (typeof window !== 'undefined') {
 
 export default function mem(fn, opts = {}) {
   return memoize(fn, {
-    ...opts,
     maxSize: 30,
+    ...opts,
     isKeyItemEqual: 'deep',
   });
 }

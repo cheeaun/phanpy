@@ -180,6 +180,29 @@ export function getCurrentNodeInfo() {
   }
 }
 
+export function getInstanceAccountDomain(instance) {
+  if (!instance) return '';
+  try {
+    const instances = store.local.getJSON('instances') || {};
+    const info = instances[instance.toLowerCase()];
+    const domain =
+      info?.accountDomain || info?.account_domain || info?.domain || instance;
+    return String(domain)
+      .replace(/^https?:\/\//, '')
+      .replace(/\/+$/, '');
+  } catch (e) {
+    console.error(e);
+    return instance;
+  }
+}
+
+export function resolveFullAcct(acct, instance) {
+  if (!acct) return '';
+  if (acct.includes('@')) return acct;
+  const domain = getInstanceAccountDomain(instance);
+  return domain ? `${acct}@${domain}` : acct;
+}
+
 export function clearInstanceCache() {
   currentInstance = null;
   currentNodeInfo = null;

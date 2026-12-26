@@ -7,11 +7,12 @@ export const getSearchHistory = ({ limit } = {}) => {
 
 const MAX_HISTORY_LENGTH = 10;
 export const addToSearchHistory = (query, queryType = null) => {
-  if (!query?.trim?.()) return;
+  const trimmedQuery = query?.trim?.();
+  if (!trimmedQuery) return;
 
   const history = getSearchHistory();
   const existingIndex = history.findIndex(
-    (item) => item.query === query && item.queryType === queryType,
+    (item) => item.query === trimmedQuery && item.queryType === queryType,
   );
 
   // LRU
@@ -21,7 +22,7 @@ export const addToSearchHistory = (query, queryType = null) => {
   }
   // Add to beginning (most recent)
   history.unshift({
-    query: query.trim(),
+    query: trimmedQuery,
     queryType,
     timestamp: Date.now(),
   });

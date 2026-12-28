@@ -42,6 +42,7 @@ import EmojiText from './emoji-text';
 import Endorsements from './endorsements';
 import Icon from './icon';
 import Link from './link';
+import ListeningPill from './listening-pill';
 import Menu2 from './menu2';
 import Modal from './modal';
 import RelatedActions from './related-actions';
@@ -758,6 +759,7 @@ function AccountInfo({
                     )}
                   </span>
                 ))} */}
+                <ListeningPill account={info} live />
                 <div
                   class="note"
                   dir="auto"

@@ -98,6 +98,7 @@ const states = proxy({
     paginatedTimeline: false,
     autoHideBars: true,
     postUsernameOnly: false,
+    fediscrobble: false,
   },
 });
 
@@ -151,6 +152,8 @@ export function initStates() {
     store.account.get('settings-autoHideBars') ?? true;
   states.settings.postUsernameOnly =
     store.account.get('settings-postUsernameOnly') ?? false;
+  states.settings.fediscrobble =
+    store.account.get('settings-fediscrobble') ?? false;
 }
 
 subscribeKey(states, 'notificationsLast', (v) => {
@@ -226,6 +229,9 @@ subscribe(states, (changes) => {
     }
     if (path.join('.') === 'settings.postUsernameOnly') {
       store.account.set('settings-postUsernameOnly', !!value);
+    }
+    if (path.join('.') === 'settings.fediscrobble') {
+      store.account.set('settings-fediscrobble', !!value);
     }
   }
 });

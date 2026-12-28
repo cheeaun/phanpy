@@ -931,6 +931,37 @@ function Settings({ onClose }) {
                 </small>
               </div>
             </li>
+            <li class="block">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={snapStates.settings.fediscrobble}
+                  onChange={(e) => {
+                    states.settings.fediscrobble = e.target.checked;
+                  }}
+                />
+                <span>
+                  <Trans>FediScrobble listening pills</Trans>
+                </span>
+              </label>
+              <div class="sub-section insignificant">
+                <small>
+                  <Trans>
+                    Show what authors were listening to on posts and live Now
+                    Playing badges on profiles that link a FediScrobble account.
+                    Makes read-only requests to linked{' '}
+                    <a
+                      href="https://fediscrobble.app/developers"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      FediScrobble
+                    </a>{' '}
+                    servers.
+                  </Trans>
+                </small>
+              </div>
+            </li>
             <li>
               <div class="sub-section actions">
                 {authenticated && (

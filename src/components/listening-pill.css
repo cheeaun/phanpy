@@ -1,0 +1,85 @@
+.listening-pill-wrap {
+  margin-top: 6px;
+  max-width: 100%;
+}
+
+.listening-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 10px 2px 4px;
+  border-radius: 9999px;
+  border: var(--hairline-width) solid var(--outline-color);
+  background-color: var(--bg-faded-color);
+  color: var(--text-insignificant-color);
+  font-size: 0.8em;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--link-faded-color);
+    color: var(--text-color);
+  }
+}
+
+.listening-pill-live {
+  border-color: var(--link-faded-color);
+  background-color: var(--link-bg-color);
+  color: var(--text-color);
+}
+
+.listening-pill-cover {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.listening-pill-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: var(--link-bg-color);
+  color: var(--link-text-color);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.listening-pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listening-pill-prefix {
+  opacity: 0.8;
+}
+
+.listening-pill-live-prefix {
+  color: var(--link-text-color);
+  font-weight: 600;
+}
+
+.listening-pill-artist {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.listening-pill-sep {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listening-pill {
+    transition: none;
+  }
+}

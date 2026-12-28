@@ -64,6 +64,7 @@ import Icon from './icon';
 import LazyRender from './lazy-render';
 import LazyShazam from './lazy-shazam';
 import Link from './link';
+import ListeningPill from './listening-pill';
 import Loader from './loader';
 import MathBlock from './math-block';
 import Media, { isMediaCaptionLong } from './media';
@@ -2873,6 +2874,9 @@ function Status({
                     </div>
                   ) : null)}
                 {size !== 's' && <StatusTags tags={tags} content={content} />}
+                {size !== 's' && !previewMode && !quoted && (
+                  <ListeningPill status={status} />
+                )}
               </>
             )}
           </div>

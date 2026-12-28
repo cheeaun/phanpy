@@ -3,6 +3,12 @@ name: Ask for tools
 on:
   pull_request_target:
     types: [opened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number
+        required: true
+        type: number
 
 permissions:
   pull-requests: write
@@ -14,7 +20,7 @@ jobs:
       - name: Comment asking for tools
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
           REPO: ${{ github.repository }}
         run: |
           # Event payload reports NONE for first-time contributors, so read the REST field instead.

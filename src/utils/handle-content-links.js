@@ -80,7 +80,8 @@ function handleContentLinks(opts) {
         e.preventDefault();
         e.stopPropagation();
         states.showAccount = {
-          account: mention.acct,
+          account: states.accounts[`${mention.id}@${instance}`] || mention.acct,
+          accountId: mention.id,
           instance,
         };
         return;

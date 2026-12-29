@@ -6,6 +6,7 @@ import { useEffect, useMemo } from 'preact/hooks';
 import { useSnapshot } from 'valtio';
 
 import { api } from '../utils/api';
+import { accountKey, cacheAccount } from '../utils/resolve-account';
 import states from '../utils/states';
 
 import Avatar from './avatar';
@@ -52,10 +53,10 @@ function CollectionCard({
   }, [rotationSlot, items]);
 
   // Resolve up to ACCOUNT_ITEMS_LIMIT accounts from items
-  const accountItems = selectedItems
+  const selectedAccounts = selectedItems
     .slice(0, ACCOUNT_ITEMS_LIMIT)
-    .map((item) => snapStates.accounts[item.accountId])
-    .filter(Boolean);
+    .map((item) => snapStates.accounts[accountKey(item.accountId, instance)]);
+  const accountItems = selectedAccounts.filter(Boolean);
 
   // Background shows first and last account avatars (or just one if there's only one)
   const bgAccounts =
@@ -64,7 +65,8 @@ function CollectionCard({
       : [accountItems[0], accountItems[accountItems.length - 1]];
 
   // Resolve creator account
-  const creator = creatorAccount || snapStates.accounts[accountId];
+  const creator =
+    creatorAccount || snapStates.accounts[accountKey(accountId, instance)];
 
   // Fetch missing accounts
   useEffect(() => {
@@ -79,7 +81,7 @@ function CollectionCard({
           .concat(!creatorAccount ? accountId : [])
           .filter(Boolean),
       ),
-    ].filter((id) => !states.accounts[id]);
+    ].filter((id) => !states.accounts[accountKey(id, instance)]);
 
     if (missingIDs.length > 0) {
       masto.v1.accounts
@@ -87,7 +89,7 @@ function CollectionCard({
         .then((accounts) => {
           if (!aborted) {
             for (const account of accounts) {
-              states.accounts[account.id] = account;
+              cacheAccount(account, instance);
             }
           }
         })
@@ -97,7 +99,7 @@ function CollectionCard({
     return () => {
       aborted = true;
     };
-  }, [selectedItems, instance]);
+  }, [selectedItems, instance, accountItems.length, creator]);
 
   const visibleCount = Math.min(selectedItems.length, ACCOUNT_ITEMS_LIMIT);
   const overflowCount = (itemsCount || items.length) - ACCOUNT_ITEMS_LIMIT;
@@ -145,7 +147,7 @@ function CollectionCard({
             </>
           ) : (
             Array.from({ length: visibleCount }, (_, i) => {
-              const account = snapStates.accounts[selectedItems[i].accountId];
+              const account = selectedAccounts[i];
               return account ? (
                 <Avatar
                   key={account.id}

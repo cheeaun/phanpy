@@ -336,7 +336,6 @@ export default defineConfig(({ command }) => {
       sourcemap: true,
       cssCodeSplit: false,
       rolldownOptions: {
-        external: ['@xmldom/xmldom'], // exifreader's optional dependency, not needed
         input: {
           main: resolve(import.meta.dirname, 'index.html'),
           compose: resolve(import.meta.dirname, 'compose/index.html'),
@@ -367,7 +366,7 @@ export default defineConfig(({ command }) => {
             groups: [
               {
                 name: 'icons',
-                test: /@mingcute[\\/]icons[\\/]dist[\\/]styles[\\/]/,
+                test: /(?:@mingcute[\\/]icons[\\/]dist[\\/]styles|lucide[\\/]dist[\\/]esm[\\/]icons)[\\/]/,
                 priority: 10,
               },
             ],

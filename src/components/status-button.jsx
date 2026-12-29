@@ -1,11 +1,12 @@
 import { forwardRef } from 'preact/compat';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useId, useState } from 'preact/hooks';
 import { useSnapshot } from 'valtio';
 
 import shortenNumber from '../utils/shorten-number';
 import states from '../utils/states';
 
 import Icon from './icon';
+import Tooltip from './tooltip';
 
 const StatusButton = forwardRef((props, ref) => {
   let {
@@ -30,6 +31,7 @@ const StatusButton = forwardRef((props, ref) => {
 
   const snapStates = useSnapshot(states);
   const hidePostMetrics = snapStates.settings.hidePostMetrics;
+  const tooltipId = useId();
 
   const [buttonTitle, setButtonTitle] = useState(title[0] || '');
   const [iconAlt, setIconAlt] = useState(alt[0] || '');
@@ -45,33 +47,39 @@ const StatusButton = forwardRef((props, ref) => {
   }, [checked, title, alt]);
 
   return (
-    <button
-      ref={ref}
-      type="button"
-      title={buttonTitle}
-      class={`plain ${size ? 'small' : ''} ${className} ${
-        checked ? 'checked' : ''
-      }`}
-      onClick={(e) => {
-        if (!onClick) return;
-        e.preventDefault();
-        e.stopPropagation();
-        onClick(e);
-      }}
-      {...otherProps}
-    >
-      <Icon icon={icon} size={iconSize} alt={iconAlt} />
-      {!hidePostMetrics && (!!count || !!extraCount) && (
-        <>
-          {' '}
-          {!!count && <small title={count}>{shortenNumber(count)}</small>}
-          {!!count && !!extraCount && <small>+</small>}
-          {!!extraCount && (
-            <small title={extraCount}>{shortenNumber(extraCount)}</small>
-          )}
-        </>
-      )}
-    </button>
+    <>
+      <button
+        ref={ref}
+        type="button"
+        // TODO: Include the count in a localized accessible label.
+        aria-label={iconAlt}
+        interestfor={tooltipId}
+        aria-describedby={tooltipId}
+        class={`plain ${size ? 'small' : ''} ${className} ${
+          checked ? 'checked' : ''
+        }`}
+        onClick={(e) => {
+          if (!onClick) return;
+          e.preventDefault();
+          e.stopPropagation();
+          onClick(e);
+        }}
+        {...otherProps}
+      >
+        <Icon icon={icon} size={iconSize} />
+        {!hidePostMetrics && (!!count || !!extraCount) && (
+          <>
+            {' '}
+            {!!count && <small title={count}>{shortenNumber(count)}</small>}
+            {!!count && !!extraCount && <small>+</small>}
+            {!!extraCount && (
+              <small title={extraCount}>{shortenNumber(extraCount)}</small>
+            )}
+          </>
+        )}
+      </button>
+      <Tooltip id={tooltipId}>{buttonTitle}</Tooltip>
+    </>
   );
 });
 

@@ -11,11 +11,12 @@ const BYTES_UNITS = [
   'terabyte',
   'petabyte',
 ];
-export default function prettyBytes(bytes) {
-  const unitIndex = Math.min(
-    Math.floor(Math.log2(bytes) / 10),
-    BYTES_UNITS.length - 1,
-  );
+export default function prettyBytes(bytes, opts = {}) {
+  const predefinedUnitIndex = BYTES_UNITS.indexOf(opts.unit);
+  const unitIndex =
+    predefinedUnitIndex >= 0
+      ? predefinedUnitIndex
+      : Math.min(Math.floor(Math.log2(bytes) / 10), BYTES_UNITS.length - 1);
   const value = bytes / 1024 ** unitIndex;
   return NF(i18n.locale, {
     style: 'unit',

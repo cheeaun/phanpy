@@ -1,0 +1,38 @@
+name: Ask for tools
+
+on:
+  pull_request_target:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ask-for-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment asking for tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+          REPO: ${{ github.repository }}
+        run: |
+          # author_association reports NONE in events and for GITHUB_TOKEN, so treat zero prior commits as first-time.
+          # https://github.com/orgs/community/discussions/78038
+          # https://docs.github.com/en/rest/commits/commits#list-commits
+          author=$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq .user.login)
+          author_type=$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq .user.type)
+          [ "$author_type" != Bot ] || exit 0
+          commits=$(gh api "repos/$REPO/commits?author=$author&per_page=1" --jq length)
+          [ "$commits" -eq 0 ] || exit 0
+          cat > comment.md <<'EOF'
+          Thanks for the PR! If you used any tools or assistants to help write or generate these changes and haven't already mentioned them, could you either add a line to the description or leave a comment with their names and versions?
+          EOF
+          gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file comment.md

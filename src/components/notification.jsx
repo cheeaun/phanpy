@@ -2,6 +2,7 @@ import { msg, t } from '@lingui/core/macro';
 import { Plural, Select, Trans, useLingui } from '@lingui/react/macro';
 import { Fragment } from 'preact';
 import { memo } from 'preact/compat';
+import { useId } from 'preact/hooks';
 import { useSnapshot } from 'valtio';
 
 import { api } from '../utils/api';
@@ -10,7 +11,6 @@ import { isFiltered } from '../utils/filters';
 import shortenNumber from '../utils/shorten-number';
 import states, { statusKey } from '../utils/states';
 import { getCurrentAccountID } from '../utils/store-utils';
-import useTruncated from '../utils/useTruncated';
 
 import Avatar from './avatar';
 import CollectionCard from './collection-card';
@@ -20,6 +20,8 @@ import Icon from './icon';
 import Link from './link';
 import NameText from './name-text';
 import Status from './status';
+import Tooltip from './tooltip';
+import TruncatedLink from './truncated-link';
 
 const NOTIFICATION_ICONS = {
   mention: 'comment',
@@ -450,6 +452,7 @@ function Notification({
 }) {
   const { _ } = useLingui();
   const snapStates = useSnapshot(states);
+  const tooltipId = useId();
   const hidePostMetrics = snapStates.settings.hidePostMetrics;
   const hideProfileMetrics = snapStates.settings.hideProfileMetrics;
   const postUsernameOnly = snapStates.settings.postUsernameOnly;
@@ -845,6 +848,9 @@ function Notification({
                   href={account.url}
                   rel="noopener"
                   class="account-avatar-stack"
+                  aria-label={`${account.displayName} @${account.acct}`}
+                  interestfor={`${tooltipId}-avatar-${account.id}`}
+                  aria-describedby={`${tooltipId}-avatar-${account.id}`}
                   onClick={(e) => {
                     e.preventDefault();
                     states.showAccount = account;
@@ -860,7 +866,6 @@ function Notification({
                           : 'l'
                     }
                     key={account.id}
-                    alt={`${account.displayName} @${account.acct}`}
                     squircle={account?.bot}
                   />
                   {type === 'favourite+reblog' && (
@@ -874,7 +879,10 @@ function Notification({
                       ))}
                     </div>
                   )}
-                </a>{' '}
+                </a>
+                <Tooltip id={`${tooltipId}-avatar-${account.id}`}>
+                  {`${account.displayName} @${account.acct}`}
+                </Tooltip>{' '}
               </Fragment>
             ))}
             {showRemoteAccounts ? (
@@ -920,6 +928,9 @@ function Notification({
                   href={account.url}
                   rel="noopener"
                   class="account-avatar-stack"
+                  aria-label={`${account.displayName} @${account.acct}`}
+                  interestfor={`${tooltipId}-avatar-${account.id}`}
+                  aria-describedby={`${tooltipId}-avatar-${account.id}`}
                   onClick={(e) => {
                     e.preventDefault();
                     states.showAccount = account;
@@ -929,7 +940,6 @@ function Notification({
                     url={account.avatarStatic}
                     size="xxl"
                     key={account.id}
-                    alt={`${account.displayName} @${account.acct}`}
                     squircle={account?.bot}
                   />
                   {/* {type === 'favourite+reblog' && (
@@ -943,7 +953,10 @@ function Notification({
                       ))}
                     </div>
                   )} */}
-                </a>{' '}
+                </a>
+                <Tooltip id={`${tooltipId}-avatar-${account.id}`}>
+                  {`${account.displayName} @${account.acct}`}
+                </Tooltip>{' '}
               </Fragment>
             ))}
             {notificationsCount > sampleAccounts.length && status?.id && (
@@ -1001,6 +1014,7 @@ function Notification({
                       e.preventDefault();
                       post.dispatchEvent(
                         new MouseEvent('contextmenu', {
+                          cancelable: true,
                           clientX: e.clientX,
                           clientY: e.clientY,
                         }),
@@ -1032,12 +1046,6 @@ function Notification({
       </div>
     </div>
   );
-}
-
-function TruncatedLink(props) {
-  const { t } = useLingui();
-  const ref = useTruncated();
-  return <Link {...props} data-read-more={t`Read more →`} ref={ref} />;
 }
 
 export default memo(Notification, (oldProps, newProps) => {

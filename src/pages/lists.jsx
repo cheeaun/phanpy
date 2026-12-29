@@ -83,7 +83,9 @@ function Lists() {
                 {lists.map((list) => (
                   <li>
                     <Link to={`/l/${list.id}`}>
-                      <Icon icon="list" />{' '}
+                      <Icon
+                        icon={customFeedsTerminology ? 'square-list' : 'list'}
+                      />{' '}
                       <span>
                         {list.title}
                         {list.exclusive && (

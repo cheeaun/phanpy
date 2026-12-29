@@ -4,6 +4,7 @@ import i18nDuration from '../utils/i18n-duration';
 
 import Icon from './icon';
 import TextExpander from './text-expander';
+import Tooltip from './tooltip';
 
 export const expiryOptions = {
   300: i18nDuration(5, 'minute'),
@@ -57,14 +58,19 @@ function ComposePoll({
               type="button"
               class="plain4 poll-button"
               disabled={disabled || options.length <= 1}
+              aria-label={t`Remove`}
+              interestfor={`compose-poll-remove-${i}-tooltip`}
+              aria-describedby={`compose-poll-remove-${i}-tooltip`}
               onClick={() => {
                 options.splice(i, 1);
                 onInput(poll);
               }}
-              title={t`Remove`}
             >
               −
             </button>
+            <Tooltip id={`compose-poll-remove-${i}-tooltip`}>
+              {t`Remove`}
+            </Tooltip>
           </div>
         ))}
       </div>
@@ -73,14 +79,17 @@ function ComposePoll({
           type="button"
           class="plain2 poll-button"
           disabled={disabled || options.length >= maxOptions}
+          aria-label={t`Add`}
+          interestfor="compose-poll-add-tooltip"
+          aria-describedby="compose-poll-add-tooltip"
           onClick={() => {
             options.push('');
             onInput(poll);
           }}
-          title={t`Add`}
         >
           +
-        </button>{' '}
+        </button>
+        <Tooltip id="compose-poll-add-tooltip">{t`Add`}</Tooltip>{' '}
         <div class="poll-config">
           <label class="multiple-choices">
             <input

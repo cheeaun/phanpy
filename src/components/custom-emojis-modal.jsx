@@ -16,6 +16,7 @@ import store from '../utils/store';
 
 import Icon from './icon';
 import Loader from './loader';
+import Tooltip from './tooltip';
 
 const CUSTOM_EMOJIS_COUNT = 100;
 const EMOJI_SIZE_MIN = 1;
@@ -393,17 +394,29 @@ function CustomEmojisModal({
                 class="plain4"
                 onClick={onEmojiSizeDecrease}
                 disabled={emojiSize <= EMOJI_SIZE_MIN}
+                aria-label={t`Zoom out`}
+                interestfor="custom-emojis-zoom-out-tooltip"
+                aria-describedby="custom-emojis-zoom-out-tooltip"
               >
-                <Icon icon="zoom-out" size="l" alt={t`Zoom out`} />
+                <Icon icon="zoom-out" size="l" />
               </button>
+              <Tooltip id="custom-emojis-zoom-out-tooltip" placement="top">
+                {t`Zoom out`}
+              </Tooltip>
               <button
                 type="button"
                 class="plain4"
                 onClick={onEmojiSizeIncrease}
                 disabled={emojiSize >= EMOJI_SIZE_MAX}
+                aria-label={t`Zoom in`}
+                interestfor="custom-emojis-zoom-in-tooltip"
+                aria-describedby="custom-emojis-zoom-in-tooltip"
               >
-                <Icon icon="zoom-in" size="l" alt={t`Zoom in`} />
+                <Icon icon="zoom-in" size="l" />
               </button>
+              <Tooltip id="custom-emojis-zoom-in-tooltip" placement="top">
+                {t`Zoom in`}
+              </Tooltip>
             </div>
           </>
         ) : (

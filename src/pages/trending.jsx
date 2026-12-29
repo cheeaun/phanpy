@@ -350,15 +350,26 @@ function Trending({ columnMode, ...props }) {
                                 <Trans comment="By [Author]">
                                   By{' '}
                                   {author ? (
-                                    <NameText account={author} showAvatar />
+                                    <NameText
+                                      account={author}
+                                      showAvatar
+                                      as="button"
+                                    />
                                   ) : authorUrl ? (
-                                    <a
-                                      href={authorUrl}
-                                      target="_blank"
-                                      rel="noopener"
+                                    <button
+                                      type="button"
+                                      class="author-link"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        window.open(
+                                          authorUrl,
+                                          '_blank',
+                                          'noopener',
+                                        );
+                                      }}
                                     >
                                       {authorName}
-                                    </a>
+                                    </button>
                                   ) : (
                                     authorName
                                   )}

@@ -96,20 +96,18 @@ function MediaModal({
   );
 
   useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
     let handleScroll = () => {
-      const { clientWidth, scrollLeft } = carouselRef.current;
+      const { clientWidth, scrollLeft } = carousel;
       const index = Math.round(Math.abs(scrollLeft) / clientWidth);
       setCurrentIndex(index);
     };
-    if (carouselRef.current) {
-      carouselRef.current.addEventListener('scroll', handleScroll, {
-        passive: true,
-      });
-    }
+    carousel.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
     return () => {
-      if (carouselRef.current) {
-        carouselRef.current.removeEventListener('scroll', handleScroll);
-      }
+      carousel.removeEventListener('scroll', handleScroll);
     };
   }, []);
 

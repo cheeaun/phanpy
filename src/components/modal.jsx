@@ -66,6 +66,16 @@ function Modal({ children, onClose, onClick, class: className, minimized }) {
 
   useEffect(() => {
     const $deckContainers = document.querySelectorAll('.deck-container');
+    const previouslyInert = Array.from($deckContainers).filter(
+      ($deckContainer) => $deckContainer.hasAttribute('inert'),
+    );
+    const restoreDeckContainers = () => {
+      $deckContainers.forEach(($deckContainer) => {
+        if (!previouslyInert.includes($deckContainer)) {
+          $deckContainer.removeAttribute('inert');
+        }
+      });
+    };
     if (minimized) {
       // Similar to focusDeck in focus-deck.jsx
       // Focus last deck
@@ -73,22 +83,14 @@ function Modal({ children, onClose, onClick, class: className, minimized }) {
       if (page && page.tabIndex === -1) {
         page.focus();
       }
-    } else {
-      if (children) {
-        $deckContainers.forEach(($deckContainer) => {
-          $deckContainer.setAttribute('inert', '');
-        });
-      } else {
-        $deckContainers.forEach(($deckContainer) => {
-          $deckContainer.removeAttribute('inert');
-        });
-      }
-    }
-    return () => {
+    } else if (children) {
       $deckContainers.forEach(($deckContainer) => {
-        $deckContainer.removeAttribute('inert');
+        $deckContainer.setAttribute('inert', '');
       });
-    };
+    } else {
+      restoreDeckContainers();
+    }
+    return restoreDeckContainers;
   }, [minimized]);
 
   const $meta = useRef();

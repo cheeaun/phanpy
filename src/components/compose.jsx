@@ -67,6 +67,7 @@ import ScheduledAtField, {
 } from './ScheduledAtField';
 import Status from './status';
 import TextExpander from './text-expander';
+import Tooltip from './tooltip';
 
 const supportedLanguagesMap = supportedLanguages.reduce((acc, l) => {
   const [code, common, native] = l;
@@ -159,6 +160,18 @@ function fixLanguage(language) {
   return null;
 }
 
+function getDefaultQuoteApprovalPolicy(prefs) {
+  return prefs['posting:default:quote_policy']?.toLowerCase() || 'public';
+}
+
+const VISIBILITY_ORDER = ['public', 'local', 'unlisted', 'private', 'direct'];
+
+function getReplyVisibility(parentVisibility, defaultVisibility) {
+  const parentIndex = VISIBILITY_ORDER.indexOf(parentVisibility);
+  const defaultIndex = VISIBILITY_ORDER.indexOf(defaultVisibility);
+  return VISIBILITY_ORDER[Math.max(parentIndex, defaultIndex, 0)];
+}
+
 function Compose({
   onClose,
   replyToStatus,
@@ -218,7 +231,13 @@ function Compose({
   const cameraCaptureInputRef = useRef(null);
 
   const [visibility, setVisibility] = useState('public');
+  const visibilityControlRef = useRef();
   const [quoteApprovalPolicy, setQuoteApprovalPolicy] = useState('public');
+  const quoteControlRef = useRef();
+  const currentQuoteApprovalPolicy =
+    visibility === 'private' || visibility === 'direct'
+      ? 'nobody'
+      : quoteApprovalPolicy;
   const [sensitive, setSensitive] = useState(false);
   const [sensitiveMedia, setSensitiveMedia] = useState(false);
   const [language, setLanguage] = useState(
@@ -496,11 +515,12 @@ function Compose({
           focusTextarea();
         }
       }
-      setVisibility(
-        visibility === 'public' && prefs['posting:default:visibility']
-          ? prefs['posting:default:visibility'].toLowerCase()
-          : visibility,
+      const replyVisibility = getReplyVisibility(
+        visibility,
+        prefs['posting:default:visibility']?.toLowerCase(),
       );
+      setVisibility(replyVisibility);
+      setQuoteApprovalPolicy(getDefaultQuoteApprovalPolicy(prefs));
       setLanguage(
         fixLanguage(language) ||
           prefs['posting:default:language']?.toLowerCase() ||
@@ -568,14 +588,7 @@ function Compose({
         setSensitive(!!prefs['posting:default:sensitive']);
       }
       if (prefs['posting:default:quote_policy']) {
-        let policy = prefs['posting:default:quote_policy'].toLowerCase();
-        if (prefs['posting:default:visibility']) {
-          const visibility = prefs['posting:default:visibility'].toLowerCase();
-          if (visibility === 'private' || visibility === 'direct') {
-            policy = 'nobody';
-          }
-        }
-        setQuoteApprovalPolicy(policy);
+        setQuoteApprovalPolicy(getDefaultQuoteApprovalPolicy(prefs));
       }
     }
     if (draftStatus) {
@@ -1024,7 +1037,8 @@ function Compose({
       !autoDetectedLanguages.includes(language));
   const highlightVisibilityField = visibility !== 'public';
 
-  const highlightQuoteApprovalPolicyField = quoteApprovalPolicy !== 'public';
+  const highlightQuoteApprovalPolicyField =
+    currentQuoteApprovalPolicy !== 'public';
   const disableQuotePolicy =
     visibility === 'private' || visibility === 'direct';
 
@@ -1299,7 +1313,7 @@ function Compose({
           onKeyDown={(e) => {
             if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
               formRef.current.dispatchEvent(
-                new Event('submit', { cancelable: true }),
+                new Event('submit', { cancelable: true, bubbles: true }),
               );
             }
           }}
@@ -1316,7 +1330,6 @@ function Compose({
               sensitiveMedia,
               spoilerText,
               scheduledAt,
-              quoteApprovalPolicy,
             } = entries;
 
             // Pre-cleanup
@@ -1450,7 +1463,7 @@ function Compose({
                 };
                 if (editStatus) {
                   if (supportsNativeQuote()) {
-                    params.quote_approval_policy = quoteApprovalPolicy;
+                    params.quote_approval_policy = currentQuoteApprovalPolicy;
                   }
                   if (
                     supports('@mastodon') ||
@@ -1469,7 +1482,7 @@ function Compose({
                   }
                 } else {
                   if (supportsNativeQuote()) {
-                    params.quote_approval_policy = quoteApprovalPolicy;
+                    params.quote_approval_policy = currentQuoteApprovalPolicy;
                     if (currentQuoteStatus?.id) {
                       params.quoted_status_id = currentQuoteStatus.id;
                     }
@@ -1577,13 +1590,17 @@ function Compose({
               <button
                 type="button"
                 class="close-button plain4 small"
+                aria-label={t`Cancel`}
+                interestfor="compose-cw-cancel-tooltip"
+                aria-describedby="compose-cw-cancel-tooltip"
                 onClick={() => {
                   setSensitive(false);
                   textareaRef.current.focus();
                 }}
               >
-                <Icon icon="x" alt={t`Cancel`} />
+                <Icon icon="x" />
               </button>
+              <Tooltip id="compose-cw-cancel-tooltip">{t`Cancel`}</Tooltip>
             </div>
             <Textarea
               ref={textareaRef}
@@ -1723,13 +1740,19 @@ function Compose({
               <button
                 type="button"
                 class="plain4 close-button small"
+                aria-label={t`Cancel`}
+                interestfor="compose-scheduled-cancel-tooltip"
+                aria-describedby="compose-scheduled-cancel-tooltip"
                 onClick={() => {
                   setScheduledAt(null);
                   focusLastFocusedField();
                 }}
               >
-                <Icon icon="x" alt={t`Cancel`} />
+                <Icon icon="x" />
               </button>
+              <Tooltip id="compose-scheduled-cancel-tooltip">
+                {t`Cancel`}
+              </Tooltip>
             </div>
           )}
           <QuoteSuggestion
@@ -1794,94 +1817,102 @@ function Compose({
             />
             <span class="add-toolbar-button-group spacer">
               {showAddButton && (
-                <Menu2
-                  portal={{
-                    target: document.body,
-                  }}
-                  containerProps={{
-                    style: {
-                      zIndex: 1001,
-                    },
-                  }}
-                  menuButton={({ open }) => (
-                    <button
-                      type="button"
-                      class={`toolbar-button add-button ${
-                        open ? 'active' : ''
-                      }`}
-                      title={t`Add`}
-                    >
-                      <Icon icon="plus" title={t`Add`} />
-                    </button>
-                  )}
-                >
-                  {supportsCameraCapture && (
-                    <MenuItem
-                      disabled={mediaButtonDisabled}
-                      onClick={() => {
-                        cameraCaptureInputRef.current?.click();
-                      }}
-                    >
-                      <Icon icon="camera" /> <span>{_(ADD_LABELS.camera)}</span>
-                    </MenuItem>
-                  )}
-                  <MenuItem
-                    disabled={mediaButtonDisabled}
-                    onClick={() => {
-                      filePickerInputRef.current?.click();
+                <>
+                  <Menu2
+                    portal={{
+                      target: document.body,
                     }}
-                  >
-                    <Icon icon="media" /> <span>{_(ADD_LABELS.media)}</span>
-                  </MenuItem>
-                  <MenuItem
-                    disabled={cwButtonDisabled}
-                    onClick={onCWButtonClick}
-                  >
-                    <Icon icon="alert" /> <span>{_(ADD_LABELS.sensitive)}</span>
-                  </MenuItem>
-                  {showPollButton && (
-                    <MenuItem
-                      disabled={pollButtonDisabled}
-                      onClick={onPollButtonClick}
-                    >
-                      <Icon icon="poll" /> <span>{_(ADD_LABELS.poll)}</span>
-                    </MenuItem>
-                  )}
-                  <MenuDivider />
-                  <MenuItem
-                    onClick={() => {
-                      setShowEmoji2Picker({
-                        targetElement: lastFocusedEmojiFieldRef,
-                      });
+                    containerProps={{
+                      style: {
+                        zIndex: 1001,
+                      },
                     }}
-                  >
-                    <Icon icon="emoji2" />{' '}
-                    <span>{_(ADD_LABELS.customEmoji)}</span>
-                  </MenuItem>
-                  {!!states.settings.composerGIFPicker && (
-                    <MenuItem
-                      disabled={mediaButtonDisabled}
-                      onClick={() => {
-                        setShowGIFPicker(true);
-                      }}
-                    >
-                      <span class="icon icon-gif" role="img" />
-                      <span>{_(ADD_LABELS.gif)}</span>
-                    </MenuItem>
-                  )}
-                  {showScheduledAt && (
-                    <>
-                      <MenuDivider />
-                      <MenuItem
-                        disabled={scheduledAtButtonDisabled}
-                        onClick={onScheduledAtClick}
+                    menuButton={({ open }) => (
+                      <button
+                        type="button"
+                        class={`toolbar-button add-button ${
+                          open ? 'active' : ''
+                        }`}
+                        aria-label={t`Add`}
+                        interestfor="compose-add-tooltip"
+                        aria-describedby="compose-add-tooltip"
+                        title={t`Add`}
                       >
-                        <Icon icon="schedule" />{' '}
-                        <span>{_(ADD_LABELS.scheduledPost)}</span>
+                        <Icon icon="plus" title={t`Add`} />
+                      </button>
+                    )}
+                  >
+                    {supportsCameraCapture && (
+                      <MenuItem
+                        disabled={mediaButtonDisabled}
+                        onClick={() => {
+                          cameraCaptureInputRef.current?.click();
+                        }}
+                      >
+                        <Icon icon="camera" />{' '}
+                        <span>{_(ADD_LABELS.camera)}</span>
                       </MenuItem>
-                    </>
-                  )}
-                </Menu2>
+                    )}
+                    <MenuItem
+                      disabled={mediaButtonDisabled}
+                      onClick={() => {
+                        filePickerInputRef.current?.click();
+                      }}
+                    >
+                      <Icon icon="media" /> <span>{_(ADD_LABELS.media)}</span>
+                    </MenuItem>
+                    <MenuItem
+                      disabled={cwButtonDisabled}
+                      onClick={onCWButtonClick}
+                    >
+                      <Icon icon="alert" />{' '}
+                      <span>{_(ADD_LABELS.sensitive)}</span>
+                    </MenuItem>
+                    {showPollButton && (
+                      <MenuItem
+                        disabled={pollButtonDisabled}
+                        onClick={onPollButtonClick}
+                      >
+                        <Icon icon="poll" /> <span>{_(ADD_LABELS.poll)}</span>
+                      </MenuItem>
+                    )}
+                    <MenuDivider />
+                    <MenuItem
+                      onClick={() => {
+                        setShowEmoji2Picker({
+                          targetElement: lastFocusedEmojiFieldRef,
+                        });
+                      }}
+                    >
+                      <Icon icon="emoji2" />{' '}
+                      <span>{_(ADD_LABELS.customEmoji)}</span>
+                    </MenuItem>
+                    {!!states.settings.composerGIFPicker && (
+                      <MenuItem
+                        disabled={mediaButtonDisabled}
+                        onClick={() => {
+                          setShowGIFPicker(true);
+                        }}
+                      >
+                        <span class="icon icon-gif" role="img" />
+                        <span>{_(ADD_LABELS.gif)}</span>
+                      </MenuItem>
+                    )}
+                    {showScheduledAt && (
+                      <>
+                        <MenuDivider />
+                        <MenuItem
+                          disabled={scheduledAtButtonDisabled}
+                          onClick={onScheduledAtClick}
+                        >
+                          <Icon icon="schedule" />{' '}
+                          <span>{_(ADD_LABELS.scheduledPost)}</span>
+                        </MenuItem>
+                      </>
+                    )}
+                  </Menu2>
+                  <Tooltip id="compose-add-tooltip">{t`Add`}</Tooltip>
+                </>
               )}
               <span
                 class="add-sub-toolbar-button-group"
@@ -1889,44 +1920,70 @@ function Compose({
                 hidden
               >
                 {supportsCameraCapture && (
-                  <button
-                    type="button"
-                    class="toolbar-button"
-                    disabled={mediaButtonDisabled}
-                    onClick={() => cameraCaptureInputRef.current?.click()}
-                    title={_(ADD_LABELS.camera)}
-                  >
-                    <Icon icon="camera" alt={_(ADD_LABELS.camera)} />
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      class="toolbar-button"
+                      disabled={mediaButtonDisabled}
+                      aria-label={_(ADD_LABELS.camera)}
+                      interestfor="compose-camera-tooltip"
+                      aria-describedby="compose-camera-tooltip"
+                      onClick={() => cameraCaptureInputRef.current?.click()}
+                    >
+                      <Icon icon="camera" />
+                    </button>
+                    <Tooltip id="compose-camera-tooltip">
+                      {_(ADD_LABELS.camera)}
+                    </Tooltip>
+                  </>
                 )}
                 <button
                   type="button"
                   class="toolbar-button"
                   disabled={mediaButtonDisabled}
+                  aria-label={_(ADD_LABELS.media)}
+                  interestfor="compose-media-tooltip"
+                  aria-describedby="compose-media-tooltip"
                   onClick={() => filePickerInputRef.current?.click()}
-                  title={t`Add media`}
                 >
-                  <Icon icon="media" alt={_(ADD_LABELS.media)} />
+                  <Icon icon="media" />
                 </button>
+                <Tooltip id="compose-media-tooltip">
+                  {_(ADD_LABELS.media)}
+                </Tooltip>
                 <button
                   type="button"
                   class="toolbar-button"
                   disabled={cwButtonDisabled}
+                  aria-label={_(ADD_LABELS.sensitive)}
+                  interestfor="compose-cw-tooltip"
+                  aria-describedby="compose-cw-tooltip"
                   onClick={onCWButtonClick}
                   title={_(ADD_LABELS.sensitive)}
                 >
-                  <Icon icon="alert" alt={_(ADD_LABELS.sensitive)} />
+                  <Icon icon="alert" />
                 </button>
+                <Tooltip id="compose-cw-tooltip">
+                  {_(ADD_LABELS.sensitive)}
+                </Tooltip>
                 {showPollButton && (
-                  <button
-                    type="button"
-                    class="toolbar-button"
-                    disabled={pollButtonDisabled}
-                    onClick={onPollButtonClick}
-                    title={_(ADD_LABELS.poll)}
-                  >
-                    <Icon icon="poll" alt={_(ADD_LABELS.poll)} />
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      class="toolbar-button"
+                      disabled={pollButtonDisabled}
+                      aria-label={_(ADD_LABELS.poll)}
+                      interestfor="compose-poll-tooltip"
+                      aria-describedby="compose-poll-tooltip"
+                      onClick={onPollButtonClick}
+                      title={_(ADD_LABELS.poll)}
+                    >
+                      <Icon icon="poll" />
+                    </button>
+                    <Tooltip id="compose-poll-tooltip">
+                      {_(ADD_LABELS.poll)}
+                    </Tooltip>
+                  </>
                 )}
                 <div class="toolbar-divider" />
                 {/* <button
@@ -1943,6 +2000,9 @@ function Compose({
                   type="button"
                   class="toolbar-button"
                   disabled={uiState === 'loading'}
+                  aria-label={_(ADD_LABELS.customEmoji)}
+                  interestfor="compose-emoji-tooltip"
+                  aria-describedby="compose-emoji-tooltip"
                   onClick={() => {
                     setShowEmoji2Picker({
                       targetElement: lastFocusedEmojiFieldRef,
@@ -1950,23 +2010,31 @@ function Compose({
                   }}
                   title={_(ADD_LABELS.customEmoji)}
                 >
-                  <Icon icon="emoji2" alt={_(ADD_LABELS.customEmoji)} />
+                  <Icon icon="emoji2" />
                 </button>
+                <Tooltip id="compose-emoji-tooltip">
+                  {_(ADD_LABELS.customEmoji)}
+                </Tooltip>
                 {!!states.settings.composerGIFPicker && (
-                  <button
-                    type="button"
-                    class="toolbar-button gif-picker-button"
-                    disabled={mediaButtonDisabled}
-                    onClick={() => {
-                      setShowGIFPicker(true);
-                    }}
-                    title={_(ADD_LABELS.gif)}
-                  >
-                    <span
-                      class="icon icon-gif"
+                  <>
+                    <button
+                      type="button"
+                      class="toolbar-button gif-picker-button"
+                      disabled={mediaButtonDisabled}
                       aria-label={_(ADD_LABELS.gif)}
-                    />
-                  </button>
+                      interestfor="compose-gif-tooltip"
+                      aria-describedby="compose-gif-tooltip"
+                      onClick={() => {
+                        setShowGIFPicker(true);
+                      }}
+                      title={_(ADD_LABELS.gif)}
+                    >
+                      <span class="icon icon-gif" />
+                    </button>
+                    <Tooltip id="compose-gif-tooltip">
+                      {_(ADD_LABELS.gif)}
+                    </Tooltip>
+                  </>
                 )}
                 {showScheduledAt && (
                   <>
@@ -1975,11 +2043,17 @@ function Compose({
                       type="button"
                       class={`toolbar-button ${scheduledAt ? 'highlight' : ''}`}
                       disabled={scheduledAtButtonDisabled}
+                      aria-label={_(ADD_LABELS.scheduledPost)}
+                      interestfor="compose-schedule-tooltip"
+                      aria-describedby="compose-schedule-tooltip"
                       onClick={onScheduledAtClick}
                       title={_(ADD_LABELS.scheduledPost)}
                     >
-                      <Icon icon="schedule" alt={_(ADD_LABELS.scheduledPost)} />
+                      <Icon icon="schedule" />
                     </button>
+                    <Tooltip id="compose-schedule-tooltip">
+                      {_(ADD_LABELS.scheduledPost)}
+                    </Tooltip>
                   </>
                 )}
               </span>
@@ -1993,47 +2067,51 @@ function Compose({
               />
             )}
             {supportsNativeQuote() && (
-              <label
-                class={`toolbar-button ${highlightQuoteApprovalPolicyField ? 'highlight' : ''}`}
-                title="Quote settings"
-              >
-                <Icon icon="quote2" alt={t`Quote settings`} />
-                {quoteApprovalPolicy === 'followers' && (
-                  <Icon icon="group" class="insignificant" />
-                )}
-                {quoteApprovalPolicy === 'nobody' && (
-                  <Icon icon="block" class="insignificant" />
-                )}
-                <select
-                  name="quoteApprovalPolicy"
-                  value={quoteApprovalPolicy}
-                  onChange={(e) => {
-                    setQuoteApprovalPolicy(e.target.value);
-                  }}
-                  disabled={uiState === 'loading'}
-                  dir="auto"
+              <>
+                <label
+                  ref={quoteControlRef}
+                  class={`toolbar-button ${highlightQuoteApprovalPolicyField ? 'highlight' : ''}`}
+                  title="Quote settings"
                 >
-                  <option value="public" disabled={disableQuotePolicy}>
-                    <Trans>Anyone can quote</Trans>
-                  </option>
-                  <option value="followers" disabled={disableQuotePolicy}>
-                    <Trans>Your followers can quote</Trans>
-                  </option>
-                  <option value="nobody">
-                    <Trans>Only you can quote</Trans>
-                  </option>
-                </select>
-              </label>
+                  <Icon icon="quote2" />
+                  {currentQuoteApprovalPolicy === 'followers' && (
+                    <Icon icon="group" class="insignificant" />
+                  )}
+                  {currentQuoteApprovalPolicy === 'nobody' && (
+                    <Icon icon="block" class="insignificant" />
+                  )}
+                  <select
+                    name="quoteApprovalPolicy"
+                    value={currentQuoteApprovalPolicy}
+                    onChange={(e) => {
+                      setQuoteApprovalPolicy(e.target.value);
+                    }}
+                    disabled={uiState === 'loading'}
+                    dir="auto"
+                    aria-label={t`Quote settings`}
+                  >
+                    <option value="public" disabled={disableQuotePolicy}>
+                      <Trans>Anyone can quote</Trans>
+                    </option>
+                    <option value="followers" disabled={disableQuotePolicy}>
+                      <Trans>Your followers can quote</Trans>
+                    </option>
+                    <option value="nobody">
+                      <Trans>Only you can quote</Trans>
+                    </option>
+                  </select>
+                </label>
+                <Tooltip id="compose-quote-tooltip" anchorRef={quoteControlRef}>
+                  {t`Quote settings`}
+                </Tooltip>
+              </>
             )}
             <label
+              ref={visibilityControlRef}
               class={`toolbar-button ${highlightVisibilityField ? 'highlight' : ''}`}
-              title={_(visibilityText[visibility])}
             >
               {visibility === 'public' || visibility === 'direct' ? (
-                <Icon
-                  icon={visibilityIconsMap[visibility]}
-                  alt={_(visibilityText[visibility])}
-                />
+                <Icon icon={visibilityIconsMap[visibility]} />
               ) : (
                 <span class="icon-text">{_(visibilityText[visibility])}</span>
               )}
@@ -2042,12 +2120,6 @@ function Compose({
                 value={visibility}
                 onChange={(e) => {
                   setVisibility(e.target.value);
-                  if (
-                    e.target.value === 'private' ||
-                    e.target.value === 'direct'
-                  ) {
-                    setQuoteApprovalPolicy('nobody');
-                  }
 
                   if (e.target.value === 'direct' && currentQuoteStatus?.id) {
                     const quoteURL = currentQuoteStatus.url;
@@ -2080,6 +2152,7 @@ function Compose({
                 }}
                 disabled={uiState === 'loading' || !!editStatus}
                 dir="auto"
+                aria-label={_(visibilityText[visibility])}
               >
                 <option value="public">
                   <Trans>Public</Trans>
@@ -2100,7 +2173,15 @@ function Compose({
                   <Trans>Private mention</Trans>
                 </option>
               </select>
-            </label>{' '}
+            </label>
+            {(visibility === 'public' || visibility === 'direct') && (
+              <Tooltip
+                id="compose-visibility-tooltip"
+                anchorRef={visibilityControlRef}
+              >
+                {_(visibilityText[visibility])}
+              </Tooltip>
+            )}{' '}
             <label
               class={`toolbar-button ${
                 highlightLanguageField ? 'highlight' : ''

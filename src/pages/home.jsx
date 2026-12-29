@@ -4,7 +4,7 @@ import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ControlledMenu } from '@szhsin/react-menu';
 import { memo } from 'preact/compat';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import { useSnapshot } from 'valtio';
 
 import Columns from '../components/columns';
@@ -12,6 +12,7 @@ import Icon from '../components/icon';
 import Link from '../components/link';
 import Loader from '../components/loader';
 import Notification from '../components/notification';
+import Tooltip from '../components/tooltip';
 import { api } from '../utils/api';
 import db from '../utils/db';
 import FilterContext from '../utils/filter-context';
@@ -76,6 +77,7 @@ function NotificationsLink() {
   const snapStates = useSnapshot(states);
   const notificationLinkRef = useRef();
   const [menuState, setMenuState] = useState(undefined);
+  const tooltipId = useId();
   return (
     <>
       <Link
@@ -84,6 +86,9 @@ function NotificationsLink() {
         class={`button plain4 notifications-button ${
           snapStates.notificationsShowNew ? 'has-badge' : ''
         } ${menuState || ''}`}
+        aria-label={t`Notifications`}
+        interestfor={tooltipId}
+        aria-describedby={tooltipId}
         onClick={(e) => {
           e.stopPropagation();
           if (window.matchMedia('(min-width: calc(40em))').matches) {
@@ -92,8 +97,9 @@ function NotificationsLink() {
           }
         }}
       >
-        <Icon icon="notification" size="l" alt={t`Notifications`} />
+        <Icon icon="notification" size="l" />
       </Link>
+      <Tooltip id={tooltipId}>{t`Notifications`}</Tooltip>
       <NotificationsMenu
         state={menuState}
         anchorRef={notificationLinkRef}

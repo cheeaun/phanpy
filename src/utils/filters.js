@@ -41,7 +41,7 @@ function _isFiltered(filtered, filterContext) {
 export const isFiltered = mem(_isFiltered);
 
 export function filteredItem(item, filterContext, currentAccountID) {
-  const { filtered } = item;
+  const filtered = item?.filtered;
   if (!filtered?.length) return true;
   const isSelf = currentAccountID && item.account?.id === currentAccountID;
   if (isSelf) return true;
@@ -55,7 +55,10 @@ export function filteredItems(items, filterContext) {
   if (!items?.length) return [];
   if (!filterContext) return items;
   const currentAccountID = getCurrentAccountID();
-  return items.filter((item) =>
-    filteredItem(item, filterContext, currentAccountID),
+  return items.filter(
+    (item) =>
+      filteredItem(item, filterContext, currentAccountID) &&
+      (!item?.reblog ||
+        filteredItem(item.reblog, filterContext, currentAccountID)),
   );
 }

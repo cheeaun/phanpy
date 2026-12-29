@@ -1,5 +1,30 @@
 // @ts-check
-import { createStatus, expect, setupApp, test } from './fixtures.js';
+import {
+  createStatus,
+  expect,
+  MOCK_ACCOUNT,
+  setupApp,
+  test,
+} from './fixtures.js';
+
+test('a hidden original post leaves no boost card', async ({ page }) => {
+  const boosts = Array.from({ length: 12 }, (_, i) => ({
+    ...createStatus({ id: String(200 - i) }),
+    reblog: createStatus({
+      id: String(100 - i),
+      account: { ...MOCK_ACCOUNT, id: '2' },
+    }),
+  }));
+  boosts[1].reblog.filtered = [
+    { filter: { context: ['home'], filter_action: 'hide' } },
+  ];
+  await setupApp(page, { 'v1/timelines/home': boosts });
+
+  const carousel = page.locator('.boosts-carousel');
+  await expect(carousel.locator(':scope > ul > li')).toHaveCount(11);
+  await expect(carousel).not.toContainText('Post 99');
+  await expect(carousel.locator('h3')).toContainText('11 Boosts');
+});
 
 test('boost carousel arrows keep advancing across snap points', async ({
   page,

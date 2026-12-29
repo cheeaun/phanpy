@@ -2,7 +2,7 @@ import './lists.css';
 
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Menu, MenuDivider, MenuHeader, MenuItem } from '@szhsin/react-menu';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import { InView } from 'react-intersection-observer';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useSnapshot } from 'valtio';
@@ -16,10 +16,12 @@ import MenuLink from '../components/menu-link';
 import Menu2 from '../components/menu2';
 import Modal from '../components/modal';
 import Timeline from '../components/timeline';
+import Tooltip from '../components/tooltip';
 import { api } from '../utils/api';
 import { filteredItems } from '../utils/filters';
 import { getList, getLists } from '../utils/lists';
 import states, { saveStatus } from '../utils/states';
+import { supportsVersion } from '../utils/supports';
 import useTitle from '../utils/useTitle';
 
 const LIMIT = 20;
@@ -27,7 +29,9 @@ const LIMIT = 20;
 function List(props) {
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
+  const tooltipId = useId();
   const { masto, instance } = api();
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   const id = props?.id || useParams()?.id;
   // const navigate = useNavigate();
   const latestItem = useRef();
@@ -81,7 +85,9 @@ function List(props) {
 
   const [lists, setLists] = useState([]);
 
-  const [list, setList] = useState({ title: 'List' });
+  const [list, setList] = useState({
+    title: customFeedsTerminology ? t`Custom Feed` : t`List`,
+  });
   // const [title, setTitle] = useState(`List`);
   useTitle(list.title, `/l/:id`);
   useEffect(() => {
@@ -120,44 +126,64 @@ function List(props) {
           // <Link to="/l" class="button plain">
           //   <Icon icon="list" size="l" />
           // </Link>
-          <Menu2
-            overflow="auto"
-            menuButton={
-              <button type="button" class="plain4">
-                <Icon icon="list" size="l" alt={t`Lists`} />
-                <Icon icon="chevron-down" size="s" />
-              </button>
-            }
-            onMenuChange={(e) => {
-              if (e.open) {
-                getLists().then(setLists);
+          <>
+            <Menu2
+              overflow="auto"
+              menuButton={
+                <button
+                  type="button"
+                  class="plain4"
+                  aria-label={
+                    customFeedsTerminology ? t`Custom Feeds` : t`Lists`
+                  }
+                  interestfor={`${tooltipId}-lists`}
+                  aria-describedby={`${tooltipId}-lists`}
+                >
+                  <Icon
+                    icon={customFeedsTerminology ? 'square-list' : 'list'}
+                    size="l"
+                  />
+                  <Icon icon="chevron-down" size="s" />
+                </button>
               }
-            }}
-          >
-            <MenuLink to="/l">
-              <span>
-                <Trans>All Lists</Trans>
-              </span>
-            </MenuLink>
-            {lists?.length > 0 && (
-              <>
-                <MenuDivider />
-                {lists.map((list) => (
-                  <MenuLink key={list.id} to={`/l/${list.id}`}>
-                    <span>
-                      {list.title}
-                      {list.exclusive && (
-                        <>
-                          {' '}
-                          <ListExclusiveBadge />
-                        </>
-                      )}
-                    </span>
-                  </MenuLink>
-                ))}
-              </>
-            )}
-          </Menu2>
+              onMenuChange={(e) => {
+                if (e.open) {
+                  getLists().then(setLists);
+                }
+              }}
+            >
+              <MenuLink to="/l">
+                <span>
+                  {customFeedsTerminology ? (
+                    <Trans>All Custom Feeds</Trans>
+                  ) : (
+                    <Trans>All Lists</Trans>
+                  )}
+                </span>
+              </MenuLink>
+              {lists?.length > 0 && (
+                <>
+                  <MenuDivider />
+                  {lists.map((list) => (
+                    <MenuLink key={list.id} to={`/l/${list.id}`}>
+                      <span>
+                        {list.title}
+                        {list.exclusive && (
+                          <>
+                            {' '}
+                            <ListExclusiveBadge />
+                          </>
+                        )}
+                      </span>
+                    </MenuLink>
+                  ))}
+                </>
+              )}
+            </Menu2>
+            <Tooltip id={`${tooltipId}-lists`}>
+              {customFeedsTerminology ? t`Custom Feeds` : t`Lists`}
+            </Tooltip>
+          </>
         }
         headerEnd={
           <Menu2
@@ -176,9 +202,15 @@ function List(props) {
               <>
                 <MenuHeader className="plain">
                   <ListExclusiveBadge />{' '}
-                  <Trans>
-                    Posts on this list are hidden from Home/Following
-                  </Trans>
+                  {customFeedsTerminology ? (
+                    <Trans>
+                      Posts in this feed are hidden from Home/Following
+                    </Trans>
+                  ) : (
+                    <Trans>
+                      Posts on this list are hidden from Home/Following
+                    </Trans>
+                  )}
                 </MenuHeader>
                 <MenuDivider />
               </>
@@ -331,6 +363,7 @@ function ListManageMembers({ listID, onClose }) {
 function RemoveAddButton({ account, listID }) {
   const { t } = useLingui();
   const { masto } = api();
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   const [uiState, setUIState] = useState('default');
   const [removed, setRemoved] = useState(false);
 
@@ -339,10 +372,17 @@ function RemoveAddButton({ account, listID }) {
       confirm={!removed}
       confirmLabel={
         <span>
-          <Trans>
-            Remove <span class="bidi-isolate">@{account.username}</span> from
-            list?
-          </Trans>
+          {customFeedsTerminology ? (
+            <Trans>
+              Remove <span class="bidi-isolate">@{account.username}</span> from
+              feed?
+            </Trans>
+          ) : (
+            <Trans>
+              Remove <span class="bidi-isolate">@{account.username}</span> from
+              list?
+            </Trans>
+          )}
         </span>
       }
       align="end"

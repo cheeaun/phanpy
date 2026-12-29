@@ -1,14 +1,23 @@
-// Custom-built version of exifreader, config is in package.json
-import ExifReader from 'exifreader/dist/exif-reader.js';
+import { createReader } from 'exifreader/core';
+import { heic, jpeg, png, webp } from 'exifreader/formats';
+import { xmp } from 'exifreader/groups';
+import { ImageDescription } from 'exifreader/tags/exif';
+import { CaptionAbstract } from 'exifreader/tags/iptc';
 
-// Tags from IPTC, XMP, EXIF
-const TAG_NAMES = ['Caption/Abstract', 'Description', 'ImageDescription'];
+const reader = createReader({
+  formats: [jpeg, png, heic, webp],
+  groups: [xmp],
+  tags: [ImageDescription, CaptionAbstract],
+});
 
+const TAG_NAMES = ['Caption/Abstract', 'description', 'ImageDescription'];
+
+/** @param {File | null | undefined} file */
 export default async function extractImageDescription(file) {
   if (!file || !file.type?.startsWith?.('image/')) return null;
 
   try {
-    const tags = await ExifReader.load(file);
+    const tags = await reader.load(file, { expanded: false });
     for (const name of TAG_NAMES) {
       if (tags[name]?.description) {
         return tags[name].description.trim();

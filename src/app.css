@@ -1279,7 +1279,7 @@ a[href^='http'][rel*='nofollow']:visited:not(:has(div)) {
   counter-increment: index;
   position: relative;
 }
-.status-carousel > ul > li:is(:empty, :has(> a:empty)) {
+.status-carousel > ul > li:is(:empty, :has(> :is(a, [role='link']):empty)) {
   display: none;
 }
 .status-carousel .status-carousel-beacon {
@@ -3365,11 +3365,11 @@ ul.link-list li a .icon {
     transition: transform 0.4s var(--timing-function);
     --back-transition: transform 0.4s ease-out;
 
-    &:is(:empty, :has(> a:empty)) {
+    &:is(:empty, :has(> :is(a, [role='link']):empty)) {
       display: none;
     }
   }
-  .timeline:not(.flat) > li > a {
+  .timeline:not(.flat) > li > :is(a, [role='link']) {
     border-radius: inherit;
     corner-shape: inherit;
   }

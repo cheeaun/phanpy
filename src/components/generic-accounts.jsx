@@ -156,6 +156,7 @@ export default function GenericAccounts({
       <main>
         {post && (
           <Link
+            as="div"
             to={`/${instance || currentInstance}/s/${post.id}`}
             class="post-preview"
           >

@@ -69,6 +69,7 @@ import {
 import { getAccessToken } from './utils/auth';
 import { AuthProvider, useAuth } from './utils/auth-context';
 import focusDeck from './utils/focus-deck';
+import initInertBackground from './utils/inert-background';
 import { initSubscription } from './utils/push-notifications';
 import states, { hideAllModals, initStates, statusKey } from './utils/states';
 import store from './utils/store';
@@ -432,7 +433,11 @@ function App() {
     if (code) {
       console.log({ code });
 
-      const isPopup = window.opener && !window.opener.closed;
+      // Only the window opened by openAuthPopup() is the auth popup. A tab that
+      // was opened from another page (e.g. a link with target="_blank" from a
+      // bookmark manager) also has window.opener, and must handle the code itself.
+      const isPopup =
+        window.name === 'auth-popup' && window.opener && !window.opener.closed;
 
       if (isPopup) {
         try {
@@ -568,6 +573,7 @@ function App() {
   // }, [location.pathname]);
 
   useEffect(focusDeck, [location, isLoggedIn]);
+  useEffect(initInertBackground, []);
 
   useEffect(() => {
     if (!isLoggedIn) return;

@@ -67,6 +67,7 @@
     outline: 1px solid var(--bg-blur-color);
     outline-offset: -2px;
     border-radius: inherit;
+    corner-shape: inherit;
   }
 
   @media (hover: hover) {
@@ -93,6 +94,8 @@
   .media {
     display: block;
     aspect-ratio: 1 !important;
+    border-radius: inherit;
+    corner-shape: inherit;
 
     &:not(.media-audio) {
       background-color: var(--average-color, var(--media-bg-color));
@@ -108,7 +111,8 @@
     video,
     img,
     audio {
-      border-radius: 16px;
+      border-radius: inherit;
+      corner-shape: inherit;
       /* object-fit: scale-down; */
       object-fit: cover;
       width: 100%;

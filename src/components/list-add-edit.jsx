@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 
 import { api } from '../utils/api';
 import { addListStore, deleteListStore, updateListStore } from '../utils/lists';
-import supports from '../utils/supports';
+import supports, { supportsVersion } from '../utils/supports';
 
 import Icon from './icon';
 import ListExclusiveBadge from './list-exclusive-badge';
@@ -13,14 +13,19 @@ function ListAddEdit({ list, onClose }) {
   const { t } = useLingui();
   const { masto } = api();
   const [uiState, setUIState] = useState('default');
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   const editMode = !!list;
+  const [showReplies, setShowReplies] = useState(
+    !editMode || list.repliesPolicy !== 'none',
+  );
+  const [repliesPolicy, setRepliesPolicy] = useState(
+    editMode && list.repliesPolicy !== 'none' ? list.repliesPolicy : 'list',
+  );
   const nameFieldRef = useRef();
-  const repliesPolicyFieldRef = useRef();
   const exclusiveFieldRef = useRef();
   useEffect(() => {
     if (editMode) {
       nameFieldRef.current.value = list.title;
-      repliesPolicyFieldRef.current.value = list.repliesPolicy;
       if (exclusiveFieldRef.current) {
         exclusiveFieldRef.current.checked = list.exclusive;
       }
@@ -38,7 +43,15 @@ function ListAddEdit({ list, onClose }) {
         </button>
       )}{' '}
       <header>
-        <h2>{editMode ? t`Edit list` : t`New list`}</h2>
+        <h2>
+          {editMode
+            ? customFeedsTerminology
+              ? t`Edit feed`
+              : t`Edit list`
+            : customFeedsTerminology
+              ? t`New custom feed`
+              : t`New list`}
+        </h2>
       </header>
       <main>
         <form
@@ -48,11 +61,11 @@ function ListAddEdit({ list, onClose }) {
 
             const formData = new FormData(e.target);
             const title = formData.get('title');
-            const repliesPolicy = formData.get('replies_policy');
+            const repliesPolicyValue = formData.get('replies_policy');
             const exclusive = formData.get('exclusive') === 'on';
             console.log({
               title,
-              repliesPolicy,
+              repliesPolicy: repliesPolicyValue,
               exclusive,
             });
             setUIState('loading');
@@ -64,13 +77,13 @@ function ListAddEdit({ list, onClose }) {
                 if (editMode) {
                   listResult = await masto.v1.lists.$select(list.id).update({
                     title,
-                    replies_policy: repliesPolicy,
+                    replies_policy: repliesPolicyValue,
                     exclusive,
                   });
                 } else {
                   listResult = await masto.v1.lists.create({
                     title,
-                    replies_policy: repliesPolicy,
+                    replies_policy: repliesPolicyValue,
                     exclusive,
                   });
                 }
@@ -94,8 +107,12 @@ function ListAddEdit({ list, onClose }) {
                 setUIState('error');
                 alert(
                   editMode
-                    ? t`Unable to edit list.`
-                    : t`Unable to create list.`,
+                    ? customFeedsTerminology
+                      ? t`Unable to edit feed.`
+                      : t`Unable to edit list.`
+                    : customFeedsTerminology
+                      ? t`Unable to create feed.`
+                      : t`Unable to create list.`,
                 );
               }
             })();
@@ -116,22 +133,48 @@ function ListAddEdit({ list, onClose }) {
             </label>
           </div>
           <div class="list-form-row">
-            <select
-              ref={repliesPolicyFieldRef}
+            <input
+              type="hidden"
               name="replies_policy"
-              required
-              disabled={uiState === 'loading'}
-            >
-              <option value="list">
-                <Trans>Show replies to list members</Trans>
-              </option>
-              <option value="followed">
-                <Trans>Show replies to people I follow</Trans>
-              </option>
-              <option value="none">
-                <Trans>Don't show replies</Trans>
-              </option>
-            </select>
+              value={showReplies ? repliesPolicy : 'none'}
+            />
+            <label class="label-block">
+              <input
+                type="checkbox"
+                checked={showReplies}
+                disabled={uiState === 'loading'}
+                onChange={(e) => setShowReplies(e.target.checked)}
+              />{' '}
+              <Trans>Show replies</Trans>
+            </label>
+            <div class="list-form-radios">
+              <label>
+                <input
+                  type="radio"
+                  name="replies-policy-choice"
+                  value="list"
+                  checked={repliesPolicy === 'list'}
+                  disabled={uiState === 'loading' || !showReplies}
+                  onChange={() => setRepliesPolicy('list')}
+                />{' '}
+                {customFeedsTerminology ? (
+                  <Trans>To feed members only</Trans>
+                ) : (
+                  <Trans>To list members only</Trans>
+                )}
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="replies-policy-choice"
+                  value="followed"
+                  checked={repliesPolicy === 'followed'}
+                  disabled={uiState === 'loading' || !showReplies}
+                  onChange={() => setRepliesPolicy('followed')}
+                />{' '}
+                <Trans>To anyone I follow</Trans>
+              </label>
+            </div>
           </div>
           {supportsExclusive && (
             <div class="list-form-row">
@@ -142,8 +185,12 @@ function ListAddEdit({ list, onClose }) {
                   name="exclusive"
                   disabled={uiState === 'loading'}
                 />{' '}
-                <ListExclusiveBadge insignificant />{' '}
-                <Trans>Hide posts on this list from Home/Following</Trans>
+                {customFeedsTerminology ? (
+                  <Trans>Hide posts in this feed from Home/Following</Trans>
+                ) : (
+                  <Trans>Hide posts on this list from Home/Following</Trans>
+                )}{' '}
+                <ListExclusiveBadge insignificant />
               </label>
             </div>
           )}
@@ -156,7 +203,11 @@ function ListAddEdit({ list, onClose }) {
                 disabled={uiState === 'loading'}
                 align="end"
                 menuItemClassName="danger"
-                confirmLabel={t`Delete this list?`}
+                confirmLabel={
+                  customFeedsTerminology
+                    ? t`Delete this feed?`
+                    : t`Delete this list?`
+                }
                 onClick={() => {
                   // const yes = confirm('Delete this list?');
                   // if (!yes) return;
@@ -175,7 +226,11 @@ function ListAddEdit({ list, onClose }) {
                     } catch (e) {
                       console.error(e);
                       setUIState('error');
-                      alert(t`Unable to delete list.`);
+                      alert(
+                        customFeedsTerminology
+                          ? t`Unable to delete feed.`
+                          : t`Unable to delete list.`,
+                      );
                     }
                   })();
                 }}

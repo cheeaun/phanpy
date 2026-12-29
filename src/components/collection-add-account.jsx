@@ -9,6 +9,7 @@ import { api } from '../utils/api';
 import {
   canAccountBeAdded,
   canAccountBeAddedByFollowers,
+  getCollectionLimits,
 } from '../utils/collections';
 import { fetchRelationships } from '../utils/relationships';
 import showToast from '../utils/show-toast';
@@ -33,6 +34,8 @@ function CollectionAddAccount({
 }) {
   const { t } = useLingui();
   const { masto } = api({ instance });
+  const { maxItems } = getCollectionLimits();
+  const isFull = existingAccountIds.size >= maxItems;
   const [uiState, setUIState] = useState('default');
   const [accounts, setAccounts] = useState([]);
   const [relationshipsMap, setRelationshipsMap] = useState({});
@@ -79,7 +82,7 @@ function CollectionAddAccount({
   }, []);
 
   const handleAdd = (account) => {
-    if (addingIds.has(account.id)) return;
+    if (isFull || addingIds.has(account.id)) return;
     setAddingIds((prev) => new Set([...prev, account.id]));
     (async () => {
       try {
@@ -147,6 +150,7 @@ function CollectionAddAccount({
             type="search"
             class="block"
             placeholder={t`Search accounts`}
+            disabled={isFull}
             onInput={(e) => {
               const { value } = e.target;
               debouncedLoadAccounts(value);
@@ -189,7 +193,7 @@ function CollectionAddAccount({
                     <button
                       type="button"
                       class="plain2"
-                      disabled={isAdding}
+                      disabled={isAdding || isFull}
                       onClick={() => handleAdd(account)}
                     >
                       {isAdding ? (

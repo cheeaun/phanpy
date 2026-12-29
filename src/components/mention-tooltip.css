@@ -1,0 +1,50 @@
+a.mention[interestfor] {
+  interest-delay-start: 500ms;
+  interest-delay-end: 150ms;
+  --interest-delay-start: 500ms;
+  --interest-delay-end: 150ms;
+}
+
+/* Instant handoff once a mention tooltip is already open */
+.inner-content:has(:is(.mention:interest-source, .mention.interest-source))
+  a.mention[interestfor] {
+  interest-delay-start: 0ms;
+  --interest-delay-start: 0ms;
+}
+
+.mention-tooltip {
+  .mention-tooltip-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    min-width: 0;
+    text-align: start;
+    overflow-wrap: anywhere;
+
+    .mention-tooltip-acct {
+      color: var(--text-insignificant-color);
+      font-size: 0.9em;
+    }
+  }
+
+  .mention-tooltip-skeleton-bar {
+    display: inline-block;
+    width: 3em;
+    height: 0.8em;
+    border-radius: 999px;
+    vertical-align: middle;
+    opacity: 0.25;
+    background-color: var(--text-insignificant-color);
+  }
+
+  .mention-tooltip-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

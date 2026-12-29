@@ -153,6 +153,7 @@ export default function Modals() {
         >
           <AccountSheet
             account={snapStates.showAccount?.account || snapStates.showAccount}
+            accountId={snapStates.showAccount?.accountId}
             instance={snapStates.showAccount?.instance}
             onClose={({ destination } = {}) => {
               states.showAccount = false;

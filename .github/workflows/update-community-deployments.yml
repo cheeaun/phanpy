@@ -1,0 +1,43 @@
+name: Update community deployments versions
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'README.md'
+      - 'COMMUNITY_DEPLOYMENTS.md'
+      - 'scripts/update-community-deployments.js'
+      - '.github/workflows/update-community-deployments.yml'
+  schedule:
+    # Every week
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+jobs:
+  update-deployments:
+    if: github.repository == 'cheeaun/phanpy'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Full history so we can tell whether a deployment's commit exists here
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm run check-deployments
+      - run: |
+          # Commit & push if there are changes
+          if git diff --quiet COMMUNITY_DEPLOYMENTS.md; then
+            echo "No changes to COMMUNITY_DEPLOYMENTS.md"
+          else
+            echo "Changes to COMMUNITY_DEPLOYMENTS.md"
+            git config --global user.email "github-actions[bot]@users.noreply.github.com"
+            git config --global user.name "github-actions[bot]"
+            git add COMMUNITY_DEPLOYMENTS.md
+            git commit -m "Update community deployments versions"
+            git push
+          fi

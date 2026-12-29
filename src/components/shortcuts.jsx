@@ -12,8 +12,10 @@ import { useSnapshot } from 'valtio';
 import { SHORTCUTS_META } from '../components/shortcuts-settings';
 import { api } from '../utils/api';
 import { getLists } from '../utils/lists';
+import resolveValue from '../utils/resolve-value';
 import safeBoundingBoxPadding from '../utils/safe-bounding-box-padding';
 import states from '../utils/states';
+import { supportsVersion } from '../utils/supports';
 
 import AsyncText from './AsyncText';
 import Avatar from './avatar';
@@ -25,11 +27,16 @@ import Menu2 from './menu2';
 import SubMenu2 from './submenu2';
 
 function ListsMenuContent({ lists }) {
+  const customFeedsTerminology = supportsVersion('mastodon', '>=5');
   return (
     <>
       <MenuLink to="/l">
         <span>
-          <Trans>All Lists</Trans>
+          {customFeedsTerminology ? (
+            <Trans>All Custom Feeds</Trans>
+          ) : (
+            <Trans>All Lists</Trans>
+          )}
         </span>
       </MenuLink>
       <MenuDivider />
@@ -73,18 +80,15 @@ function Shortcuts() {
       if (!SHORTCUTS_META[type]) return null;
       let { id, path, title, subtitle, icon, altIcon } = SHORTCUTS_META[type];
 
-      if (typeof id === 'function') {
-        id = id(data, i);
-      }
-      if (typeof path === 'function') {
-        path = path(
-          {
-            ...data,
-            instance: data.instance || instance,
-          },
-          i,
-        );
-      }
+      id = resolveValue(id, data, i);
+      path = resolveValue(
+        path,
+        {
+          ...data,
+          instance: data.instance || instance,
+        },
+        i,
+      );
       if (typeof title === 'function') {
         title = title(data, i);
       } else if (title?.id) {
@@ -97,12 +101,8 @@ function Shortcuts() {
         // Check if it's MessageDescriptor
         subtitle = _(subtitle);
       }
-      if (typeof icon === 'function') {
-        icon = icon(data, i);
-      }
-      if (typeof altIcon === 'function') {
-        altIcon = altIcon(data, i);
-      }
+      icon = resolveValue(icon, data, i);
+      altIcon = resolveValue(altIcon, data, i);
 
       if (id === 'lists') {
         hasLists.current = true;

@@ -26,7 +26,6 @@ import { getLangDetector } from '../utils/browser-translator';
 import { useEditHistory } from '../utils/edit-history-context';
 import FilterContext from '../utils/filter-context';
 import { isFiltered } from '../utils/filters';
-import { SAVE_TERMINOLOGY } from '../utils/flags';
 import getTranslateTargetLanguage from '../utils/get-translate-target-language';
 import getHTMLText from '../utils/getHTMLText';
 import haptics from '../utils/haptics';
@@ -42,6 +41,7 @@ import {
   supportsNativeQuote,
 } from '../utils/quote-utils';
 import RTF from '../utils/relative-time-format';
+import { getCachedAccount, memFetchAccount } from '../utils/resolve-account';
 import safeBoundingBoxPadding from '../utils/safe-bounding-box-padding';
 import setRef from '../utils/set-ref';
 import shortenNumber from '../utils/shorten-number';
@@ -51,7 +51,7 @@ import { speak, supportsTTS } from '../utils/speech';
 import states, { getStatus, saveStatus, statusKey } from '../utils/states';
 import statusPeek from '../utils/status-peek';
 import { getAPIVersions, getCurrentAccID } from '../utils/store-utils';
-import supports from '../utils/supports';
+import supports, { supportsVersion } from '../utils/supports';
 import useTruncated from '../utils/useTruncated';
 import visibilityIconsMap from '../utils/visibility-icons-map';
 import visibilityText from '../utils/visibility-text';
@@ -98,12 +98,6 @@ const accountQueue = new PQueue({
   interval: 1000,
   intervalCap: 1,
 });
-function fetchAccount(id, masto, signal) {
-  return accountQueue.add(() => masto.v1.accounts.$select(id).fetch(), {
-    signal,
-  });
-}
-const memFetchAccount = pmem(fetchAccount);
 
 const isIOS =
   window.ontouchstart !== undefined &&
@@ -339,11 +333,12 @@ function Status({
 }) {
   const { _, t, i18n } = useLingui();
   const rtf = RTF(i18n.locale);
+  const saveTerminology = supportsVersion('mastodon', '>=5');
 
   if (ghost) {
     const { inReplyToAccountId } = ghost;
     const ghostAccount = inReplyToAccountId
-      ? states.accounts[inReplyToAccountId]
+      ? getCachedAccount(inReplyToAccountId, propInstance || api().instance)
       : null;
     return (
       <article
@@ -560,17 +555,19 @@ function Status({
   const [inReplyToAccount, setInReplyToAccount] = useState(inReplyToAccountRef);
   useEffect(() => {
     if (!withinContext && !inReplyToAccount && inReplyToAccountId) {
-      const account = states.accounts[inReplyToAccountId];
+      const account = getCachedAccount(inReplyToAccountId, instance);
       if (account) {
         setInReplyToAccount(account);
         return;
       }
 
       const abortController = new AbortController();
-      memFetchAccount(inReplyToAccountId, masto, abortController.signal)
+      accountQueue
+        .add(() => memFetchAccount(inReplyToAccountId, instance), {
+          signal: abortController.signal,
+        })
         .then((account) => {
           setInReplyToAccount(account);
-          states.accounts[account.id] = account;
         })
         .catch((e) => {});
 
@@ -578,7 +575,7 @@ function Status({
         abortController.abort();
       };
     }
-  }, [withinContext, inReplyToAccount, inReplyToAccountId]);
+  }, [withinContext, inReplyToAccount, inReplyToAccountId, instance]);
   const mentionSelf =
     (inReplyToAccountId && inReplyToAccountId === currentAccount) ||
     mentions?.find((mention) => mention.id === currentAccount);
@@ -982,13 +979,13 @@ function Status({
       if (!isSizeLarge && done) {
         showToast(
           bookmarked
-            ? SAVE_TERMINOLOGY
+            ? saveTerminology
               ? t({
                   message: `Removed @${username || acct}'s post from Saved`,
                   comment: '"Saved" is Saved Posts.',
                 })
               : t`Unbookmarked @${username || acct}'s post`
-            : SAVE_TERMINOLOGY
+            : saveTerminology
               ? t`Saved @${username || acct}'s post`
               : t`Bookmarked @${username || acct}'s post`,
         );
@@ -1320,14 +1317,14 @@ function Status({
                 <Icon icon="bookmark" />
                 <span>
                   {bookmarked
-                    ? SAVE_TERMINOLOGY
+                    ? saveTerminology
                       ? t({
                           message: 'Unsave',
                           context: 'saved post',
                           comment: 'Short for "Remove from Saved".',
                         })
                       : t`Unbookmark`
-                    : SAVE_TERMINOLOGY
+                    : saveTerminology
                       ? t({
                           message: 'Save',
                           context: 'saved post',
@@ -2294,7 +2291,7 @@ function Status({
                 icon="bookmark"
                 size="s"
                 alt={
-                  SAVE_TERMINOLOGY
+                  saveTerminology
                     ? t({
                         message: 'Saved',
                         comment: 'Post is saved to Saved Posts.',
@@ -3188,7 +3185,7 @@ function Status({
                     <StatusButton
                       checked={bookmarked}
                       title={
-                        SAVE_TERMINOLOGY
+                        saveTerminology
                           ? [
                               t({
                                 message: 'Save',
@@ -3202,7 +3199,7 @@ function Status({
                           : [t`Bookmark`, t`Unbookmark`]
                       }
                       alt={
-                        SAVE_TERMINOLOGY
+                        saveTerminology
                           ? [
                               t({
                                 message: 'Save',
@@ -3475,6 +3472,7 @@ const QuoteStatus = memo(({ quote, level = 0 }) => {
   return (
     <Parent id={q.instance + q.id} key={q.instance + q.id}>
       <Link
+        as="div"
         key={q.instance + q.id}
         to={`${q.instance ? `/${q.instance}` : ''}/s/${q.id}`}
         class={`status-card-link ${q.native ? 'quote-post-native' : ''}`}
@@ -3524,6 +3522,7 @@ const QuoteStatuses = memo(
 
     if (!uniqueQuotes?.length && fallbackQuote?.quotedStatus) {
       // Just render it
+      const { quotedStatus } = fallbackQuote;
       return (
         <div
           class="status-card-container"
@@ -3534,14 +3533,13 @@ const QuoteStatuses = memo(
           <QuoteStatus
             quote={{
               // Same structure as the one in saveStatus (utils/states)
-              id,
+              id: quotedStatus.id,
               instance,
               // url
               state: fallbackQuote.state,
-              // account
               native: true,
               // Inject whole quoteStatus instead of reading from states
-              quoteStatus: fallbackQuote.quotedStatus,
+              quoteStatus: quotedStatus,
             }}
           />
         </div>
@@ -3823,6 +3821,7 @@ function FilteredStatus({
             </header>
             <main tabIndex="-1">
               <Link
+                as="div"
                 ref={statusPeekRef}
                 class="status-link"
                 to={url}

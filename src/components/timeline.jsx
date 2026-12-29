@@ -4,6 +4,7 @@ import { memo } from 'preact/compat';
 import {
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -37,6 +38,7 @@ import MediaPost from './media-post';
 import NavMenu from './nav-menu';
 import Status from './status';
 import ThreadBadge from './thread-badge';
+import Tooltip from './tooltip';
 
 const scrollIntoViewOptions = {
   block: 'start',
@@ -246,6 +248,7 @@ function Timeline({
 }) {
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
+  const homeTooltipId = useId();
   const autoHideBars = snapStates.settings.autoHideBars;
   const [items, setItems] = useState([]);
   const [uiState, setUIState] = useState('start');
@@ -559,9 +562,18 @@ function Timeline({
                 {headerStart !== null && headerStart !== undefined ? (
                   headerStart
                 ) : (
-                  <Link to="/" class="button plain4 home-button">
-                    <Icon icon="home" size="l" alt={t`Home`} />
-                  </Link>
+                  <>
+                    <Link
+                      to="/"
+                      class="button plain4 home-button"
+                      aria-label={t`Home`}
+                      interestfor={homeTooltipId}
+                      aria-describedby={homeTooltipId}
+                    >
+                      <Icon icon="home" size="l" />
+                    </Link>
+                    <Tooltip id={homeTooltipId}>{t`Home`}</Tooltip>
+                  </>
                 )}
               </div>
               {title && (titleComponent ? titleComponent : <h1>{title}</h1>)}
@@ -792,6 +804,7 @@ export const TimelineItem = memo(
                         if (_pinned) useItemID = false;
                         return (
                           <Link
+                            as="div"
                             class="status-carousel-link timeline-item-alt"
                             to={url}
                           >
@@ -823,6 +836,7 @@ export const TimelineItem = memo(
                 return (
                   <li key={statusID}>
                     <Link
+                      as="div"
                       class="status-carousel-link timeline-item-alt"
                       to={url}
                     >
@@ -879,7 +893,7 @@ export const TimelineItem = memo(
               isStart ? 'start' : isEnd ? 'end' : 'middle'
             } ${_differentAuthor ? 'timeline-item-diff-author' : ''}`}
           >
-            <Link class="status-link timeline-item" to={url}>
+            <Link as="div" class="status-link timeline-item" to={url}>
               {showCompact ? (
                 <TimelineStatusCompact
                   status={item}
@@ -935,7 +949,7 @@ export const TimelineItem = memo(
 
     return (
       <li key={itemKey}>
-        <Link class="status-link timeline-item" to={url}>
+        <Link as="div" class="status-link timeline-item" to={url}>
           {useItemID ? (
             <Status
               statusID={statusID}
@@ -1039,6 +1053,17 @@ function StatusCarousel({ title, class: className, infoButton, children }) {
     };
   }, [render]);
 
+  const scrollByColumn = (direction) => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const step = Math.min(320, carousel.offsetWidth) * (isRTL() ? -1 : 1);
+    // At fractional zoom Firefox can snap a relative scroll back to the same item.
+    carousel.scrollTo({
+      left: carousel.scrollLeft + direction * step,
+      behavior: 'smooth',
+    });
+  };
+
   const scrollToItem = (index) => {
     visibleItemsRef.current[index]?.scrollIntoView({
       behavior: 'smooth',
@@ -1077,15 +1102,7 @@ function StatusCarousel({ title, class: className, infoButton, children }) {
             type="button"
             class="small light"
             // disabled={reachStart}
-            onClick={() => {
-              const left =
-                Math.min(320, carouselRef.current?.offsetWidth) *
-                (isRTL() ? 1 : -1);
-              carouselRef.current?.scrollBy({
-                left,
-                behavior: 'smooth',
-              });
-            }}
+            onClick={() => scrollByColumn(-1)}
           >
             <Icon icon="chevron-left" alt={t`Previous`} />
           </button>{' '}
@@ -1094,15 +1111,7 @@ function StatusCarousel({ title, class: className, infoButton, children }) {
             type="button"
             class="small light"
             // disabled={reachEnd}
-            onClick={() => {
-              const left =
-                Math.min(320, carouselRef.current?.offsetWidth) *
-                (isRTL() ? -1 : 1);
-              carouselRef.current?.scrollBy({
-                left,
-                behavior: 'smooth',
-              });
-            }}
+            onClick={() => scrollByColumn(1)}
           >
             <Icon icon="chevron-right" alt={t`Next`} />
           </button>

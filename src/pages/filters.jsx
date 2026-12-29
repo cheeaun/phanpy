@@ -13,14 +13,19 @@ import NavMenu from '../components/nav-menu';
 import RelativeTime from '../components/relative-time';
 import { api } from '../utils/api';
 import i18nDuration from '../utils/i18n-duration';
+import resolveValue from '../utils/resolve-value';
 import { getAPIVersions } from '../utils/store-utils';
+import { supportsVersion } from '../utils/supports';
 import useInterval from '../utils/useInterval';
 import useTitle from '../utils/useTitle';
 
 const FILTER_CONTEXT = ['home', 'public', 'notifications', 'thread', 'account'];
 const FILTER_CONTEXT_UNIMPLEMENTED = ['thread', 'account'];
 const FILTER_CONTEXT_LABELS = {
-  home: msg`Home and lists`,
+  home: () =>
+    supportsVersion('mastodon', '>=5')
+      ? msg`Home and custom feeds`
+      : msg`Home and lists`,
   notifications: msg`Notifications`,
   public: msg`Public timelines`,
   thread: msg`Conversations`,
@@ -485,7 +490,7 @@ function FiltersAddEdit({ filter, onClose }) {
                       defaultChecked={!!context ? context.includes(ctx) : true}
                       disabled={uiState === 'loading'}
                     />{' '}
-                    {_(FILTER_CONTEXT_LABELS[ctx])}
+                    {_(resolveValue(FILTER_CONTEXT_LABELS[ctx]))}
                     {FILTER_CONTEXT_UNIMPLEMENTED.includes(ctx) ? '*' : ''}
                   </label>{' '}
                 </div>
@@ -518,9 +523,7 @@ function FiltersAddEdit({ filter, onClose }) {
                   {editMode && <option></option>}
                   {EXPIRY_DURATIONS.map((v) => (
                     <option value={v}>
-                      {typeof EXPIRY_DURATIONS_LABELS[v] === 'function'
-                        ? EXPIRY_DURATIONS_LABELS[v]()
-                        : _(EXPIRY_DURATIONS_LABELS[v])}
+                      {_(resolveValue(EXPIRY_DURATIONS_LABELS[v]))}
                     </option>
                   ))}
                 </select>

@@ -48,6 +48,7 @@ export default function AnnualReport() {
               console.log('value', value);
               const totals = {};
               if (Array.isArray(value)) {
+                if (!value.length) return null;
                 value.forEach((item) => {
                   Object.entries(item).forEach(([k, v]) => {
                     if (typeof v === 'number') {

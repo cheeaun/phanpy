@@ -62,7 +62,9 @@ function ListAddEdit({ list, onClose }) {
             const formData = new FormData(e.target);
             const title = formData.get('title');
             const repliesPolicyValue = formData.get('replies_policy');
-            const exclusive = formData.get('exclusive') === 'on';
+            const exclusive = supportsExclusive
+              ? formData.get('exclusive') === 'on'
+              : undefined;
             console.log({
               title,
               repliesPolicy: repliesPolicyValue,

@@ -1137,6 +1137,7 @@ function Compose({
 
                     onClose();
                   }}
+                  title={t`Pop out`}
                 >
                   <Icon icon="popout" size="s" />{' '}
                   <span>
@@ -1148,6 +1149,7 @@ function Compose({
                 type="button"
                 class="plain4 min-button"
                 onClick={onMinimize}
+                title={t`Minimize`}
               >
                 <Icon icon="minimize" size="s" />{' '}
                 <span>
@@ -1163,6 +1165,7 @@ function Compose({
                     onClose();
                   }
                 }}
+                title={t`Close`}
               >
                 <Icon icon="x" alt={t`Close`} />
               </button>
@@ -1246,6 +1249,7 @@ function Compose({
                       },
                     });
                   }}
+                  title={t`Pop in`}
                 >
                   <Icon icon="popin" size="s" />{' '}
                   <span>
@@ -1832,8 +1836,9 @@ function Compose({
                         aria-label={t`Add`}
                         interestfor="compose-add-tooltip"
                         aria-describedby="compose-add-tooltip"
+                        title={t`Add`}
                       >
-                        <Icon icon="plus" />
+                        <Icon icon="plus" title={t`Add`} />
                       </button>
                     )}
                   >
@@ -1954,6 +1959,7 @@ function Compose({
                   interestfor="compose-cw-tooltip"
                   aria-describedby="compose-cw-tooltip"
                   onClick={onCWButtonClick}
+                  title={_(ADD_LABELS.sensitive)}
                 >
                   <Icon icon="alert" />
                 </button>
@@ -1970,6 +1976,7 @@ function Compose({
                       interestfor="compose-poll-tooltip"
                       aria-describedby="compose-poll-tooltip"
                       onClick={onPollButtonClick}
+                      title={_(ADD_LABELS.poll)}
                     >
                       <Icon icon="poll" />
                     </button>
@@ -2001,6 +2008,7 @@ function Compose({
                       targetElement: lastFocusedEmojiFieldRef,
                     });
                   }}
+                  title={_(ADD_LABELS.customEmoji)}
                 >
                   <Icon icon="emoji2" />
                 </button>
@@ -2019,6 +2027,7 @@ function Compose({
                       onClick={() => {
                         setShowGIFPicker(true);
                       }}
+                      title={_(ADD_LABELS.gif)}
                     >
                       <span class="icon icon-gif" />
                     </button>
@@ -2038,6 +2047,7 @@ function Compose({
                       interestfor="compose-schedule-tooltip"
                       aria-describedby="compose-schedule-tooltip"
                       onClick={onScheduledAtClick}
+                      title={_(ADD_LABELS.scheduledPost)}
                     >
                       <Icon icon="schedule" />
                     </button>
@@ -2061,6 +2071,7 @@ function Compose({
                 <label
                   ref={quoteControlRef}
                   class={`toolbar-button ${highlightQuoteApprovalPolicyField ? 'highlight' : ''}`}
+                  title="Quote settings"
                 >
                   <Icon icon="quote2" />
                   {currentQuoteApprovalPolicy === 'followers' && (

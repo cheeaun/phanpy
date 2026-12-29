@@ -88,7 +88,7 @@ msgstr ""
 #: src/components/account-info-mini.jsx:70
 #: src/components/account-info.jsx:810
 #: src/components/account-info.jsx:838
-#: src/components/compose.jsx:2159
+#: src/components/compose.jsx:2170
 #: src/pages/settings.jsx:389
 #: src/utils/visibility-text.jsx:7
 msgid "Followers"
@@ -298,7 +298,8 @@ msgstr "View post stats"
 #: src/components/collection-add-account.jsx:137
 #: src/components/collection-add-edit.jsx:42
 #: src/components/collection-manage-accounts.jsx:114
-#: src/components/compose.jsx:1167
+#: src/components/compose.jsx:1168
+#: src/components/compose.jsx:1170
 #: src/components/custom-emojis-modal.jsx:283
 #: src/components/drafts.jsx:57
 #: src/components/edit-profile-sheet.jsx:262
@@ -496,8 +497,10 @@ msgstr "Search accounts"
 #: src/components/collection-add-account.jsx:202
 #: src/components/compose-poll.jsx:82
 #: src/components/compose-poll.jsx:92
-#: src/components/compose.jsx:1832
-#: src/components/compose.jsx:1909
+#: src/components/compose.jsx:1836
+#: src/components/compose.jsx:1839
+#: src/components/compose.jsx:1841
+#: src/components/compose.jsx:1914
 #: src/components/mention-modal.jsx:221
 #: src/components/shortcuts-settings.jsx:758
 #: src/pages/list.jsx:428
@@ -550,7 +553,7 @@ msgid "Mark as sensitive"
 msgstr "Mark as sensitive"
 
 #: src/components/collection-add-edit.jsx:186
-#: src/components/compose.jsx:2147
+#: src/components/compose.jsx:2158
 #: src/pages/collection.jsx:690
 #: src/pages/settings.jsx:383
 #: src/utils/visibility-text.jsx:4
@@ -743,7 +746,7 @@ msgid "{0, plural, one {File {1} is not supported.} other {Files {2} are not sup
 msgstr "{0, plural, one {File {1} is not supported.} other {Files {2} are not supported.}}"
 
 #: src/components/compose.jsx:315
-#: src/components/compose.jsx:2301
+#: src/components/compose.jsx:2312
 #: src/components/file-picker-input.jsx:56
 msgid "{maxMediaAttachments, plural, one {You can only attach up to 1 file.} other {You can only attach up to # files.}}"
 msgstr ""
@@ -752,71 +755,74 @@ msgstr ""
 msgid "You have unsaved changes. Discard this post?"
 msgstr "You have unsaved changes. Discard this post?"
 
-#: src/components/compose.jsx:1143
+#: src/components/compose.jsx:1140
+#: src/components/compose.jsx:1144
 msgid "Pop out"
 msgstr "Pop out"
 
-#: src/components/compose.jsx:1154
+#: src/components/compose.jsx:1152
+#: src/components/compose.jsx:1156
 msgid "Minimize"
 msgstr "Minimize"
 
-#: src/components/compose.jsx:1192
+#: src/components/compose.jsx:1195
 msgid "Looks like you closed the parent window."
 msgstr "Looks like you closed the parent window."
 
-#: src/components/compose.jsx:1199
+#: src/components/compose.jsx:1202
 msgid "Looks like you already have a compose field open in the parent window and currently publishing. Please wait for it to be done and try again later."
 msgstr "Looks like you already have a compose field open in the parent window and currently publishing. Please wait for it to be done and try again later."
 
-#: src/components/compose.jsx:1204
+#: src/components/compose.jsx:1207
 msgid "Looks like you already have a compose field open in the parent window. Popping in this window will discard the changes you made in the parent window. Continue?"
 msgstr "Looks like you already have a compose field open in the parent window. Popping in this window will discard the changes you made in the parent window. Continue?"
 
 #: src/components/compose.jsx:1252
+#: src/components/compose.jsx:1256
 msgid "Pop in"
 msgstr "Pop in"
 
 #. placeholder {0}: replyToStatus.account.acct ? punycode.toUnicode(replyToStatus.account.acct) : replyToStatus.account.username
 #. placeholder {1}: rtf.format(-replyToStatusMonthsAgo, 'month')
-#: src/components/compose.jsx:1264
+#: src/components/compose.jsx:1268
 msgid "Replying to @{0}’s post (<0>{1}</0>)"
 msgstr ""
 
 #. placeholder {0}: replyToStatus.account.acct ? punycode.toUnicode(replyToStatus.account.acct) : replyToStatus.account.username
-#: src/components/compose.jsx:1276
+#: src/components/compose.jsx:1280
 msgid "Replying to @{0}’s post"
 msgstr ""
 
-#: src/components/compose.jsx:1291
+#: src/components/compose.jsx:1295
 msgid "Editing source post"
 msgstr ""
 
-#: src/components/compose.jsx:1359
+#: src/components/compose.jsx:1363
 msgid "Poll must have at least 2 options"
 msgstr "Poll must have at least 2 options"
 
-#: src/components/compose.jsx:1363
+#: src/components/compose.jsx:1367
 msgid "Some poll choices are empty"
 msgstr "Some poll choices are empty"
 
-#: src/components/compose.jsx:1376
+#: src/components/compose.jsx:1380
 msgid "Some media have no descriptions. Continue?"
 msgstr "Some media have no descriptions. Continue?"
 
-#: src/components/compose.jsx:1433
+#: src/components/compose.jsx:1437
 msgid "Attachment #{i} failed"
 msgstr "Attachment #{i} failed"
 
-#: src/components/compose.jsx:1562
+#: src/components/compose.jsx:1566
 #: src/components/status.jsx:2615
 #: src/components/timeline.jsx:1186
 msgid "Content warning"
 msgstr ""
 
-#: src/components/compose.jsx:1589
-#: src/components/compose.jsx:1599
-#: src/components/compose.jsx:1739
-#: src/components/compose.jsx:1750
+#: src/components/compose.jsx:1593
+#: src/components/compose.jsx:1603
+#: src/components/compose.jsx:1743
+#: src/components/compose.jsx:1754
 #: src/components/edit-profile-sheet.jsx:692
 #: src/components/import-accounts-selection.jsx:175
 #: src/components/open-link-sheet.jsx:74
@@ -825,86 +831,86 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/components/compose.jsx:1606
+#: src/components/compose.jsx:1610
 msgid "Post your reply"
 msgstr "Post your reply"
 
-#: src/components/compose.jsx:1608
+#: src/components/compose.jsx:1612
 msgid "Edit your post"
 msgstr "Edit your post"
 
-#: src/components/compose.jsx:1610
+#: src/components/compose.jsx:1614
 msgid "Ask a question"
 msgstr "Ask a question"
 
-#: src/components/compose.jsx:1611
+#: src/components/compose.jsx:1615
 msgid "What are you doing?"
 msgstr "What are you doing?"
 
-#: src/components/compose.jsx:1684
+#: src/components/compose.jsx:1688
 msgid "Mark media as sensitive"
 msgstr ""
 
-#: src/components/compose.jsx:1724
+#: src/components/compose.jsx:1728
 msgid "Posting on <0/>"
 msgstr "Posting on <0/>"
 
-#: src/components/compose.jsx:2080
-#: src/components/compose.jsx:2094
+#: src/components/compose.jsx:2091
+#: src/components/compose.jsx:2105
 #: src/components/status.jsx:1660
 #: src/pages/settings.jsx:396
 msgid "Quote settings"
 msgstr "Quote settings"
 
-#: src/components/compose.jsx:2083
+#: src/components/compose.jsx:2094
 #: src/components/quote-settings-sheet.jsx:82
 #: src/components/status.jsx:298
 #: src/pages/settings.jsx:431
 msgid "Anyone can quote"
 msgstr "Anyone can quote"
 
-#: src/components/compose.jsx:2086
+#: src/components/compose.jsx:2097
 #: src/components/quote-settings-sheet.jsx:85
 #: src/components/status.jsx:299
 #: src/pages/settings.jsx:434
 msgid "Your followers can quote"
 msgstr "Your followers can quote"
 
-#: src/components/compose.jsx:2089
+#: src/components/compose.jsx:2100
 #: src/components/quote-settings-sheet.jsx:88
 #: src/components/status.jsx:300
 #: src/pages/settings.jsx:437
 msgid "Only you can quote"
 msgstr "Only you can quote"
 
-#: src/components/compose.jsx:2124
+#: src/components/compose.jsx:2135
 msgid "Quotes can't be embedded in private mentions."
 msgstr "Quotes can't be embedded in private mentions."
 
-#: src/components/compose.jsx:2152
+#: src/components/compose.jsx:2163
 #: src/components/nav-menu.jsx:377
 #: src/components/shortcuts-settings.jsx:180
 #: src/utils/visibility-text.jsx:5
 msgid "Local"
 msgstr ""
 
-#: src/components/compose.jsx:2156
+#: src/components/compose.jsx:2167
 #: src/pages/settings.jsx:386
 #: src/utils/visibility-text.jsx:6
 msgid "Quiet public"
 msgstr "Quiet public"
 
-#: src/components/compose.jsx:2162
+#: src/components/compose.jsx:2173
 #: src/components/status.jsx:2494
 #: src/utils/visibility-text.jsx:8
 msgid "Private mention"
 msgstr ""
 
-#: src/components/compose.jsx:2226
+#: src/components/compose.jsx:2237
 msgid "Schedule"
 msgstr "Schedule"
 
-#: src/components/compose.jsx:2228
+#: src/components/compose.jsx:2239
 #: src/components/keyboard-shortcuts-help.jsx:167
 #: src/components/status.jsx:1123
 #: src/components/status.jsx:1172
@@ -915,20 +921,20 @@ msgstr "Schedule"
 msgid "Reply"
 msgstr ""
 
-#: src/components/compose.jsx:2230
+#: src/components/compose.jsx:2241
 msgid "Update"
 msgstr "Update"
 
-#: src/components/compose.jsx:2231
+#: src/components/compose.jsx:2242
 msgctxt "Submit button in composer"
 msgid "Post"
 msgstr "Post"
 
-#: src/components/compose.jsx:2313
+#: src/components/compose.jsx:2324
 msgid "Downloading GIF…"
 msgstr "Downloading GIF…"
 
-#: src/components/compose.jsx:2337
+#: src/components/compose.jsx:2348
 msgid "Failed to download GIF"
 msgstr "Failed to download GIF"
 

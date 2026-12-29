@@ -263,6 +263,14 @@
 .notification .status-link > * {
   pointer-events: none;
 }
+.notification
+  .status-link
+  :is(.content a[href], a.card[href]):not(
+    .status-card *,
+    .has-spoiler:not(.show-spoiler):has(> .spoiler-button) *
+  ) {
+  pointer-events: auto;
+}
 
 .notification-content {
   flex-grow: 1;

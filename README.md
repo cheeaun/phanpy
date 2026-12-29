@@ -483,7 +483,7 @@ All design files are in the [`design`](design/) folder.
         <br /><sub><b><code title="Russian">ru</code></b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/databio"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/3711/medium/c97239bb54623a50eb43cc6b801bb156.jpg" />
+        <a href="https://crowdin.com/profile/databio"><img alt="logo" style="width: 50px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/3711/medium/1a3b9b4a4e510fe6d94e42b5ee1ea9f9.jpg" />
           <br />
           <sub><b>databio</b></sub></a>
         <br />

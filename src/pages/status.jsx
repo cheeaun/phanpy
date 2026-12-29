@@ -1347,7 +1347,11 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
 
   const prevLocationIsStatusPage = useMemo(() => {
     // Navigation API
-    if ('navigation' in window && navigation?.entries) {
+    if (
+      'navigation' in window &&
+      navigation.entries &&
+      navigation.currentEntry
+    ) {
       const prevEntry = navigation.entries()[navigation.currentEntry.index - 1];
       if (prevEntry?.url) {
         return STATUS_URL_REGEX.test(prevEntry.url);

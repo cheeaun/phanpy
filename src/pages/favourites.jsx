@@ -3,6 +3,7 @@ import { useRef } from 'preact/hooks';
 
 import Timeline from '../components/timeline';
 import { api } from '../utils/api';
+import retryableValues from '../utils/retryable-values';
 import { saveStatus } from '../utils/states';
 import useTitle from '../utils/useTitle';
 
@@ -15,9 +16,9 @@ function Favourites() {
   const favouritesIterator = useRef();
   async function fetchFavourites(firstLoad) {
     if (firstLoad || !favouritesIterator.current) {
-      favouritesIterator.current = masto.v1.favourites
-        .list({ limit: LIMIT })
-        .values();
+      favouritesIterator.current = retryableValues(
+        masto.v1.favourites.list({ limit: LIMIT }),
+      );
     }
     const results = await favouritesIterator.current.next();
     results.value?.forEach((item) => {

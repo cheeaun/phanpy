@@ -21,6 +21,7 @@ import { oklab2rgb, rgb2oklab } from '../utils/color-utils';
 import { filteredItems } from '../utils/filters';
 import getDomain from '../utils/get-domain';
 import pmem from '../utils/pmem';
+import retryableValues from '../utils/retryable-values';
 import shortenNumber from '../utils/shorten-number';
 import states, { saveStatus } from '../utils/states';
 import supports from '../utils/supports';
@@ -49,21 +50,21 @@ const fetchHashtags = pmem(
 
 function fetchTrendsStatuses(masto) {
   if (supports('@pixelfed/trending')) {
-    return masto.pixelfed.v2.discover.posts.trending
-      .list({
+    return retryableValues(
+      masto.pixelfed.v2.discover.posts.trending.list({
         range: 'daily',
-      })
-      .values();
+      }),
+    );
   }
-  return masto.v1.trends.statuses
-    .list({
+  return retryableValues(
+    masto.v1.trends.statuses.list({
       limit: LIMIT,
-    })
-    .values();
+    }),
+  );
 }
 
 function fetchLinkList(masto, params) {
-  return masto.v1.timelines.link.list(params).values();
+  return retryableValues(masto.v1.timelines.link.list(params));
 }
 
 function Trending({ columnMode, ...props }) {

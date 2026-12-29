@@ -264,6 +264,7 @@ function Timeline({
 
   const allowGrouping = view !== 'media';
   const loadItemsTS = useRef(0); // Ensures only one loadItems at a time
+  const firstLoadFailed = useRef(false); // If true, 'Try again' replaces the items
   const loadItems = useDebouncedCallback(
     (firstLoad) => {
       setShowNew(false);
@@ -318,6 +319,7 @@ function Timeline({
           __BENCHMARK.end(`timeline-${id}-load`);
         } catch (e) {
           console.error(e);
+          firstLoadFailed.current = !!firstLoad;
           setUIState('error');
           if (firstLoad && !items.length && errorText) {
             showToast(errorText);
@@ -688,7 +690,12 @@ function Timeline({
               {errorText}
               <br />
               <br />
-              <button type="button" onClick={() => loadItems(!items.length)}>
+              <button
+                type="button"
+                onClick={() =>
+                  loadItems(!items.length || firstLoadFailed.current)
+                }
+              >
                 <Trans comment="Infinitive form">Try again</Trans>
               </button>
             </p>

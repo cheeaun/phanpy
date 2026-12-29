@@ -20,6 +20,7 @@ import Tooltip from '../components/tooltip';
 import { api } from '../utils/api';
 import { filteredItems } from '../utils/filters';
 import { getList, getLists } from '../utils/lists';
+import retryableValues from '../utils/retryable-values';
 import states, { saveStatus } from '../utils/states';
 import { supportsVersion } from '../utils/supports';
 import useTitle from '../utils/useTitle';
@@ -40,12 +41,11 @@ function List(props) {
   const listIterator = useRef();
   async function fetchList(firstLoad) {
     if (firstLoad || !listIterator.current) {
-      listIterator.current = masto.v1.timelines.list
-        .$select(id)
-        .list({
+      listIterator.current = retryableValues(
+        masto.v1.timelines.list.$select(id).list({
           limit: LIMIT,
-        })
-        .values();
+        }),
+      );
     }
     const results = await listIterator.current.next();
     let { value } = results;

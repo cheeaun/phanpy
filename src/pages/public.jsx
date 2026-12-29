@@ -9,6 +9,7 @@ import Menu2 from '../components/menu2';
 import Timeline from '../components/timeline';
 import { api } from '../utils/api';
 import { filteredItems } from '../utils/filters';
+import retryableValues from '../utils/retryable-values';
 import states, { saveStatus } from '../utils/states';
 import store from '../utils/store';
 import supports from '../utils/supports';
@@ -65,7 +66,9 @@ function Public({ local, columnMode, ...props }) {
       if (!isLocal && supports('@pixelfed/global-feed')) {
         opts.remote = true;
       }
-      publicIterator.current = masto.v1.timelines.public.list(opts).values();
+      publicIterator.current = retryableValues(
+        masto.v1.timelines.public.list(opts),
+      );
     }
     const results = await publicIterator.current.next();
     let { value } = results;

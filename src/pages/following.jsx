@@ -5,6 +5,7 @@ import { useSnapshot } from 'valtio';
 import Timeline from '../components/timeline';
 import { api } from '../utils/api';
 import { filteredItems } from '../utils/filters';
+import retryableValues from '../utils/retryable-values';
 import states, { getStatus, saveStatus } from '../utils/states';
 import supports from '../utils/supports';
 import {
@@ -51,7 +52,7 @@ function Following({ title, path, id, ...props }) {
     if (firstLoad || !homeIterator.current) {
       __BENCHMARK.start('fetch-home-first');
       homeIterable.current = masto.v1.timelines.home.list({ limit: LIMIT });
-      homeIterator.current = homeIterable.current.values();
+      homeIterator.current = retryableValues(homeIterable.current);
     }
     if (supportsPixelfed && homeIterable.current?.params) {
       if (typeof homeIterable.current.params === 'string') {

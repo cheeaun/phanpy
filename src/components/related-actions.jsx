@@ -506,7 +506,9 @@ function RelatedActions({
                       setShowAddRemoveLists(true);
                     }}
                   >
-                    <Icon icon="list" />
+                    <Icon
+                      icon={customFeedsTerminology ? 'square-list' : 'list'}
+                    />
                     {lists.length ? (
                       <>
                         <small class="menu-grow">

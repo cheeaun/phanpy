@@ -3,6 +3,7 @@ import prettify from 'html-prettify';
 import punycode from 'punycode/';
 
 import emojifyText from '../utils/emojify-text';
+import escapeHTML from '../utils/escape-html';
 import showToast from '../utils/show-toast';
 import states, { statusKey } from '../utils/states';
 
@@ -66,7 +67,7 @@ function generateHTMLCode(post, instance, level = 0) {
           .map(
             (option) => `
               <li>
-                ${option.title}
+                ${escapeHTML(option.title)}
                 ${option.votesCount >= 0 ? ` (${option.votesCount})` : ''}
               </li>
             `,
@@ -118,22 +119,22 @@ function generateHTMLCode(post, instance, level = 0) {
 
             let mediaHTML = '';
             if (isImage) {
-              mediaHTML = `<img src="${mediaURL}" width="${width}" height="${height}" alt="${description}" loading="lazy" />`;
+              mediaHTML = `<img src="${escapeHTML(mediaURL)}" width="${width}" height="${height}" alt="${escapeHTML(description)}" loading="lazy" />`;
             } else if (isVideo) {
               mediaHTML = `
-                <video src="${sourceMediaURL}" width="${width}" height="${height}" controls preload="auto" poster="${previewMediaURL}" loading="lazy"></video>
-                ${description ? `<figcaption>${description}</figcaption>` : ''}
+                <video src="${escapeHTML(sourceMediaURL)}" width="${width}" height="${height}" controls preload="auto" poster="${escapeHTML(previewMediaURL)}" loading="lazy"></video>
+                ${description ? `<figcaption>${escapeHTML(description)}</figcaption>` : ''}
               `;
             } else if (isAudio) {
               mediaHTML = `
-                <audio src="${sourceMediaURL}" controls preload="auto"></audio>
-                ${description ? `<figcaption>${description}</figcaption>` : ''}
+                <audio src="${escapeHTML(sourceMediaURL)}" controls preload="auto"></audio>
+                ${description ? `<figcaption>${escapeHTML(description)}</figcaption>` : ''}
               `;
             } else {
               mediaHTML = `
-                <a href="${sourceMediaURL}">📄 ${
-                  description || sourceMediaURL
-                }</a>
+                <a href="${escapeHTML(sourceMediaURL)}">📄 ${escapeHTML(
+                  description || sourceMediaURL,
+                )}</a>
               `;
             }
 
@@ -143,12 +144,12 @@ function generateHTMLCode(post, instance, level = 0) {
       : '');
 
   const htmlCode = `
-    <blockquote lang="${language}" cite="${url}" data-source="fediverse">
+    <blockquote lang="${escapeHTML(language)}" cite="${escapeHTML(url)}" data-source="fediverse">
       ${
         spoilerText
           ? `
             <details>
-              <summary>${spoilerText}</summary>
+              <summary>${escapeHTML(spoilerText)}</summary>
               ${contentHTML}
             </details>
           `
@@ -156,9 +157,9 @@ function generateHTMLCode(post, instance, level = 0) {
       }
       <footer>
         — ${emojifyText(
-          displayName,
+          escapeHTML(displayName),
           accountEmojis,
-        )} (@${punycode.toUnicode(acct)}) ${!!createdAt ? `<a href="${url}"><time datetime="${createdAtDate.toISOString()}">${createdAtDate.toLocaleString()}</time></a>` : ''}
+        )} (@${escapeHTML(punycode.toUnicode(acct))}) ${!!createdAt ? `<a href="${escapeHTML(url)}"><time datetime="${createdAtDate.toISOString()}">${createdAtDate.toLocaleString()}</time></a>` : ''}
       </footer>
     </blockquote>
   `;

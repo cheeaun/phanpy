@@ -69,6 +69,7 @@ import {
 import { getAccessToken } from './utils/auth';
 import { AuthProvider, useAuth } from './utils/auth-context';
 import focusDeck from './utils/focus-deck';
+import initInertBackground from './utils/inert-background';
 import { initSubscription } from './utils/push-notifications';
 import states, { hideAllModals, initStates, statusKey } from './utils/states';
 import store from './utils/store';
@@ -572,6 +573,7 @@ function App() {
   // }, [location.pathname]);
 
   useEffect(focusDeck, [location, isLoggedIn]);
+  useEffect(initInertBackground, []);
 
   useEffect(() => {
     if (!isLoggedIn) return;

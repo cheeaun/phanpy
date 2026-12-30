@@ -21,10 +21,10 @@ Generated from the list in [README.md](README.md#community-deployments); commit 
 | [phanpy.mstdn.mx](https://phanpy.mstdn.mx/) | `2026.11.30` `d173716` | ✅ current |
 | [phanpy.social.tchncs.de](https://phanpy.social.tchncs.de) | `2026.11.30` `d173716` | ✅ current |
 | [phanpy.blablalinux.be](https://phanpy.blablalinux.be) | `2026.11.30` `d173716` | ✅ current |
-| [phanpy.app](https://phanpy.app) | `2026.10.21` `27aa49e1` | 🕰️ outdated |
 | [phanpy.fulda.social](https://phanpy.fulda.social) | `2026.10.09` `febb38d` | 🕰️ outdated |
 | [phanpy.tilde.zone](https://phanpy.tilde.zone) | `2026.02.25` `045aa02b` | 🕰️ outdated |
 | [phanpy.bauxite.tech](https://phanpy.bauxite.tech) | `2026.02.24` `48b2cf7` | 🕰️ outdated |
+| [phanpy.app](https://phanpy.app) | `2026.12.22` `c257fe55` | 🧪 dev |
 | [halo.mookiesplace.com](https://halo.mookiesplace.com) | `2026.12.03` `261e68bf` | 🧪 dev |
 | [phanpy.mastodon.world](https://phanpy.mastodon.world) | `2026.12.02` `a5997ac3` | 🧪 dev |
 | [phanpy.gotosocial.social](https://phanpy.gotosocial.social/) | `2024.12.29` `a56f681` | 🍴 fork |

@@ -4,6 +4,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -36,6 +37,7 @@ import {
   useKHotkeys,
   useOHotkeys,
 } from './timeline';
+import Tooltip from './tooltip';
 
 // Batch size (Mastodon API limit is around 20-40)
 const BATCH_SIZE = 20;
@@ -100,6 +102,7 @@ function Timeline2({
 }) {
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
+  const homeTooltipId = useId();
   const autoHideBars = snapStates.settings.autoHideBars;
   const { masto } = api({ instance });
 
@@ -616,9 +619,18 @@ function Timeline2({
                 {headerStart !== null && headerStart !== undefined ? (
                   headerStart
                 ) : (
-                  <Link to="/" class="button plain4 home-button">
-                    <Icon icon="home" size="l" alt={t`Home`} />
-                  </Link>
+                  <>
+                    <Link
+                      to="/"
+                      class="button plain4 home-button"
+                      aria-label={t`Home`}
+                      interestfor={homeTooltipId}
+                      aria-describedby={homeTooltipId}
+                    >
+                      <Icon icon="home" size="l" />
+                    </Link>
+                    <Tooltip id={homeTooltipId}>{t`Home`}</Tooltip>
+                  </>
                 )}
               </div>
               {title && (titleComponent ? titleComponent : <h1>{title}</h1>)}

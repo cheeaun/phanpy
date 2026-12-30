@@ -18,7 +18,14 @@ const Link = forwardRef((props, ref) => {
   } catch (e) {}
   let hash = (location.hash || '').replace(/^#/, '').trim();
   if (hash === '') hash = '/';
-  const { to, ...restProps } = props;
+  const {
+    to,
+    as: Component = 'a',
+    onClick,
+    onKeyDown,
+    onAuxClick,
+    ...restProps
+  } = props;
 
   // Handle encodeURIComponent of searchParams values
   if (!!hash && hash !== '/' && hash.includes('?')) {
@@ -32,20 +39,62 @@ const Link = forwardRef((props, ref) => {
   }
 
   const isActive = hash === to || decodeURIComponent(hash) === to;
+  const isAnchor = Component === 'a';
+  const href = `#${to}`;
+  const interactiveSelector =
+    'a, button, input, select, textarea, label, summary, video, audio, [role="button"], [role="link"]';
+
+  const handleClick = (e) => {
+    if (isAnchor) {
+      if (e.currentTarget?.parentNode?.closest('a')) {
+        // If this <a> is nested inside another <a>
+        e.stopPropagation();
+      }
+      if (routerLocation) states.prevLocation = routerLocation;
+      onClick?.(e);
+      return;
+    }
+    const interactive = e.target?.closest?.(interactiveSelector);
+    if (interactive && interactive !== e.currentTarget) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      e.preventDefault();
+      window.open(new URL(href, location.href).href, '_blank', 'noopener');
+      return;
+    }
+    if (routerLocation) states.prevLocation = routerLocation;
+    onClick?.(e);
+    if (e.defaultPrevented) return;
+    e.preventDefault();
+    location.hash = to;
+  };
+
+  const handleKeyDown = (e) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented) return;
+    if (e.target === e.currentTarget && e.key === 'Enter') {
+      e.preventDefault();
+      e.currentTarget.click();
+    }
+  };
+
+  const handleAuxClick = (e) => {
+    onAuxClick?.(e);
+    if (e.defaultPrevented || e.button !== 1) return;
+    const interactive = e.target?.closest?.(interactiveSelector);
+    if (interactive && interactive !== e.currentTarget) return;
+    e.preventDefault();
+    window.open(new URL(href, location.href).href, '_blank', 'noopener');
+  };
+
   return (
-    <a
+    <Component
       ref={ref}
-      href={`#${to}`}
+      {...(isAnchor ? { href } : { role: 'link', tabIndex: 0 })}
       {...restProps}
       class={`${props.class || ''} ${isActive ? 'is-active' : ''}`}
-      onClick={(e) => {
-        if (e.currentTarget?.parentNode?.closest('a')) {
-          // If this <a> is nested inside another <a>
-          e.stopPropagation();
-        }
-        if (routerLocation) states.prevLocation = routerLocation;
-        props.onClick?.(e);
-      }}
+      onClick={handleClick}
+      onKeyDown={isAnchor ? onKeyDown : handleKeyDown}
+      onAuxClick={isAnchor ? onAuxClick : handleAuxClick}
     />
   );
 });

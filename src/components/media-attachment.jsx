@@ -15,6 +15,7 @@ import supports from '../utils/supports';
 import Icon from './icon';
 import Menu2 from './menu2';
 import Modal from './modal';
+import Tooltip from './tooltip';
 
 const { PHANPY_IMG_ALT_API_URL: IMG_ALT_API_URL } = import.meta.env;
 
@@ -379,27 +380,38 @@ function MediaAttachment({
             type="button"
             class="plain close-button"
             disabled={disabled}
+            aria-label={t`Remove`}
+            interestfor={`media-remove-${id}-tooltip`}
+            aria-describedby={`media-remove-${id}-tooltip`}
             onClick={onRemove}
           >
-            <Icon icon="x" alt={t`Remove`} />
+            <Icon icon="x" />
           </button>
+          <Tooltip id={`media-remove-${id}-tooltip`}>{t`Remove`}</Tooltip>
           {!!maxError && (
-            <button
-              type="button"
-              class="media-error"
-              title={maxErrorText(maxError)}
-              onClick={() => {
-                if (maxErrorToast.current) {
-                  maxErrorToast.current.hideToast();
-                }
-                maxErrorToast.current = showToast({
-                  text: maxErrorText(maxError),
-                  duration: 10_000,
-                });
-              }}
-            >
-              <Icon icon="alert" alt={t`Error`} />
-            </button>
+            <>
+              <button
+                type="button"
+                class="media-error"
+                aria-label={maxErrorText(maxError)}
+                interestfor={`media-error-${id}-tooltip`}
+                aria-describedby={`media-error-${id}-tooltip`}
+                onClick={() => {
+                  if (maxErrorToast.current) {
+                    maxErrorToast.current.hideToast();
+                  }
+                  maxErrorToast.current = showToast({
+                    text: maxErrorText(maxError),
+                    duration: 10_000,
+                  });
+                }}
+              >
+                <Icon icon="alert" />
+              </button>
+              <Tooltip id={`media-error-${id}-tooltip`}>
+                {maxErrorText(maxError)}
+              </Tooltip>
+            </>
           )}
         </div>
       </div>

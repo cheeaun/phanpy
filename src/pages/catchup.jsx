@@ -1914,7 +1914,7 @@ const PostLine = memo(
               url={reblog.account.avatarStatic || reblog.account.avatar}
               squircle={reblog.account.bot}
             /> */}
-              <NameText account={reblog.account} showAvatar />
+              <NameText account={reblog.account} showAvatar as="button" />
             </span>
           ) : hasQuote(quote) ? (
             <span class="post-quote-avatar">
@@ -1926,10 +1926,11 @@ const PostLine = memo(
               <NameText
                 account={quote.quotedStatus?.account || quote.account}
                 showAvatar
+                as="button"
               />
             </span>
           ) : (
-            <NameText account={account} showAvatar />
+            <NameText account={account} showAvatar as="button" />
           )}
         </span>
         <PostPeek post={reblog || post} filterInfo={filterInfo} />

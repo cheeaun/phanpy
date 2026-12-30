@@ -946,7 +946,7 @@ function Settings({ onClose }) {
                   </button>
                 )}
                 <Link to="/yip" onClick={onClose} class="button light">
-                  Year in Posts
+                  <Trans>Year in Posts</Trans>
                 </Link>
                 <button-install>
                   <button type="button" class="light">

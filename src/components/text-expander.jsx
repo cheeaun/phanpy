@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import { api } from '../utils/api';
 import getCustomEmojis from '../utils/custom-emojis';
 import emojifyText from '../utils/emojify-text';
+import escapeHTML from '../utils/escape-html';
 import getDomain from '../utils/get-domain';
 import isRTL from '../utils/is-rtl';
 import shortenNumber from '../utils/shorten-number';
@@ -30,12 +31,6 @@ const observer = new IntersectionObserver((entries) => {
   });
 });
 observer.observe(menu);
-
-function encodeHTML(str) {
-  return str.replace(/[&<>"']/g, function (char) {
-    return '&#' + char.charCodeAt(0) + ';';
-  });
-}
 
 function TextExpander({ onTrigger = null, ...props }, ref) {
   const { t } = useLingui();
@@ -95,15 +90,15 @@ function TextExpander({ onTrigger = null, ...props }, ref) {
         results?.forEach(({ item: emoji }) => {
           const { shortcode, url } = emoji;
           html += `
-            <li role="option" data-value="${encodeHTML(shortcode)}">
-              <img src="${encodeHTML(
+            <li role="option" data-value="${escapeHTML(shortcode)}">
+              <img src="${escapeHTML(
                 url,
               )}" width="16" height="16" alt="" loading="lazy" />
-              ${encodeHTML(shortcode)}
+              ${escapeHTML(shortcode)}
             </li>`;
         });
         if (showMore) {
-          html += `<li role="option" data-value="" data-more="${text}">${'More…'}</li>`;
+          html += `<li role="option" data-value="" data-more="${escapeHTML(text)}">${'More…'}</li>`;
         }
         menu.innerHTML = html;
 
@@ -162,30 +157,33 @@ function TextExpander({ onTrigger = null, ...props }, ref) {
                   roles,
                   url,
                 } = result;
-                const displayNameWithEmoji = emojifyText(displayName, emojis);
+                const displayNameWithEmoji = emojifyText(
+                  escapeHTML(displayName),
+                  emojis,
+                );
                 const accountInstance = getDomain(url);
 
                 if (acct) {
                   html += `
-                    <li role="option" data-value="${encodeHTML(acct)}">
+                    <li role="option" data-value="${escapeHTML(acct)}">
                       <span class="avatar">
-                        <img src="${encodeHTML(
+                        <img src="${escapeHTML(
                           avatarStatic,
                         )}" width="16" height="16" alt="" loading="lazy" />
                       </span>
                       <span>
-                        <b>${displayNameWithEmoji || username}</b>
-                        <br><span class="bidi-isolate">@${encodeHTML(
+                        <b>${displayNameWithEmoji || escapeHTML(username)}</b>
+                        <br><span class="bidi-isolate">@${escapeHTML(
                           acct,
                         )}</span>
                         ${
                           roles?.map(
                             (role) => ` <span class="tag collapsed">
-                            ${role.name}
+                            ${escapeHTML(role.name)}
                             ${
                               !!accountInstance &&
                               `<span class="more-insignificant">
-                                ${accountInstance}
+                                ${escapeHTML(accountInstance)}
                               </span>`
                             }
                           </span>`,
@@ -200,8 +198,8 @@ function TextExpander({ onTrigger = null, ...props }, ref) {
                     0,
                   );
                   html += `
-                    <li role="option" data-value="${encodeHTML(name)}">
-                      <span class="grow">#<b>${encodeHTML(name)}</b></span>
+                    <li role="option" data-value="${escapeHTML(name)}">
+                      <span class="grow">#<b>${escapeHTML(name)}</b></span>
                       ${
                         total
                           ? `<span class="count">${shortenNumber(total)}</span>`
@@ -212,7 +210,7 @@ function TextExpander({ onTrigger = null, ...props }, ref) {
                 }
               });
               if (type === 'accounts') {
-                html += `<li role="option" data-value="" data-more="${text}">${t`More…`}</li>`;
+                html += `<li role="option" data-value="" data-more="${escapeHTML(text)}">${t`More…`}</li>`;
               }
               menu.innerHTML = html;
               resolve({

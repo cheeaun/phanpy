@@ -12,6 +12,7 @@ import testVideoURL from '../assets/sandbox/big-buck-bunny.webm';
 import Status from '../components/status';
 import { api, getPreferences } from '../utils/api';
 import FilterContext from '../utils/filter-context';
+import { cacheAccount } from '../utils/resolve-account';
 import states, { statusKey } from '../utils/states';
 import store from '../utils/store';
 import useTitle from '../utils/useTitle';
@@ -263,20 +264,32 @@ console.log(foo);</code></pre>`;
       {
         id: '1',
         username: 'cheeaun',
+        name: 'Chee Aun :blobcat:',
+        emojis: [
+          {
+            shortcode: 'blobcat',
+            url: 'https://picsum.photos/seed/blobcat/32',
+          },
+        ],
+        avatar: 'https://picsum.photos/seed/cheeaun/100',
         url: 'https://example.social/@cheeaun',
         acct: 'cheeaun',
       },
       {
         id: '2',
         username: 'test',
+        name: 'Test User With A Really Really Long Display Name That Keeps Going And Going',
+        avatar: 'https://picsum.photos/seed/test/100',
         url: 'https://example.social/@test',
         acct: 'test',
       },
       {
         id: '3',
         username: 'another_user',
+        name: 'Another User',
+        avatar: 'https://picsum.photos/seed/another/100',
         url: 'https://example.social/@another_user',
-        acct: 'another_user',
+        acct: 'another_user@example.social',
       },
     ];
   }
@@ -1049,8 +1062,7 @@ export default function Sandbox() {
     }
   };
 
-  // Pre-populate states.accounts with collection account data
-  // This must happen synchronously during render so CollectionCard can read them
+  // Seed the collection cards with account data instead of fetching it
   if (toggleState.showCollectionCard) {
     const cardsCount = Math.min(
       6,
@@ -1061,44 +1073,22 @@ export default function Sandbox() {
       parseInt(toggleState.collectionAccountsCount, 10) || 0,
     );
 
-    // Add creator account
-    states.accounts['sandbox-creator'] = {
-      id: 'sandbox-creator',
-      username: 'sandbox-creator',
-      acct: `sandbox-creator@${currentInstance}`,
-      displayName: 'Sandbox Creator',
-      avatarStatic: `https://picsum.photos/seed/sandbox-creator/200`,
-      avatar: `https://picsum.photos/seed/sandbox-creator/200`,
-      bot: false,
-      url: `https://${currentInstance}/@sandbox-creator`,
-    };
-    if (!states.accounts['sandbox-account']) {
-      states.accounts['sandbox-account'] = {
-        id: 'sandbox-account',
-        username: 'TestUsername',
-        acct: `TestUsername@${currentInstance}`,
-        displayName: 'Test Display Name',
-        avatarStatic: '/logo-192.png',
-        avatar: '/logo-192.png',
-        bot: false,
-        url: `https://${currentInstance}/@test`,
-      };
-    }
-
-    // Add collection member accounts for all collections
     for (let j = 0; j < cardsCount; j++) {
       for (let i = 0; i < accountsCount; i++) {
         const id = `sandbox-collection-${j}-${i}`;
-        states.accounts[id] = {
-          id,
-          username: `collection${j}-${i}`,
-          acct: `collection${j}-${i}@${currentInstance}`,
-          displayName: `Collection ${j + 1} User ${i}`,
-          avatarStatic: `https://picsum.photos/seed/sandbox-coll-${j}-${i}/200`,
-          avatar: `https://picsum.photos/seed/sandbox-coll-${j}-${i}/200`,
-          bot: i === 0,
-          url: `https://${currentInstance}/@collection${j}-${i}`,
-        };
+        cacheAccount(
+          {
+            id,
+            username: `collection${j}-${i}`,
+            acct: `collection${j}-${i}@${currentInstance}`,
+            displayName: `Collection ${j + 1} User ${i}`,
+            avatarStatic: `https://picsum.photos/seed/sandbox-coll-${j}-${i}/200`,
+            avatar: `https://picsum.photos/seed/sandbox-coll-${j}-${i}/200`,
+            bot: i === 0,
+            url: `https://${currentInstance}/@collection${j}-${i}`,
+          },
+          currentInstance,
+        );
       }
     }
   }

@@ -1053,6 +1053,17 @@ function StatusCarousel({ title, class: className, infoButton, children }) {
     };
   }, [render]);
 
+  const scrollByColumn = (direction) => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const step = Math.min(320, carousel.offsetWidth) * (isRTL() ? -1 : 1);
+    // At fractional zoom Firefox can snap a relative scroll back to the same item.
+    carousel.scrollTo({
+      left: carousel.scrollLeft + direction * step,
+      behavior: 'smooth',
+    });
+  };
+
   const scrollToItem = (index) => {
     visibleItemsRef.current[index]?.scrollIntoView({
       behavior: 'smooth',
@@ -1091,15 +1102,7 @@ function StatusCarousel({ title, class: className, infoButton, children }) {
             type="button"
             class="small light"
             // disabled={reachStart}
-            onClick={() => {
-              const left =
-                Math.min(320, carouselRef.current?.offsetWidth) *
-                (isRTL() ? 1 : -1);
-              carouselRef.current?.scrollBy({
-                left,
-                behavior: 'smooth',
-              });
-            }}
+            onClick={() => scrollByColumn(-1)}
           >
             <Icon icon="chevron-left" alt={t`Previous`} />
           </button>{' '}
@@ -1108,15 +1111,7 @@ function StatusCarousel({ title, class: className, infoButton, children }) {
             type="button"
             class="small light"
             // disabled={reachEnd}
-            onClick={() => {
-              const left =
-                Math.min(320, carouselRef.current?.offsetWidth) *
-                (isRTL() ? -1 : 1);
-              carouselRef.current?.scrollBy({
-                left,
-                behavior: 'smooth',
-              });
-            }}
+            onClick={() => scrollByColumn(1)}
           >
             <Icon icon="chevron-right" alt={t`Next`} />
           </button>

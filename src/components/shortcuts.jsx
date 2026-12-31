@@ -317,7 +317,7 @@ function Shortcuts() {
           instanceRef={menuRef}
           overflow="auto"
           viewScroll="close"
-          menuClassName="glass-menu shortcuts-menu"
+          menuClassName="shortcuts-menu"
           gap={8}
           position="anchor"
           onMenuChange={(e) => {
@@ -352,7 +352,6 @@ function Shortcuts() {
             if (id === 'lists') {
               return (
                 <SubMenu2
-                  menuClassName="glass-menu"
                   overflow="auto"
                   gap={-8}
                   label={
@@ -374,7 +373,6 @@ function Shortcuts() {
               <MenuLink
                 to={path}
                 key={`${i}-${id}-${title}-${subtitle}-${path}`}
-                class="glass-menu-item"
               >
                 <Icon icon={icon} size="l" />{' '}
                 <span class="menu-grow">

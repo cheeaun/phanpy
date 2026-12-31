@@ -622,7 +622,7 @@ function AccountInfo({
                       onClick={() => {
                         const handleWithInstance = unicodeAcct.includes('@')
                           ? `@${unicodeAcct}`
-                          : `@${unicodeAcct}@${punycode.toUnicode(instance)}`;
+                          : `@${unicodeAcct}@${punycode.toUnicode(getInstanceAccountDomain(instance))}`;
                         try {
                           navigator.clipboard.writeText(handleWithInstance);
                           showToast(t`Handle copied`);
@@ -645,7 +645,7 @@ function AccountInfo({
                           backgroundMask: headerStatic,
                           caption: unicodeAcct.includes('@')
                             ? unicodeAcct
-                            : `${unicodeAcct}@${punycode.toUnicode(instance)}`,
+                            : `${unicodeAcct}@${punycode.toUnicode(getInstanceAccountDomain(instance))}`,
                           onScannerClick: handleScannerClick,
                         };
                       }}

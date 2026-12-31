@@ -17,7 +17,12 @@ import resolveValue from '../utils/resolve-value';
 import showCompose from '../utils/show-compose';
 import showToast from '../utils/show-toast';
 import states from '../utils/states';
-import { getCurrentAccountID, updateAccount } from '../utils/store-utils';
+import {
+  getCurrentAccountID,
+  getInstanceAccountDomain,
+  resolveFullAcct,
+  updateAccount,
+} from '../utils/store-utils';
 import supports, { supportsVersion } from '../utils/supports';
 
 import { handleScannerClick } from './account-info';
@@ -103,9 +108,7 @@ function RelatedActions({
   const [currentInfo, setCurrentInfo] = useState(null);
   const [isSelf, setIsSelf] = useState(false);
 
-  const acctWithInstance = punycode.toUnicode(
-    acct.includes('@') ? acct : `${acct}@${instance}`,
-  );
+  const acctWithInstance = punycode.toUnicode(resolveFullAcct(acct, instance));
 
   const supportsEndorsements = supports('@mastodon/endorsements');
   const supportsCollections = collectionsSupported();
@@ -129,7 +132,9 @@ function RelatedActions({
           const acctHasInstance = info.acct.includes('@');
           try {
             const results = await currentMasto.v2.search.list({
-              q: acctHasInstance ? info.acct : `${info.username}@${instance}`,
+              q: acctHasInstance
+                ? info.acct
+                : `${info.username}@${getInstanceAccountDomain(instance)}`,
               type: 'accounts',
               limit: 1,
               resolve: true,

@@ -68,7 +68,7 @@ function MentionTooltip({
   const emojis = info?.emojis || mention?.emojis || [];
   // Local accounts only have `username` as their acct; append the instance
   const acct = info?.acct || mention?.acct || '';
-  const fullAcct = acct && !acct.includes('@') ? `${acct}@${instance}` : acct;
+  const fullAcct = resolveFullAcct(acct, instance);
   const unicodeAcct = punycode.toUnicode(fullAcct);
 
   const requestAccount = () => {

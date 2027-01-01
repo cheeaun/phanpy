@@ -921,7 +921,8 @@
 .status
   .content-container.has-spoiler:not(.show-media)
   :is(.spoiler-button, .spoiler-media-button) {
-  ~ :is(.media-container, .media-large-container, .media-figure-multiple) figcaption {
+  ~ :is(.media-container, .media-large-container, .media-figure-multiple)
+    figcaption {
     /* filter: blur(5px) invert(0.5);
     image-rendering: crisp-edges;
     image-rendering: pixelated; */
